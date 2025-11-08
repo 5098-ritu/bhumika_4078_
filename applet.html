@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+      white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">APPLETS - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(0)">Q1. Create an applet showing the string "Hello World" which is embedded in the HTML page.</div>
+<div class="question" onclick="showProgram(1)">Q2. Create an applet showing the string "Hello World" which is executed by an appletviewer.</div>
+<div class="question" onclick="showProgram(2)">Q3. Create an applet in Java to draw a circle.</div>
+<div class="question" onclick="showProgram(3)">Q4. Create an applet in Java to draw a polygon.</div>
+<div class="question" onclick="showProgram(4)">Q5. Create an applet in Java to draw a rectangle.</div>
+<div class="question" onclick="showProgram(5)">Q6. Create an applet in Java to draw a square.</div>
+<div class="question" onclick="showProgram(6)">Q7. Create an applet in Java to draw 4 concentric circles.</div>
+<div class="question" onclick="showProgram(7)">Q8. Create an applet in Java to draw a line.</div>
+<div class="question" onclick="showProgram(8)">Q9. Create an applet in Java to draw an oval.</div>
+<div class="question" onclick="showProgram(9)">Q10. Create an applet in Java to draw an arc.</div>
+<div class="question" onclick="showProgram(10)">Q11. Create an applet in Java to change the background color.</div>
+<div class="question" onclick="showProgram(11)">Q12. Create an applet in Java to draw a rounded rectangle.</div>
+<div class="question" onclick="showProgram(12)">Q13. Create an applet in Java to set font.</div>
+<div class="question" onclick="showProgram(13)">Q14. Create an applet to display a digital clock.</div>
+<div class="question" onclick="showProgram(14)">Q15. Java program to draw a smiling face using Graphics class methods.</div>
+
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = [
+      {
+        title: "1. Hello World (Embedded in HTML)",
+        code: `// Java file: HelloWorldApplet.java
+import java.applet.*;
+import java.awt.*;
+public class HelloWorldApplet extends Applet {
+    public void paint(Graphics g) {
+        g.drawString("Hello World", 100, 100);
+    }
+}
+// HTML file: HelloWorldApplet.html
+<applet code="HelloWorldApplet.class" width="300" height="150">
+  Hello World Applet
+</applet>
+}`,
+        output:`Compile & Run:
+  javac HelloWorldApplet.java
+  appletviewer HelloWorldApplet.html
+
+---------------------------------------
+|                                     |
+|             Hello World             |
+|                                     |
+---------------------------------------
+`
+      },
+      {
+        title: "2. Hello World (AppletViewer)",
+        code: `import java.applet.*;
+import java.awt.*;
+public class HelloWorldAppletViewer extends Applet {
+  public void paint(Graphics g) {
+    g.drawString("Hello World (AppletViewer)", 100, 100);
+  }
+ }`,
+        output: `Compile & Run:
+  javac HelloWorldAppletViewer.java
+  appletviewer HelloWorldAppletViewer.java
+
+---------------------------------------
+|                                     |
+|     Hello World (AppletViewer)      |
+|                                     |
+---------------------------------------
+`
+      },
+{
+title:"3. Draw a Circle",
+code:`import java.applet.*;
+import java.awt.*;
+public class CircleApplet extends Applet {
+  public void paint(Graphics g) {
+    g.drawOval(100, 50, 100, 100);
+  }
+}`,
+output:`Compile & Run:
+  javac CircleApplet.java
+  appletviewer CircleApplet.java
+
+      ________
+    /          \\
+   |            |
+    \\__________/
+Circle drawn
+`
+},
+
+{
+title:"4. Draw a Polygon",
+code:`import java.applet.*;
+import java.awt.*;
+public class PolygonApplet extends Applet {
+  public void paint(Graphics g) {
+    int x[] = {50, 100, 150, 100, 50};
+    int y[] = {150, 100, 150, 200, 200};
+    g.drawPolygon(x, y, 5);
+  }
+}`,
+output:`Compile & Run:
+  javac PolygonApplet.java
+  appletviewer PolygonApplet.java
+
+      /\\
+     /  \\
+    /____\\
+   \\      /
+    \\____/
+Polygon drawn
+`
+},
+
+{
+title:"5. Draw a Rectangle",
+code:`import java.applet.*;
+import java.awt.*;
+public class RectangleApplet extends Applet {
+  public void paint(Graphics g) {
+    g.drawRect(80, 50, 150, 100);
+  }
+}`,
+output:`Compile & Run:
+  javac RectangleApplet.java
+  appletviewer RectangleApplet.java
+
+  +-----------------------+
+  |                       |
+  |                       |
+  |                       |
+  +-----------------------+
+Rectangle drawn
+`
+},
+
+{
+title:"6. Draw a Square",
+code:`import java.applet.*;
+import java.awt.*;
+public class SquareApplet extends Applet {
+  public void paint(Graphics g) {
+    g.drawRect(100, 50, 100, 100);
+  }
+}`,
+output:`Compile & Run:
+  javac SquareApplet.java
+  appletviewer SquareApplet.java
+
+  +-------------+
+  |             |
+  |             |
+  +-------------+
+Square drawn
+`
+},
+
+{
+title:"7. Draw 4 Concentric Circles",
+code:`import java.applet.*;
+import java.awt.*;
+public class ConcentricCircles extends Applet {
+  public void paint(Graphics g) {
+    for(int i=0;i<4;i++){
+      g.drawOval(50-i*10,50-i*10,100+i*20,100+i*20);
+    }
+  }
+}`,
+output:`Compile & Run:
+  javac ConcentricCircles.java
+  appletviewer ConcentricCircles.java
+
+     ________
+   /        \\
+  |  ____    |
+  | /    \\   |
+  | \\____/   |
+   \\________/
+Four concentric circles drawn
+`
+},
+
+{
+title:"8. Draw a Line",
+code:`import java.applet.*;
+import java.awt.*;
+public class LineApplet extends Applet {
+  public void paint(Graphics g) {
+    g.drawLine(50,50,200,150);
+  }
+}`,
+output:`Compile & Run:
+  javac LineApplet.java
+  appletviewer LineApplet.java
+
+(50,50) *----------------* (200,150)
+Diagonal line drawn
+`
+},
+
+{
+title:"9. Draw an Oval",
+code:`import java.applet.*;
+import java.awt.*;
+public class OvalApplet extends Applet {
+  public void paint(Graphics g) {
+    g.drawOval(80,50,150,100);
+  }
+}`,
+output:`Compile & Run:
+  javac OvalApplet.java
+  appletviewer OvalApplet.java
+
+     ____________
+   /            \\
+  |              |
+   \\____________/
+Oval drawn
+`
+},
+
+{
+title:"10. Draw an Arc",
+code:`  import java.applet.*;
+import java.awt.*;
+public class ArcApplet extends Applet {
+  public void paint(Graphics g) {
+    g.drawArc(100,100,150,150,0,90);
+  }
+             
+}`,
+output:`Compile & Run:
+  javac ArcApplet.java
+  appletviewer ArcApplet.java
+
+     ___________
+   /             )
+  (_____________/
+Arc drawn
+`
+},
+
+{
+title:"11. Change Background Color",
+code:`import java.applet.*;
+import java.awt.*;
+public class BackgroundColorApplet extends Applet {
+  public void init() { setBackground(Color.cyan); }
+  public void paint(Graphics g) {
+    g.drawString("Background color changed!",100,100);
+  }
+}`,
+output:`Compile & Run:
+  javac BackgroundColorApplet.java
+  appletviewer BackgroundColorApplet.java
+
+---------------------------------------
+|                                     |
+|   Background: Cyan                  |
+|   "Background color changed!"       |
+|                                     |
+---------------------------------------
+`
+},
+
+{
+title:"12. Draw Rounded Rectangle",
+code:`import java.applet.*;
+import java.awt.*;
+public class RoundedRectangleApplet extends Applet {
+  public void paint(Graphics g) {
+    g.drawRoundRect(80,50,150,100,20,20);
+  }
+}`,
+output:`Compile & Run:
+  javac RoundedRectangleApplet.java
+  appletviewer RoundedRectangleApplet.java
+
+   .-----------------------.
+  /                         \\
+  |                         |
+  \\_________________________/
+Rounded rectangle drawn
+`
+},
+
+{
+title:"13. Set Font",
+code:`import java.applet.*;
+import java.awt.*;
+public class FontApplet extends Applet {
+  public void paint(Graphics g) {
+    Font f = new Font("Times New Roman", Font.BOLD, 20);
+    g.setFont(f);
+    g.drawString("Custom Font Example",60,100);
+  }
+}`,
+output:`Compile & Run:
+  javac FontApplet.java
+  appletviewer FontApplet.java
+
+---------------------------------------
+|                                     |
+|   Custom Font Example               |
+|   (Bold, Times New Roman, 20pt)     |
+|                                     |
+---------------------------------------
+`
+},
+
+
+{
+title:"14. Digital Clock",
+code:`import java.applet.*;
+import java.awt.*;
+import java.util.*;
+public class DigitalClockApplet extends Applet implements Runnable {
+  Thread t=null; int h,m,s; String time="";
+  public void init() { setBackground(Color.black); setForeground(Color.green); }
+  public void start() { t=new Thread(this); t.start(); }
+  public void run() { try { while(true){ Calendar c=Calendar.getInstance(); h=c.get(Calendar.HOUR_OF_DAY); m=c.get(Calendar.MINUTE); s=c.get(Calendar.SECOND); time=String.format("%02d:%02d:%02d",h,m,s); repaint(); Thread.sleep(1000); } } catch(Exception e){} }
+  public void paint(Graphics g){ g.drawString(time,100,100); }
+}`,
+output:`Compile & Run:
+  javac DigitalClockApplet.java
+  appletviewer DigitalClockApplet.java
+
+---------------------------------------
+|                                     |
+|             12:45:23                |
+|                                     |
+---------------------------------------
+Digital clock
+`
+},
+
+{
+title:"15. Smiling Face",
+code:`import java.applet.*;
+import java.awt.*;
+public class SmileyApplet extends Applet {
+  public void paint(Graphics g) {
+    g.setColor(Color.yellow); g.fillOval(50,50,200,200);
+    g.setColor(Color.black); g.fillOval(90,110,25,25); g.fillOval(180,110,25,25);
+    g.drawArc(100,150,100,50,0,-180);
+  }
+}`,
+output:`Compile & Run:
+  javac SmileyApplet.java
+  appletviewer SmileyApplet.java
+
+      _________
+    /           \\
+   |   o     o   |
+   |             |
+   |   \\_____/   |
+    \\___________/
+Smiling face drawn
+`
+},
+
+    ];
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>

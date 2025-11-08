@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">INTERFACE - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(1)">
+  Q1. Write a Java program to create an interface Shape with the getArea() method. 
+  Create three classes Rectangle, Circle, and Triangle that implement the Shape interface. 
+  Implement the getArea() method for each of the three classes.
+</div>
+
+<div class="question" onclick="showProgram(2)">
+  Q2. Write a Java program to create an Animal interface with a method called bark() that takes no arguments and returns void. 
+  Create a Dog class that implements Animal and overrides bark() to print "Dog is barking".
+</div>
+
+<div class="question" onclick="showProgram(3)">
+  Q3. Write a Java program to create an interface Flyable with a method called fly_obj(). 
+  Create three classes Spacecraft, Airplane, and Helicopter that implement the Flyable interface. 
+  Implement the fly_obj() method for each of the three classes.
+</div>
+
+<div class="question" onclick="showProgram(4)">
+  Q4. Write a Java program to create a banking system with three classes - Bank, Account, SavingsAccount, and CurrentAccount. 
+  The Bank should have a list of accounts and methods for adding them. 
+  Accounts should be an interface with methods to deposit, withdraw, calculate interest, and view balances. 
+  SavingsAccount and CurrentAccount should implement the Account interface and have their own unique methods.
+</div>
+
+<div class="question" onclick="showProgram(5)">
+  Q5. Write a Java program to create an interface Resizable with methods resizeWidth(int width) and resizeHeight(int height) that allow an object to be resized. 
+  Create a class Rectangle that implements the Resizable interface and implements the resize methods.
+</div>
+
+<div class="question" onclick="showProgram(6)">
+  Q6. Write a Java program to create an interface Drawable with a method draw() that takes no arguments and returns void. 
+  Create three classes Circle, Rectangle, and Triangle that implement the Drawable interface and override the draw() method to draw their respective shapes.
+</div>
+<div class="question" onclick="showProgram(7)">
+  Q7.  Write a Java program to create an interface Sortable with a method sort() that sorts an array of integers in ascending order. Create two classes BubbleSort and SelectionSort that implement the Sortable interface and provide their own implementations of the sort() method.
+</div>
+<div class="question" onclick="showProgram(8)">
+  Q8.Write a Java program to create an interface Playable with a method play() that takes no arguments and returns void. Create three classes Football, Volleyball, and Basketball that implement the Playable interface and override the play() method to play the respective sports.
+</div>
+<div class="question" onclick="showProgram(9)">
+  Q9.  Write a Java program to create an interface Searchable with a method search(String keyword) that searches for a given keyword in a text document. Create two classes Document and WebPage that implement the Searchable interface and provide their own implementations of the search() method.
+</div>
+<div class="question" onclick="showProgram(10)">
+  Q10.  Write a Java program to create an interface Encryptable with methods encrypt (String data) and decrypt (String encryptedData) that define encryption and decryption operations. Create two classes AES and RSA that implement the Encryptable interface and provide their own encryption and decryption algorithms.
+</div>
+<div class="question" onclick="showProgram(11)">
+  Q11.  Write a Java program to create an interface Sortable with a method sort (int[] array) that sorts an array of integers in descending order. Create two classes QuickSort and MergeSort that implement the Sortable interface and provide their own implementations of the sort() method.
+</div>
+
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = {
+  1: {
+  title: "Q1. Shape Interface - Rectangle, Circle, Triangle",
+  code: `
+interface Shape {
+    double getArea();
+}
+
+// Rectangle class implementing Shape interface
+class Rectangle implements Shape {
+    double width;
+    double height;
+
+    // Constructor
+    Rectangle(double w, double h) {
+        width = w;
+        height = h;
+    }
+
+    // Override getArea method
+    public double getArea() {
+        return width * height;
+    }
+}
+
+// Circle class implementing Shape interface
+class Circle implements Shape {
+    double radius;
+
+    Circle(double r) {
+        radius = r;
+    }
+
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+}
+
+// Triangle class implementing Shape interface
+class Triangle implements Shape {
+    double base;
+    double height;
+
+    Triangle(double b, double h) {
+        base = b;
+        height = h;
+    }
+
+    public double getArea() {
+        return 0.5 * base * height;
+    }
+}
+
+// Main method to run the program
+public class Main {
+    public static void main(String[] args) {
+        Rectangle rect = new Rectangle(5, 10);
+        Circle circ = new Circle(3);
+        Triangle tri = new Triangle(4, 8);
+
+        System.out.println("Rectangle Area: " + rect.getArea());
+        System.out.println("Circle Area: " + circ.getArea());
+        System.out.println("Triangle Area: " + tri.getArea());
+    }
+}`,
+  output: "Rectangle Area: 50.0\nCircle Area: 28.27\nTriangle Area: 16.0"
+},
+
+2: {
+  title: "Q2. Animal Interface - Dog Class",
+  code: `
+interface Animal {
+    void bark();
+}
+
+// Dog class implementing Animal interface
+class Dog implements Animal {
+
+    // Override bark method
+    public void bark() {
+        System.out.println("Dog is barking");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog myDog = new Dog();  // Create object
+        myDog.bark();            // Call method
+    }
+}`,
+  output: "Dog is barking"
+},
+
+3: {
+  title: "Q3. Flyable Interface - Spacecraft, Airplane, Helicopter",
+  code: `
+interface Flyable {
+    void fly_obj();
+}
+
+// Spacecraft class
+class Spacecraft implements Flyable {
+    public void fly_obj() {
+        System.out.println("Spacecraft is flying in space");
+    }
+}
+
+// Airplane class
+class Airplane implements Flyable {
+    public void fly_obj() {
+        System.out.println("Airplane is flying in the sky");
+    }
+}
+
+// Helicopter class
+class Helicopter implements Flyable {
+    public void fly_obj() {
+        System.out.println("Helicopter is hovering and flying");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Spacecraft sc = new Spacecraft();
+        Airplane ap = new Airplane();
+        Helicopter hc = new Helicopter();
+
+        sc.fly_obj();
+        ap.fly_obj();
+        hc.fly_obj();
+    }
+}`,
+  output: "Spacecraft is flying in space\nAirplane is flying in the sky\nHelicopter is hovering and flying"
+},
+
+4: {
+  title: "Q4. Account Interface - SavingsAccount & CurrentAccount",
+  code: `
+interface Account {
+    void deposit(double amount);
+    void withdraw(double amount);
+    double getBalance();
+}
+
+// SavingsAccount class
+class SavingsAccount implements Account {
+    double balance;
+
+    public void deposit(double amount) {
+        balance += amount;
+    }
+
+    public void withdraw(double amount) {
+        if (balance >= amount) {
+            balance -= amount;
+        } else {
+            System.out.println("Insufficient balance");
+        }
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+// CurrentAccount class
+class CurrentAccount implements Account {
+    double balance;
+
+    public void deposit(double amount) {
+        balance += amount;
+    }
+
+    public void withdraw(double amount) {
+        balance -= amount; // Can go negative
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        SavingsAccount sa = new SavingsAccount();
+        sa.deposit(500);
+        sa.withdraw(200);
+        System.out.println("Savings Balance: " + sa.getBalance());
+
+        CurrentAccount ca = new CurrentAccount();
+        ca.deposit(300);
+        ca.withdraw(500);
+        System.out.println("Current Balance: " + ca.getBalance());
+    }
+}`,
+  output: "Savings Balance: 300.0\nCurrent Balance: -200.0"
+},
+
+5: {
+  title: "Q5. Resizable Interface - Rectangle Class",
+  code: `
+interface Resizable {
+    void resizeWidth(int width);
+    void resizeHeight(int height);
+}
+
+// Rectangle class implementing Resizable
+class Rectangle implements Resizable {
+    int width;
+    int height;
+
+    Rectangle(int w, int h) {
+        width = w;
+        height = h;
+    }
+
+    public void resizeWidth(int w) {
+        width = w;
+    }
+
+    public void resizeHeight(int h) {
+        height = h;
+    }
+
+    void showSize() {
+        System.out.println("Width: " + width + ", Height: " + height);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Rectangle r = new Rectangle(10, 20);
+        r.showSize();        // Initial size
+
+        r.resizeWidth(15);   // Resize width
+        r.resizeHeight(25);  // Resize height
+
+        r.showSize();        // Updated size
+    }
+}`,
+  output: "Width: 10, Height: 20\nWidth: 15, Height: 25"
+},
+
+6: {
+  title: "Q6. Drawable Interface - Circle, Rectangle, Triangle",
+  code: `
+interface Drawable {
+    void draw();
+}
+
+// Circle class
+class Circle implements Drawable {
+    public void draw() {
+        System.out.println("Drawing a Circle");
+    }
+}
+
+// Rectangle class
+class Rectangle implements Drawable {
+    public void draw() {
+        System.out.println("Drawing a Rectangle");
+    }
+}
+
+// Triangle class
+class Triangle implements Drawable {
+    public void draw() {
+        System.out.println("Drawing a Triangle");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Circle c = new Circle();
+        Rectangle r = new Rectangle();
+        Triangle t = new Triangle();
+
+        c.draw();
+        r.draw();
+        t.draw();
+    }
+}`,
+  output: "Drawing a Circle\nDrawing a Rectangle\nDrawing a Triangle"
+},
+7: {
+  title: "Q7. Sortable Interface - BubbleSort & SelectionSort",
+  code: `
+interface Sortable {
+    void sort(int[] arr);
+}
+
+// BubbleSort class implementing Sortable
+class BubbleSort implements Sortable {
+    public void sort(int[] arr) {
+        int n = arr.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    // Swap arr[j] and arr[j + 1]
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+    }
+}
+
+// SelectionSort class implementing Sortable
+class SelectionSort implements Sortable {
+    public void sort(int[] arr) {
+        int n = arr.length;
+        for (int i = 0; i < n - 1; i++) {
+            int minIndex = i;
+            for (int j = i + 1; j < n; j++) {
+                if (arr[j] < arr[minIndex]) {
+                    minIndex = j;
+                }
+            }
+            // Swap arr[i] and arr[minIndex]
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+        }
+    }
+}
+
+// Main method to test
+public class Main {
+    public static void main(String[] args) {
+        int[] data = {5, 2, 9, 1, 6};
+        
+        BubbleSort bs = new BubbleSort();
+        bs.sort(data);
+        System.out.println("BubbleSort: " + java.util.Arrays.toString(data));
+        
+        int[] data2 = {5, 2, 9, 1, 6};
+        SelectionSort ss = new SelectionSort();
+        ss.sort(data2);
+        System.out.println("SelectionSort: " + java.util.Arrays.toString(data2));
+    }
+}`,
+  output: "BubbleSort: [1, 2, 5, 6, 9]\nSelectionSort: [1, 2, 5, 6, 9]"
+},
+
+8: {
+  title: "Q8. Playable Interface - Football, Volleyball, Basketball",
+  code: `
+interface Playable {
+    void play();
+}
+
+// Football class
+class Football implements Playable {
+    public void play() {
+        System.out.println("Playing Football");
+    }
+}
+
+// Volleyball class
+class Volleyball implements Playable {
+    public void play() {
+        System.out.println("Playing Volleyball");
+    }
+}
+
+// Basketball class
+class Basketball implements Playable {
+    public void play() {
+        System.out.println("Playing Basketball");
+    }
+}
+
+// Main method to test
+public class Main {
+    public static void main(String[] args) {
+        Football f = new Football();
+        Volleyball v = new Volleyball();
+        Basketball b = new Basketball();
+
+        f.play();
+        v.play();
+        b.play();
+    }
+}`,
+  output: "Playing Football\nPlaying Volleyball\nPlaying Basketball"
+},
+
+9: {
+  title: "Q9. Searchable Interface - Document & WebPage",
+  code: `
+interface Searchable {
+    boolean search(String keyword);
+}
+
+// Document class
+class Document implements Searchable {
+    String content;
+
+    Document(String text) {
+        content = text;
+    }
+
+    public boolean search(String keyword) {
+        return content.contains(keyword);
+    }
+}
+
+// WebPage class
+class WebPage implements Searchable {
+    String html;
+
+    WebPage(String htmlText) {
+        html = htmlText;
+    }
+
+    public boolean search(String keyword) {
+        return html.toLowerCase().contains(keyword.toLowerCase());
+    }
+}
+
+// Main method to test
+public class Main {
+    public static void main(String[] args) {
+        Document doc = new Document("Java programming tutorial");
+        WebPage page = new WebPage("<html>Java tutorial page</html>");
+
+        System.out.println("Document contains 'Java'? " + doc.search("Java"));
+        System.out.println("WebPage contains 'java'? " + page.search("java"));
+    }
+}`,
+  output: "Document contains 'Java'? true\nWebPage contains 'java'? true"
+},
+
+10: {
+  title: "Q10. Encryptable Interface - AES & RSA",
+  code: `
+interface Encryptable {
+    String encrypt(String data);
+    String decrypt(String encryptedData);
+}
+
+// AES class
+class AES implements Encryptable {
+    public String encrypt(String data) {
+        // Simple demo: reverse the string
+        return new StringBuilder(data).reverse().toString();
+    }
+
+    public String decrypt(String encryptedData) {
+        return new StringBuilder(encryptedData).reverse().toString();
+    }
+}
+
+// RSA class
+class RSA implements Encryptable {
+    public String encrypt(String data) {
+        // Simple demo: convert to uppercase
+        return data.toUpperCase();
+    }
+
+    public String decrypt(String encryptedData) {
+        return encryptedData.toLowerCase();
+    }
+}
+
+// Main method to test
+public class Main {
+    public static void main(String[] args) {
+        AES aes = new AES();
+        RSA rsa = new RSA();
+
+        String msg = "hello";
+
+        String aesEnc = aes.encrypt(msg);
+        String aesDec = aes.decrypt(aesEnc);
+
+        String rsaEnc = rsa.encrypt(msg);
+        String rsaDec = rsa.decrypt(rsaEnc);
+
+        System.out.println("AES Encrypted: " + aesEnc);
+        System.out.println("AES Decrypted: " + aesDec);
+        System.out.println("RSA Encrypted: " + rsaEnc);
+        System.out.println("RSA Decrypted: " + rsaDec);
+    }
+}`,
+  output: "AES Encrypted: olleh\nAES Decrypted: hello\nRSA Encrypted: HELLO\nRSA Decrypted: hello"
+},
+
+11: {
+  title: "Q11. Sortable Interface Descending - QuickSort & MergeSort",
+  code: `
+interface Sortable {
+    void sort(int[] arr);
+}
+
+// QuickSort class
+class QuickSort implements Sortable {
+    public void sort(int[] arr) {
+        quickSort(arr, 0, arr.length - 1);
+    }
+
+    void quickSort(int[] arr, int low, int high) {
+        if (low < high) {
+            int pi = partition(arr, low, high);
+            quickSort(arr, low, pi - 1);
+            quickSort(arr, pi + 1, high);
+        }
+    }
+
+    int partition(int[] arr, int low, int high) {
+        int pivot = arr[high];
+        int i = low - 1;
+        for (int j = low; j < high; j++) {
+            if (arr[j] > pivot) { // Descending
+                i++;
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+        return i + 1;
+    }
+}
+
+// MergeSort class
+class MergeSort implements Sortable {
+    public void sort(int[] arr) {
+        mergeSort(arr, 0, arr.length - 1);
+    }
+
+    void mergeSort(int[] arr, int l, int r) {
+        if (l < r) {
+            int m = (l + r) / 2;
+            mergeSort(arr, l, m);
+            mergeSort(arr, m + 1, r);
+            merge(arr, l, m, r);
+        }
+    }
+
+    void merge(int[] arr, int l, int m, int r) {
+        int n1 = m - l + 1;
+        int n2 = r - m;
+        int[] L = new int[n1];
+        int[] R = new int[n2];
+        for (int i = 0; i < n1; i++) L[i] = arr[l + i];
+        for (int j = 0; j < n2; j++) R[j] = arr[m + 1 + j];
+
+        int i = 0, j = 0, k = l;
+        while (i < n1 && j < n2) {
+            if (L[i] > R[j]) {
+                arr[k++] = L[i++];
+            } else {
+                arr[k++] = R[j++];
+            }
+        }
+        while (i < n1) arr[k++] = L[i++];
+        while (j < n2) arr[k++] = R[j++];
+    }
+}
+
+// Main method
+public class Main {
+    public static void main(String[] args) {
+        int[] arr1 = {5, 2, 9, 1};
+        int[] arr2 = {5, 2, 9, 1};
+
+        QuickSort qs = new QuickSort();
+        qs.sort(arr1);
+        System.out.println("QuickSort Desc: " + java.util.Arrays.toString(arr1));
+
+        MergeSort ms = new MergeSort();
+        ms.sort(arr2);
+        System.out.println("MergeSort Desc: " + java.util.Arrays.toString(arr2));
+    }
+}`,
+  output: "QuickSort Desc: [9, 5, 2, 1]\nMergeSort Desc: [9, 5, 2, 1]"
+},
+
+   }
+
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>

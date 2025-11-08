@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+      height: 80vh;
+      overflow-y: auto;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+      user-select: none;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+      overflow-y: auto;
+      height: 80vh;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+      font-family: monospace;
+      white-space: pre-wrap; /* Wrap long lines */
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+      white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+      min-height: 20px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">1D Array - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(0)">Q1. Program to copy all elements of one array into another array</div>
+      <div class="question" onclick="showProgram(1)">Q2. Program to find the frequency of each element in the array</div>
+      <div class="question" onclick="showProgram(2)">Q3. Program to left rotate the elements of an array</div>
+      <div class="question" onclick="showProgram(3)">Q4. Program to print the duplicate elements of an array</div>
+      <div class="question" onclick="showProgram(4)">Q5. Program to print the elements of an array</div>
+      <div class="question" onclick="showProgram(5)">Q6. Program to print the elements of an array in reverse order</div>
+      <div class="question" onclick="showProgram(6)">Q7. Program to print the elements of an array present on even position</div>
+      <div class="question" onclick="showProgram(7)">Q8. Program to print the elements of an array present on odd position</div>
+      <div class="question" onclick="showProgram(8)">Q9. Program to print the largest element in an array</div>
+      <div class="question" onclick="showProgram(9)">Q10. Program to print the smallest element in an array</div>
+      <div class="question" onclick="showProgram(10)">Q11. Program to print the number of elements present in an array</div>
+      <div class="question" onclick="showProgram(11)">Q12. Program to print the sum of all the items of the array</div>
+      <div class="question" onclick="showProgram(12)">Q13. Program to right rotate the elements of an array</div>
+      <div class="question" onclick="showProgram(13)">Q14. Program to sort the elements of an array in ascending order</div>
+      <div class="question" onclick="showProgram(14)">Q15. Program to sort the elements of an array in descending order</div>
+      <div class="question" onclick="showProgram(15)">Q16. Program to Find 3rd Largest Number in an array</div>
+      <div class="question" onclick="showProgram(16)">Q17. Program to Find 2nd Largest Number in an array</div>
+      <div class="question" onclick="showProgram(17)">Q18. Program to Find Largest Number in an array</div>
+      <div class="question" onclick="showProgram(18)">Q19. Program to Find 2nd Smallest Number in an array</div>
+      <div class="question" onclick="showProgram(19)">Q20. Program to Find Smallest Number in an array</div>
+      <div class="question" onclick="showProgram(20)">Q21. Program to Remove Duplicate Element in an array</div>
+      <div class="question" onclick="showProgram(21)">Q22. Program to Print Odd and Even Numbers from an array</div>
+      <div class="question" onclick="showProgram(22)">Q23. How to Sort an Array in Java</div>
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = [
+      {
+        title: "1. Program to copy all elements of one array into another array",
+        code: `public class CopyArray {
+    public static void main(String[] args) {
+        int[] source = {1, 2, 3, 4, 5};
+        int[] destination = new int[source.length];
+
+        for (int i = 0; i < source.length; i++) {
+            destination[i] = source[i];
+        }
+
+        System.out.print("Copied array: ");
+        for (int i : destination) {
+            System.out.print(i + " ");
+        }
+    }
+}`,
+        output: `Copied array: 1 2 3 4 5 `
+      },
+      {
+        title: "2. Program to find the frequency of each element in the array",
+        code: `import java.util.HashMap;
+
+public class FrequencyArray {
+    public static void main(String[] args) {
+        int[] arr = {2, 3, 2, 4, 5, 3, 2};
+        HashMap<Integer, Integer> freqMap = new HashMap<>();
+
+        for (int num : arr) {
+            freqMap.put(num, freqMap.getOrDefault(num, 0) + 1);
+        }
+
+        System.out.println("Frequency of elements:");
+        for (int key : freqMap.keySet()) {
+            System.out.println(key + " -> " + freqMap.get(key));
+        }
+    }
+}`,
+        output: `Frequency of elements:
+2 -> 3
+3 -> 2
+4 -> 1
+5 -> 1
+`
+      },
+      {
+        title: "3. Program to left rotate the elements of an array",
+        code: `public class LeftRotateArray {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 4, 5};
+
+        int first = arr[0];
+        for (int i = 0; i < arr.length - 1; i++) {
+            arr[i] = arr[i + 1];
+        }
+        arr[arr.length - 1] = first;
+
+        System.out.print("Array after left rotation: ");
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}`,
+        output: `Array after left rotation: 2 3 4 5 1 `
+      },
+      {
+        title: "4. Program to print the duplicate elements of an array",
+        code: `import java.util.HashSet;
+
+public class DuplicateElements {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 2, 4, 5, 1, 6, 3};
+        HashSet<Integer> set = new HashSet<>();
+        HashSet<Integer> duplicates = new HashSet<>();
+
+        for (int num : arr) {
+            if (!set.add(num)) {
+                duplicates.add(num);
+            }
+        }
+
+        System.out.print("Duplicate elements: ");
+        for (int num : duplicates) {
+            System.out.print(num + " ");
+        }
+    }
+}`,
+        output: `Duplicate elements: 1 2 3 `
+      },
+      {
+        title: "5. Program to print the elements of an array",
+        code: `public class PrintArray {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40, 50};
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}`,
+        output: `10 20 30 40 50 `
+      },
+      {
+        title: "6. Program to print the elements of an array in reverse order",
+        code: `public class ReversePrintArray {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40, 50};
+        for (int i = arr.length - 1; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+}`,
+output:`50 40 30 20 10 
+`
+},
+{
+title:"7. Program to print the elements of an array present on even position",
+code:`public class EvenPositionElements {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40, 50, 60};
+        for (int i = 1; i < arr.length; i += 2) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+}`,
+output:`20 40 60 
+`
+},
+
+
+{
+title:"8. Program to print the elements of an array present on odd position",
+code:`public class OddPositionElements {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40, 50, 60};
+        for (int i = 0; i < arr.length; i += 2) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+}`,
+output:`10 30 50 
+`
+},
+
+{
+title:"9. Program to print the largest element in an array",
+code:`public class LargestElement {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 3, 40, 5};
+        int max = arr[0];
+        for (int num : arr) {
+            if (num > max) {
+                max = num;
+            }
+        }
+        System.out.println("Largest element: " + max);
+    }
+}
+}`,
+output:`Largest element: 40
+`
+},
+
+{
+title:"10. Program to print the smallest element in an array",
+code:`public class SmallestElement {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 3, 40, 5};
+        int min = arr[0];
+        for (int num : arr) {
+            if (num < min) {
+                min = num;
+            }
+        }
+        System.out.println("Smallest element: " + min);
+    }
+}
+}`,
+output:`Smallest element: 3
+`
+},
+
+
+{
+title:"11. Program to print the number of elements present in an array",
+code:`public class ArrayLength {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 3, 40, 5};
+        System.out.println("Number of elements: " + arr.length);
+    }
+}
+}`,
+output:`Number of elements: 5
+`
+},
+
+{
+title:"12. Program to print the sum of all the items of the array",
+code:`public class SumOfArray {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 3, 40, 5};
+        int sum = 0;
+        for (int num : arr) {
+            sum += num;
+        }
+        System.out.println("Sum of all elements: " + sum);
+    }
+}
+}`,
+output:`Sum of all elements: 83
+`
+},
+
+{
+title:"13. Program to right rotate the elements of an array",
+code:`public class RightRotateArray {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 4, 5};
+        int last = arr[arr.length - 1];
+        for (int i = arr.length - 1; i > 0; i--) {
+            arr[i] = arr[i - 1];
+        }
+        arr[0] = last;
+
+        System.out.print("Array after right rotation: ");
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}
+}`,
+output:`Array after right rotation: 5 1 2 3 4 
+`
+},
+ {
+title:"14. Program to sort the elements of an array in ascending order",
+code:`import java.util.Arrays;
+
+public class SortAscending {
+    public static void main(String[] args) {
+        int[] arr = {5, 3, 8, 1, 2};
+        Arrays.sort(arr);
+
+        System.out.print("Sorted array in ascending order: ");
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}
+}`,
+output:`Sorted array in ascending order: 1 2 3 5 8 
+`
+},
+
+
+{
+title:"15. Program to sort the elements of an array in descending order",
+code:`import java.util.Arrays;
+import java.util.Collections;
+
+public class SortDescending {
+    public static void main(String[] args) {
+        Integer[] arr = {5, 3, 8, 1, 2};
+        Arrays.sort(arr, Collections.reverseOrder());
+
+        System.out.print("Sorted array in descending order: ");
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}
+}`,
+output:`Sorted array in descending order: 8 5 3 2 1 
+`
+},
+{
+title:"16. Program to Find 3rd Largest Number in an array",
+code:`import java.util.Arrays;
+
+public class ThirdLargest {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 5, 40, 30};
+        Arrays.sort(arr);
+        if (arr.length < 3) {
+            System.out.println("Array doesn't have 3rd largest element");
+        } else {
+            System.out.println("3rd largest element: " + arr[arr.length - 3]);
+        }
+    }
+}
+}`,
+output:`3rd largest element: 25
+`
+},
+
+{
+title:"17. Program to Find 2nd Largest Number in an array",
+code:`import java.util.Arrays;
+
+public class SecondLargest {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 5, 40, 30};
+        Arrays.sort(arr);
+        if (arr.length < 2) {
+            System.out.println("Array doesn't have 2nd largest element");
+        } else {
+            System.out.println("2nd largest element: " + arr[arr.length - 2]);
+        }
+    }
+}
+}`,
+output:`2nd largest element: 30
+`
+},
+{
+title:"18. Program to Find Largest Number in an array",
+code:`public class LargestNumber {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 5, 40, 30};
+        int max = arr[0];
+        for (int num : arr) {
+            if (num > max) {
+                max = num;
+            }
+        }
+        System.out.println("Largest number: " + max);
+    }
+}
+}`,
+output:`Largest number: 40
+`
+},
+
+{
+title:"19. to Program Find 2nd Smallest Number in an array",
+code:`import java.util.Arrays;
+
+public class SecondSmallest {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 5, 40, 30};
+        Arrays.sort(arr);
+        if (arr.length < 2) {
+            System.out.println("Array doesn't have 2nd smallest element");
+        } else {
+            System.out.println("2nd smallest element: " + arr[1]);
+        }
+    }
+}
+}`,
+output:`2nd smallest element: 10
+`
+},
+
+{
+title:"20. Program to Find Smallest Number in an array",
+code:`public class SmallestNumber {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 5, 40, 30};
+        int min = arr[0];
+        for (int num : arr) {
+            if (num < min) {
+                min = num;
+            }
+        }
+        System.out.println("Smallest number: " + min);
+    }
+}
+}`,
+output:`Smallest number: 5
+`
+},
+
+{
+title:"21. Program to Remove Duplicate Element in an array",
+code:`import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class RemoveDuplicates {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 2, 4, 1, 5};
+        Set<Integer> set = new LinkedHashSet<>();
+        for (int num : arr) {
+            set.add(num);
+        }
+
+        System.out.print("Array after removing duplicates: ");
+        for (int num : set) {
+            System.out.print(num + " ");
+        }
+    }
+}
+}`,
+output:`Array after removing duplicates: 1 2 3 4 5 
+`
+},
+
+{
+title:"22. Program to Print Odd and Even Numbers from an array",
+code:`public class OddEvenNumbers {
+    public static void main(String[] args) {
+        int[] arr = {10, 25, 6, 7, 4, 9};
+
+        System.out.print("Even numbers: ");
+        for (int num : arr) {
+            if (num % 2 == 0) {
+                System.out.print(num + " ");
+            }
+        }
+
+        System.out.print("\nOdd numbers: ");
+        for (int num : arr) {
+            if (num % 2 != 0) {
+                System.out.print(num + " ");
+            }
+        }
+    }
+}
+}`,
+output:`Even numbers: 10 6 4 
+Odd numbers: 25 7 9 
+
+`
+},
+  {
+title:"23. How to Sort an Array in Java",
+code:`import java.util.Arrays;
+
+public class SortArray {
+    public static void main(String[] args) {
+        int[] arr = {5, 3, 8, 1, 2};
+        Arrays.sort(arr);
+
+        System.out.print("Sorted array: ");
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}
+}`,
+output:`Sorted array: 1 2 3 5 8 
+`
+},
+   ];
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+      white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">DELIGAION - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(0)">Q1. Java Program to Display Some Text in the Frame using Labels.</div>
+<div class="question" onclick="showProgram(1)">Q2. Java Program to Create Text Area and Password Field.</div>
+<div class="question" onclick="showProgram(2)">Q3. Java Program to Create a Button and Display Image in the Frame when Clicked.</div>
+<div class="question" onclick="showProgram(3)">Q4. Java Program to Create 2 Radio Buttons and Display Selected Button Label.</div>
+<div class="question" onclick="showProgram(4)">Q5. Java Program to Handle KeyBoardEvent.</div>
+<div class="question" onclick="showProgram(5)">Q6. Java Program to Handle MouseEvent.</div>
+<div class="question" onclick="showProgram(6)">Q7. Java Program to Get and Set State and Get Label of a Check Box.</div>
+<div class="question" onclick="showProgram(7)">Q8. Java Program to Create Check Boxes and Radio Buttons.</div>
+<div class="question" onclick="showProgram(8)">Q9. Java Program to Create and Switch between Frames using Buttons.</div>
+<div class="question" onclick="showProgram(9)">Q10. Java Program to Create and Set Border to Push Buttons.</div>
+<div class="question" onclick="showProgram(10)">Q11. Java Program to Create a List Box to Select Multiple Items and Display it in the Frame.</div>
+<div class="question" onclick="showProgram(11)">Q12. Java Program to Display a Message in a New Frame.</div>
+<div class="question" onclick="showProgram(12)">Q13. Java Program to Close the Frame using WindowAdapter Class.</div>
+<div class="question" onclick="showProgram(13)">Q14. Java Program to Check Which Fonts are Available in a Local System.</div>
+<div class="question" onclick="showProgram(14)">Q15. Java Program to Display Text in Different Fonts.</div>
+<div class="question" onclick="showProgram(15)">Q16. Java Program to Change Frame Background Color as Cyan.</div>
+<div class="question" onclick="showProgram(16)">Q17. Java Program to Change the Applet Background Colour when Button Clicked.</div>
+<div class="question" onclick="showProgram(17)">Q18. Java Program to Display Several Dots on the Screen Continuously.</div>
+<div class="question" onclick="showProgram(18)">Q19. Java Program to Validate the TextField for only entering numbers using KeyListener.</div>
+<div class="question" onclick="showProgram(19)">Q20. Java Program to Validate the TextField for only entering email id using KeyAdapter.</div>
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = [
+      {
+        title: "1. Display Some Text in the Frame using Labels",
+        code: `import java.awt.Frame;
+import java.awt.Label;
+
+public class LabelExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("Label Example");
+        Label l = new Label("Hello, Welcome to Java GUI!");
+        l.setBounds(50, 100, 300, 30);
+        f.add(l);
+        f.setSize(400, 400);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+        output:`
+-------------------------------
+|                             |
+| Hello, Welcome to Java GUI! |
+|                             |
+-------------------------------
+`
+      },
+      {
+        title: "2. Create Text Area and Password Field",
+        code: `import java.awt.Frame;
+import java.awt.TextArea;
+import java.awt.TextField;
+
+public class TextAreaPasswordExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("TextArea & Password Field");
+        TextArea ta = new TextArea();
+        ta.setBounds(50, 50, 200, 100);
+        TextField tf = new TextField();
+        tf.setEchoChar('*'); 
+        tf.setBounds(50, 170, 200, 30);
+        f.add(ta);
+        f.add(tf);
+        f.setSize(300, 300);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+ }`,
+        output: `
+------------------------------
+|                            |
+| [TextArea: multiple lines] |
+|                            |
+| [******]  (PasswordField)  |
+------------------------------
+`
+      },
+{
+title:"3. Create a Button and Display Image in the Frame when Clicked",
+code:`import java.awt.Frame;
+import java.awt.Button;
+import java.awt.Label;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+public class ButtonImageExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("Button Image Example");
+        Button b = new Button("Show Image");
+        b.setBounds(50, 50, 100, 30);
+        Label imgLabel = new Label();
+        imgLabel.setBounds(50, 100, 200, 30);
+
+        b.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                imgLabel.setText("[Image Displayed]");
+            }
+        });
+
+        f.add(b);
+        f.add(imgLabel);
+        f.setSize(300, 200);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| [Show Image]            |
+| [Image Displayed]       |
+---------------------------
+`
+},
+
+{
+title:"4. Create 2 Radio Buttons and Display Selected Button Label",
+code:`import java.awt.Frame;
+import java.awt.Checkbox;
+import java.awt.CheckboxGroup;
+import java.awt.Label;
+import java.awt.event.ItemListener;
+import java.awt.event.ItemEvent;
+
+public class RadioButtonExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("Radio Button Example");
+        CheckboxGroup group = new CheckboxGroup();
+        Checkbox c1 = new Checkbox("Option 1", group, false);
+        Checkbox c2 = new Checkbox("Option 2", group, false);
+        Label l = new Label("Selected: None");
+        c1.setBounds(50, 50, 100, 30);
+        c2.setBounds(50, 90, 100, 30);
+        l.setBounds(50, 130, 200, 30);
+
+        ItemListener listener = new ItemListener() {
+            public void itemStateChanged(ItemEvent e) {
+                Checkbox cb = (Checkbox) e.getSource();
+                l.setText("Selected: " + cb.getLabel());
+            }
+        };
+        c1.addItemListener(listener);
+        c2.addItemListener(listener);
+
+        f.add(c1);
+        f.add(c2);
+        f.add(l);
+        f.setSize(300, 200);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| ( ) Option 1            |
+| ( ) Option 2            |
+| Selected: None          |
+---------------------------
+`
+},
+
+{
+title:"5. Handle Keyboard Event",
+code:`import java.awt.Frame;
+import java.awt.Label;
+import java.awt.event.KeyListener;
+import java.awt.event.KeyEvent;
+
+public class KeyEventExample extends Frame implements KeyListener {
+    Label l;
+
+    KeyEventExample() {
+        l = new Label();
+        l.setBounds(50, 100, 200, 30);
+        add(l);
+        setSize(300, 200);
+        setLayout(null);
+        setVisible(true);
+        addKeyListener(this);
+    }
+
+    public void keyPressed(KeyEvent e) {
+        l.setText("Key Pressed: " + e.getKeyChar());
+    }
+
+    public void keyReleased(KeyEvent e) {}
+    public void keyTyped(KeyEvent e) {}
+
+    public static void main(String[] args) {
+        new KeyEventExample();
+    }
+}`,
+output:`
+---------------------------
+| Key Pressed: A          |
+---------------------------
+`
+},
+
+{
+title:"6. Handle Mouse Event",
+code:`import java.awt.Frame;
+import java.awt.Label;
+import java.awt.event.MouseListener;
+import java.awt.event.MouseEvent;
+
+public class MouseEventExample extends Frame implements MouseListener {
+    Label l;
+
+    MouseEventExample() {
+        l = new Label("Click anywhere");
+        l.setBounds(50, 100, 200, 30);
+        add(l);
+        setSize(300, 200);
+        setLayout(null);
+        setVisible(true);
+        addMouseListener(this);
+    }
+
+    public void mouseClicked(MouseEvent e) {
+        l.setText("Mouse Clicked at: " + e.getX() + ", " + e.getY());
+    }
+
+    public void mousePressed(MouseEvent e) {}
+    public void mouseReleased(MouseEvent e) {}
+    public void mouseEntered(MouseEvent e) {}
+    public void mouseExited(MouseEvent e) {}
+
+    public static void main(String[] args) {
+        new MouseEventExample();
+    }
+}`,
+output:`
+---------------------------
+| Mouse Clicked at: 120,80 |
+---------------------------
+`
+},
+
+{
+title:"7. Get and Set State and Get Label of a Check Box",
+code:`import java.awt.Frame;
+import java.awt.Checkbox;
+import java.awt.event.ItemListener;
+import java.awt.event.ItemEvent;
+import java.awt.Label;
+
+public class CheckBoxStateExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("Checkbox State Example");
+        Checkbox cb = new Checkbox("Agree");
+        cb.setBounds(50, 50, 100, 30);
+        Label l = new Label("Unchecked");
+        l.setBounds(50, 100, 200, 30);
+
+        cb.addItemListener(new ItemListener() {
+            public void itemStateChanged(ItemEvent e) {
+                l.setText(cb.getLabel() + " is " + (cb.getState() ? "Checked" : "Unchecked"));
+            }
+        });
+
+        f.add(cb);
+        f.add(l);
+        f.setSize(300, 200);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| [ ] Agree               |
+| Agree is Unchecked      |
+---------------------------
+`
+},
+
+{
+title:"8. Create Check Boxes and Radio Buttons",
+code:`import java.awt.Frame;
+import java.awt.Checkbox;
+import java.awt.CheckboxGroup;
+
+public class CheckBoxRadioExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("Checkbox & Radio Example");
+        Checkbox cb1 = new Checkbox("Java");
+        Checkbox cb2 = new Checkbox("Python");
+        cb1.setBounds(50, 50, 100, 30);
+        cb2.setBounds(50, 90, 100, 30);
+
+        CheckboxGroup group = new CheckboxGroup();
+        Checkbox r1 = new Checkbox("Male", group, false);
+        Checkbox r2 = new Checkbox("Female", group, false);
+        r1.setBounds(200, 50, 100, 30);
+        r2.setBounds(200, 90, 100, 30);
+
+        f.add(cb1);
+        f.add(cb2);
+        f.add(r1);
+        f.add(r2);
+        f.setSize(400, 200);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+-------------------------------
+| [ ] Java    ( ) Male         |
+| [ ] Python  ( ) Female       |
+-------------------------------
+`
+},
+
+{
+title:"9. Create and Switch Between Frames using Buttons",
+code:`import java.awt.Frame;
+import java.awt.Button;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+public class SwitchFrameExample {
+    public static void main(String[] args) {
+        Frame f1 = new Frame("Frame 1");
+        Frame f2 = new Frame("Frame 2");
+
+        Button b = new Button("Go to Frame 2");
+        b.setBounds(50, 50, 150, 30);
+
+        b.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                f1.setVisible(false);
+                f2.setSize(300, 200);
+                f2.setLayout(null);
+                f2.setVisible(true);
+            }
+        });
+
+        f1.add(b);
+        f1.setSize(300, 200);
+        f1.setLayout(null);
+        f1.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| [Go to Frame 2]         |
+---------------------------
+
+After click:
+
+---------------------------
+| Frame 2                 |
+---------------------------
+`
+},
+
+{
+title:"10. Create and Set Border to Push Buttons",
+code:`  import java.awt.Frame;
+import java.awt.Button;
+import java.awt.Color;
+
+public class ButtonBorderExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("Button Border Example");
+        Button b = new Button("Click Me");
+        b.setBounds(50, 50, 100, 50);
+        b.setBackground(Color.CYAN);
+
+        f.add(b);
+        f.setSize(300, 200);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+             
+}`,
+output:`
+---------------------------
+| [Click Me] (Cyan Button)|
+---------------------------
+`
+},
+
+{
+title:"11. Create Scrollbars in Frame",
+code:`import java.awt.Frame;
+import java.awt.Scrollbar;
+
+public class ScrollbarExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("Scrollbar Example");
+
+        Scrollbar vertical = new Scrollbar(Scrollbar.VERTICAL, 0, 10, 0, 100);
+        Scrollbar horizontal = new Scrollbar(Scrollbar.HORIZONTAL, 0, 10, 0, 100);
+
+        vertical.setBounds(250, 50, 20, 150);
+        horizontal.setBounds(50, 200, 200, 20);
+
+        f.add(vertical);
+        f.add(horizontal);
+        f.setSize(300, 300);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| |                     |
+| |   (Vertical Scroll)  |
+| |_____________________ |
+|_______________________| 
+   (Horizontal Scrollbar)
+---------------------------
+`
+},
+
+{
+title:"12. Create List of Items and Allow Multiple Selection",
+code:`import java.awt.Frame;
+import java.awt.List;
+
+public class ListExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("List Example");
+        List l = new List(5, true); // multiple selection allowed
+        l.add("Java");
+        l.add("Python");
+        l.add("C");
+        l.add("C++");
+        l.add("JavaScript");
+
+        l.setBounds(50, 50, 100, 100);
+        f.add(l);
+        f.setSize(300, 300);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`---------------------------
+| [x] Java               |
+| [ ] Python             |
+| [x] C                  |
+| [ ] C++                |
+| [ ] JavaScript         |
+---------------------------
+(Multiple Selection)
+`
+},
+
+{
+title:"13. Create Choice (Dropdown) Menu in Frame",
+code:`import java.awt.Choice;
+import java.awt.Frame;
+
+public class ChoiceExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("Choice Example");
+        Choice c = new Choice();
+
+        c.add("Java");
+        c.add("Python");
+        c.add("C++");
+        c.add("JavaScript");
+
+        c.setBounds(50, 100, 150, 30);
+        f.add(c);
+        f.setSize(300, 300);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| ▼ Java (Dropdown)       |
+---------------------------
+Options:
+- Java
+- Python
+- C++
+- JavaScript
+`
+},
+
+
+{
+title:"14. Create Menu Bar with Menu and Menu Items",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class MenuExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("Menu Example");
+        MenuBar mb = new MenuBar();
+        Menu file = new Menu("File");
+        Menu edit = new Menu("Edit");
+
+        MenuItem newItem = new MenuItem("New");
+        MenuItem saveItem = new MenuItem("Save");
+        MenuItem exitItem = new MenuItem("Exit");
+
+        file.add(newItem);
+        file.add(saveItem);
+        file.add(exitItem);
+
+        mb.add(file);
+        mb.add(edit);
+        f.setMenuBar(mb);
+
+        f.setSize(300, 300);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| File  Edit             |
+|-------------------------|
+| New                    |
+| Save                   |
+| Exit                   |
+---------------------------
+`
+},
+
+{
+title:"15. Display Dialog Box on Button Click",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class DialogBoxExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("Dialog Example");
+        Button b = new Button("Show Dialog");
+        b.setBounds(100, 100, 100, 40);
+
+        b.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                Dialog d = new Dialog(f, "Message", true);
+                d.setLayout(new FlowLayout());
+                Label l = new Label("Hello! This is a Dialog Box.");
+                Button close = new Button("OK");
+                close.addActionListener(ae -> d.setVisible(false));
+                d.add(l);
+                d.add(close);
+                d.setSize(250, 150);
+                d.setVisible(true);
+            }
+        });
+
+        f.add(b);
+        f.setSize(300, 300);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| [Show Dialog]           |
+---------------------------
+
+Dialog Box:
+---------------------------
+| Hello! This is a Dialog |
+| [OK]                    |
+---------------------------
+`
+},
+
+
+{
+title:"16. Create Text Field and Display Input on Label",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class TextFieldLabelExample {
+    public static void main(String[] args) {
+        Frame f = new Frame("TextField Example");
+        TextField tf = new TextField();
+        Label l = new Label();
+        Button b = new Button("Submit");
+
+        tf.setBounds(50, 50, 150, 30);
+        b.setBounds(50, 100, 80, 30);
+        l.setBounds(50, 150, 200, 30);
+
+        b.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                l.setText("You entered: " + tf.getText());
+            }
+        });
+
+        f.add(tf); f.add(b); f.add(l);
+        f.setSize(300, 300);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| [__________]            |
+| [Submit]                |
+| You entered: Hello      |
+---------------------------
+`
+},
+
+
+{
+title:"17. Create Login Form using AWT",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class LoginForm {
+    public static void main(String[] args) {
+        Frame f = new Frame("Login Form");
+
+        Label l1 = new Label("Username:");
+        Label l2 = new Label("Password:");
+        TextField t1 = new TextField();
+        TextField t2 = new TextField();
+        t2.setEchoChar('*');
+        Button b = new Button("Login");
+
+        l1.setBounds(50, 50, 80, 30);
+        t1.setBounds(150, 50, 100, 30);
+        l2.setBounds(50, 100, 80, 30);
+        t2.setBounds(150, 100, 100, 30);
+        b.setBounds(100, 150, 80, 30);
+
+        f.add(l1); f.add(t1); f.add(l2); f.add(t2); f.add(b);
+        f.setSize(300, 250);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| Username: [______]      |
+| Password: [******]      |
+| [Login]                 |
+---------------------------
+`
+},
+
+{
+title:"18. Create Simple Calculator using AWT",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class Calculator {
+    public static void main(String[] args) {
+        Frame f = new Frame("Calculator");
+        TextField t1 = new TextField();
+        TextField t2 = new TextField();
+        TextField result = new TextField();
+
+        Button add = new Button("+");
+        Button sub = new Button("-");
+        Button mul = new Button("*");
+        Button div = new Button("/");
+
+        t1.setBounds(50, 50, 80, 30);
+        t2.setBounds(150, 50, 80, 30);
+        result.setBounds(100, 100, 100, 30);
+        add.setBounds(50, 150, 30, 30);
+        sub.setBounds(90, 150, 30, 30);
+        mul.setBounds(130, 150, 30, 30);
+        div.setBounds(170, 150, 30, 30);
+
+        ActionListener listener = new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                int a = Integer.parseInt(t1.getText());
+                int b = Integer.parseInt(t2.getText());
+                if (e.getSource() == add) result.setText(String.valueOf(a + b));
+                else if (e.getSource() == sub) result.setText(String.valueOf(a - b));
+                else if (e.getSource() == mul) result.setText(String.valueOf(a * b));
+                else if (e.getSource() == div) result.setText(String.valueOf(a / b));
+            }
+        };
+
+        add.addActionListener(listener);
+        sub.addActionListener(listener);
+        mul.addActionListener(listener);
+        div.addActionListener(listener);
+
+        f.add(t1); f.add(t2); f.add(result);
+        f.add(add); f.add(sub); f.add(mul); f.add(div);
+        f.setSize(300, 250);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| [5]   [3]               |
+| Result: [8]             |
+| [+] [-] [*] [/]         |
+---------------------------
+`
+},
+
+{
+title:"19. Create Frame and Close it using WindowListener",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class CloseFrameExample extends Frame {
+    public CloseFrameExample() {
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+        setSize(300, 200);
+        setVisible(true);
+    }
+    public static void main(String[] args) {
+        new CloseFrameExample();
+    }
+}`,
+output:`
+-------------------------------
+| [Frame Window]              |
+| (Closes when user clicks X) |
+-------------------------------
+`
+},
+
+{
+title:"20. Create Menu Driven Application using AWT",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class MenuDrivenApp {
+    public static void main(String[] args) {
+        Frame f = new Frame("Menu Driven App");
+        MenuBar mb = new MenuBar();
+        Menu file = new Menu("File");
+        MenuItem exit = new MenuItem("Exit");
+
+        exit.addActionListener(e -> f.dispose());
+
+        file.add(exit);
+        mb.add(file);
+        f.setMenuBar(mb);
+        f.setSize(300, 200);
+        f.setLayout(null);
+        f.setVisible(true);
+    }
+}`,
+output:`
+---------------------------
+| File ▼                 |
+|-------------------------|
+| Exit                   |
+---------------------------
+(Click Exit → Frame closes)
+`
+},
+
+
+    ];
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>

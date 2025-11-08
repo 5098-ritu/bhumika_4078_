@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">PACKAGE - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(1)">1. Access java.util.Date using import keyword</div>
+      <div class="question" onclick="showProgram(2)">2. Access java.util.Date using qualified way</div>
+      <div class="question" onclick="showProgram(3)">3. Access java.util.Date using import keyword with inheritance</div>
+      <div class="question" onclick="showProgram(4)">4. Access java.util.Date using qualified way with inheritance</div>
+      <div class="question" onclick="showProgram(5)">5. Create a package with multiple default classes</div>
+      <div class="question" onclick="showProgram(6)">6. Create a package with 4 public classes and access them</div>
+      <div class="question" onclick="showProgram(7)">7. Perform employee payroll using packages</div>
+      <div class="question" onclick="showProgram(8)">8. Package with protected members accessed in another class</div>
+      <div class="question" onclick="showProgram(9)">9. Create nested package c4.sample with protected access</div>
+      <div class="question" onclick="showProgram(10)">10. Package with public members accessed externally</div>
+
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    
+ const programs = {
+      1: {
+        title: "1. Print current date using import",
+        code: `import java.util.Date;
+class CurDate {
+  public static void main(String[] args) {
+    Date curdate = new Date();
+    System.out.println(curdate);
+  }
+}`,
+        output: "Sat Sep 27 19:40:03 IST 2025"
+      },
+      2: {
+        title: "2. Print current date using qualified name",
+        code: `class curdateQ {
+  public static void main(String st[]) {
+    java.util.Date curdateQ = new java.util.Date();
+    System.out.println(curdateQ);
+  }
+}`,
+        output: "Sat Sep 27 19:40:03 IST 2025"
+      },
+      3: {
+        title: "3. Print current date (inherit Date, import)",
+        code: `import java.util.Date;
+class date extends Date {
+  public static void main(String st[]) {
+    date d = new date();
+    System.out.println(d);
+  }
+}`,
+        output: "Sat Sep 27 19:40:03 IST 2025"
+      },
+      4: {
+        title: "4. Print current date (inherit Date, qualified)",
+        code: `class date extends java.util.Date {
+  public static void main(String st[]) {
+    date d = new date();
+    System.out.println(d);
+  }
+}`,
+        output: "Sat Sep 27 19:40:03 IST 2025"
+      },
+      5: {
+        title: "5. Package with multiple default classes",
+        code: `package p1;
+class a {
+  void show() {
+    System.out.println("in class a");
+  }
+}
+class b {
+  void show() {
+    System.out.println("in class b");
+  }
+}
+class c {
+  void show() {
+    System.out.println("in class c");
+  }
+}
+class main {
+  public static void main(String st[]) {
+    a obj = new a();
+    b obj1 = new b();
+    c obj2 = new c();
+    obj.show();
+    obj1.show();
+    obj2.show();
+  }
+}`,
+        output: "in class a\nin class b\nin class c"
+      },
+      6: {
+        title: "6. Package with 4 public classes",
+        code: `package p6;
+public class A {
+  public void show() {
+    System.out.println("in the class a");
+  }
+}
+
+package p6;
+public class b {
+  public void show() {
+    System.out.println("in the class b");
+  }
+}
+
+package p6;
+public class c {
+  public void show() {
+    System.out.println("in the class c");
+  }
+}
+
+package p6;
+public class d {
+  public void show() {
+    System.out.println("in the class d");
+  }
+}
+
+import p6.*;
+class m {
+  public static void main(String st[]) {
+    A obj1 = new A();
+    b obj2 = new b();
+    c obj3 = new c();
+    d obj4 = new d();
+    obj1.show();
+    obj2.show();
+    obj3.show();
+    obj4.show();
+  }
+}`,
+        output: "in the class a\nin the class b\nin the class c\nin the class d"
+      },
+      7: {
+        title: "7. Employee payroll using package",
+        code: `// File: employee/Emp.java
+package employe;
+public class emp {
+  String name;
+  int empid;
+  char category;
+  double bpay;
+  public double hra, da, allowance, grosspay, pf, incometax, npay;
+
+  public emp(String name, int empid, char category, double bpay) {
+    this.name = name; this.empid = empid; this.category = category; this.bpay = bpay;
+  }
+  public void cal() {
+    hra = 0.3 * bpay;
+    da = 0.1 * bpay;
+    allowance = 500;
+    grosspay = bpay + hra + da + allowance;
+    incometax = 0.1 * grosspay;
+    pf = 0.12 * bpay;
+    npay = grosspay - (pf + incometax);
+  }
+  public void display() {
+    System.out.println("Employee Name: " + name);
+    System.out.println("Employee ID: " + empid);
+    System.out.println("Category: " + category);
+    System.out.println("Net Pay: " + npay);
+  }
+}
+
+// File: Emppay.java
+import employe.emp;
+public class emppay {
+  public static void main(String st[]) {
+    emp e = new emp("Manjor", 12, 'A', 50000);
+    e.cal();
+    e.display();
+  }
+}`,
+        output: "Employee Name: Manjor\nEmployee ID: 12\nCategory: A\nNet Pay: 22600.0"
+      },
+      8: {
+        title: "8. Package with public class & protected members",
+        code: `package p8;
+public class pack8 {
+  protected int x = 10;
+  protected void show() {
+    System.out.println("Value of x = " + x);
+  }
+}
+
+//sub1.java
+import p8.pack8;
+class sub1 extends pack8 {
+  public static void main(String st[]) {
+    sub1 obj = new sub1();
+    System.out.println("Accessing protected variable: " + obj.x);
+    obj.show();
+  }
+}`,
+        output: "Accessing protected variable: 10\nValue of x = 10"
+      },
+      9: {
+        title: "9. Nested package c4.sample",
+        code: `package c4.sample;
+public class pack9 {
+  protected int x = 10;
+  protected void sw() {
+    System.out.println("in the class pack9");
+  }
+}
+
+//pak9.java
+import c4.sample.pack9;
+public class pak9 extends pack9 {
+  public static void main(String st[]) {
+    pak9 obj = new pak9();
+    System.out.println(obj.x);
+    obj.sw();
+  }
+}`,
+        output: "10\nin the class pack9"
+      },
+      10: {
+        title: "10. Package with public class & members",
+        code: `package p10;
+public class pack10 {
+  public int x = 10;
+  public int y = 20;
+}
+
+//pak10.java
+import p10.pack10;
+class b {
+  public static void main(String st[]) {
+    pack10 obj = new pack10();
+    System.out.println(obj.x);
+    System.out.println(obj.y);
+  }
+}`,
+        output: "10\n20"
+      }
+    };
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>

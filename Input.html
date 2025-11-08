@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">INPUT/OUTPUT - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(0)">Q1. Enter the character from user using InputStreamReader.</div>
+      <div class="question" onclick="showProgram(1)">Q2. Enter the string from user using BufferedStreamReader.</div>
+<div class="question" onclick="showProgram(2)">Q3. Enter the integer from user using Scanner class.</div>
+<div class="question"
+onclick="showProgram(3)">Q4. Enter the float from user using Scanner class .</div>
+<div class="question"
+onclick="showProgram(4)">Q5. Enter the double from user using Scanner class.</div>
+<div class="question"
+onclick="showProgram(5)">Q6. Enter the boolean from user using Scanner class
+.</div>
+<div class="question"
+onclick="showProgram(6)">Q7.Enter the short integer from user using Scanner class.</div>
+<div class="question"
+onclick="showProgram(7)">Q8. Enter the long integer from user using Scanner class.</div>
+<div class="question"
+onclick="showProgram(8)">Q9. Get all characters from the file and display on the screen.</div>
+<div class="question"
+onclick="showProgram(9)">Q10. Get all characters from the file, count number of lines, words, characters and display on the screen.</div>
+
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = [
+      {
+        title: "1. Enter the character from user using InputStreamReader",
+        code: `import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class InputStreamReaderExample {
+
+    public static void main(String[] args) {
+        InputStreamReader reader = new InputStreamReader(System.in);
+
+        System.out.print("Enter a character: ");
+
+        try {
+          
+            char ch = (char) reader.read();
+            System.out.println("You entered: " + ch);
+        } catch (IOException e) {
+            System.out.println("An error occurred while reading input: " + e.getMessage());
+        }
+    }
+}
+
+}`,
+
+      output: `Enter a character: A
+You entered: A
+`
+      },
+      {
+        title: "2. Enter the string from user using BufferedStreamReader",
+        code: ` import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.IOException;
+
+public class BufferedReaderExample {
+
+    public static void main(String[] args) {
+        
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+
+        System.out.print("Enter a string: ");
+        try {
+          
+            String input = reader.readLine();
+            System.out.println("You entered: " + input);
+        } catch (IOException e) {
+            System.out.println("Error reading input: " + e.getMessage());
+        }
+    }
+}
+  }`,
+        output: `Enter a string: Hello, Java!
+You entered: Hello, Java!
+`
+      },
+{
+title:"3. Enter the integer from user using Scanner class",
+code:`import java.util.Scanner;
+
+public class ScannerIntegerExample {
+
+    public static void main(String[] args) {
+       
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter an integer: ");
+        try {
+            int number = scanner.nextInt(); 
+            System.out.println("You entered: " + number);
+        } catch (Exception e) {
+            System.out.println("Invalid input! Please enter a valid integer.");
+        }
+
+        scanner.close();
+    }
+}
+}`,
+output:`Enter an integer: 42
+You entered: 42
+
+Invaild input:-
+Enter an integer: hello
+Invalid input! Please enter a valid integer.
+`
+},
+{
+title:"4. Enter the float from user using Scanner class",
+code:` import java.util.Scanner;
+
+public class ScannerFloatExample {
+
+    public static void main(String[] args) {
+   
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a float number: ");
+        try {
+            float number = scanner.nextFloat(); 
+            System.out.println("You entered: " + number);
+        } catch (Exception e) {
+            System.out.println("Invalid input! Please enter a valid float number.");
+        }
+
+        scanner.close();
+    }
+}
+}`,
+output:`Enter a float number: 3.14
+You entered: 3.14
+`
+},
+{
+title:"5. Enter the double from user using Scanner class",
+code:`import java.util.Scanner;
+
+public class ScannerDoubleExample {
+
+    public static void main(String[] args) {
+       
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a double value: ");
+        try {
+            double number = scanner.nextDouble();
+            System.out.println("You entered: " + number);
+        } catch (Exception e) {
+            System.out.println("Invalid input! Please enter a valid double value.");
+        }
+
+        scanner.close();
+    }
+}
+}`,
+output:`Enter a double value: 99.99
+You entered: 99.99
+
+`
+},
+{
+title:"6. Enter the boolean from user using Scanner class",
+code:`import java.util.Scanner;
+
+public class ScannerBooleanExample {
+
+    public static void main(String[] args) {
+   
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a boolean value (true/false): ");
+        try {
+            boolean value = scanner.nextBoolean();  
+            System.out.println("You entered: " + value);
+        } catch (Exception e) {
+            System.out.println("Invalid input! Please enter either 'true' or 'false'.");
+        }
+
+        scanner.close();
+    }
+}
+}`,
+output:`Enter a boolean value (true/false): true
+You entered: true
+`
+},
+{
+title:"7. Enter the short integer from user using Scanner class",
+code:`import java.util.Scanner;
+
+public class ScannerShortExample {
+
+    public static void main(String[] args) {
+       
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a short integer: ");
+        try {
+            short number = scanner.nextShort();  
+            System.out.println("You entered: " + number);
+        } catch (Exception e) {
+            System.out.println("Invalid input! Please enter a valid short integer.");
+        }
+
+        scanner.close();
+    }
+}
+}`,
+output:`Enter a short integer: 12345
+You entered: 12345
+`
+},
+{
+title:"8. Enter the long integer from user using Scanner class",
+code:`import java.util.Scanner;
+
+public class ScannerLongExample {
+
+    public static void main(String[] args) {
+      
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a long integer: ");
+        try {
+            long number = scanner.nextLong();  // Read long value
+            System.out.println("You entered: " + number);
+        } catch (Exception e) {
+            System.out.println("Invalid input! Please enter a valid long integer.");
+        }
+
+        scanner.close();
+    }
+}
+
+}`,
+output:`Enter a long integer: 1234567890123
+You entered: 1234567890123
+`
+},
+{
+title:"9. Get all characters from the file and display on the screen",
+code:`import java.io.FileReader;
+import java.io.IOException;
+
+public class ReadCharactersFromFile {
+
+    public static void main(String[] args) {
+        String filePath = "sample.txt"; 
+
+        try (FileReader reader = new FileReader(filePath)) {
+            int character;
+
+            System.out.println("Contents of the file:");
+            while ((character = reader.read()) != -1) {
+                System.out.print((char) character);  
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error reading the file: " + e.getMessage());
+        }
+    }
+}
+
+}`,
+output:`Example file:-
+Hello, world!
+This is a file.
+Out:-
+Contents of the file:
+Hello, world!
+This is a file.
+`
+},
+{
+title:"10. Get all characters from the file, count number of lines, words, characters and display on the screen",
+code:`import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class FileStatistics {
+
+    public static void main(String[] args) {
+        String filePath = "sample.txt";
+
+        int lineCount = 0;
+        int wordCount = 0;
+        int charCount = 0;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+
+            System.out.println("Contents of the file:\n");
+
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+
+                lineCount++;  // Count line
+                charCount += line.length();  
+                
+                String[] words = line.trim().split("\\s+");
+                if (!line.trim().isEmpty()) {
+                    wordCount += words.length;
+                }
+            }
+            System.out.println("\n--- File Statistics ---");
+            System.out.println("Lines: " + lineCount);
+            System.out.println("Words: " + wordCount);
+            System.out.println("Characters: " + charCount);
+
+        } catch (IOException e) {
+            System.out.println("Error reading the file: " + e.getMessage());
+        }
+    }
+}
+
+}`,
+output:`Contents of the file:
+
+Hello world!
+This is a simple file.
+It has three lines.
+
+--- File Statistics ---
+Lines: 3
+Words: 10
+Characters: 54
+`
+},
+];
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>

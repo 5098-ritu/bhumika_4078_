@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+      white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">GRAPHICS - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(0)">Q1. Create a simple AWT application that displays a button with FlowLayout manager.</div>
+<div class="question" onclick="showProgram(1)">Q2. Create a simple AWT application that displays a button with Custom Layout.</div>
+<div class="question" onclick="showProgram(2)">Q3. Create a simple AWT application that displays multiple buttons with BorderLayout manager (North, East, West, South, Center).</div>
+<div class="question" onclick="showProgram(3)">Q4. Create a simple AWT application that displays a TextField with FlowLayout manager.</div>
+<div class="question" onclick="showProgram(4)">Q5 Create a simple AWT application that displays a TextField with Custom Layout.</div>
+<div class="question" onclick="showProgram(5)">Q6. Create a simple AWT application that displays a Checkbox with FlowLayout manager.</div>
+<div class="question" onclick="showProgram(6)">Q7. Create a simple AWT application that displays a Checkbox with Custom Layout.</div>
+<div class="question" onclick="showProgram(7)">Q8. Create a simple AWT application that displays a Label with FlowLayout manager.</div>
+<div class="question" onclick="showProgram(8)">Q9. Create a simple AWT application that displays a Label with Custom Layout.</div>
+<div class="question" onclick="showProgram(9)">Q10. Create a simple AWT application that displays a Choice with FlowLayout manager.</div>
+<div class="question" onclick="showProgram(10)">Q11. Create a simple AWT application that displays a Choice with Custom Layout.</div>
+<div class="question" onclick="showProgram(11)">Q12. Create a simple AWT application that displays a CheckboxGroup with FlowLayout manager.</div>
+<div class="question" onclick="showProgram(12)">Q13. Create a simple AWT application that displays a CheckboxGroup with Custom Layout.</div>
+<div class="question" onclick="showProgram(13)">Q14. Create a simple AWT application that displays a List with FlowLayout manager.</div>
+<div class="question" onclick="showProgram(14)">Q15. Create a simple AWT application that displays a List with Custom Layout.</div>
+<div class="question" onclick="showProgram(15)">Q16. Create a simple AWT application that displays a TextArea with FlowLayout manager.</div>
+<div class="question" onclick="showProgram(16)">Q17. Create a simple AWT application that displays a TextArea with Custom Layout.</div>
+<div class="question" onclick="showProgram(17)">Q18. Create a simple AWT application design a calculator that displays buttons, TextField with GridLayout manager.</div>
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = [
+      {
+        title: "1. Create a simple AWT application that displays a button with FlowLayout manager.",
+        code: `import java.awt.*;
+import java.awt.event.*;
+
+public class SimpleAWTButton {
+    public static void main(String[] args) {
+        Frame frame = new Frame("AWT Button Example");
+        frame.setLayout(new FlowLayout());
+
+        Button button = new Button("Click Me");
+        frame.add(button);
+
+        frame.setSize(300, 200);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+} 
+}`,
+        output:`[ Click Me ]
+`
+      },
+      {
+        title: "2. Create a simple AWT application that displays a button with Custom Layout.",
+        code: `import java.awt.*;
+import java.awt.event.*;
+
+public class CustomLayoutAWT {
+    public static void main(String[] args) {
+        Frame frame = new Frame("Custom Layout Example");
+        frame.setLayout(null);
+
+        Button button = new Button("Click Me");
+        button.setBounds(100, 80, 100, 40);
+        frame.add(button);
+
+        frame.setSize(300, 200);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+ }`,
+        output: `[ Click Me ]
+Output After Update:
+Button was clicked!
+`
+      },
+{
+title:"3. Create a simple AWT application that displays multiple buttons with BorderLayout manager (North, East, West, South, Center).",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class BorderLayoutAWT {
+    public static void main(String[] args) {
+        Frame frame = new Frame("BorderLayout Example");
+        frame.setLayout(new BorderLayout());
+
+        Button northButton = new Button("North");
+        Button southButton = new Button("South");
+        Button eastButton = new Button("East");
+        Button westButton = new Button("West");
+        Button centerButton = new Button("Center");
+
+        frame.add(northButton, BorderLayout.NORTH);
+        frame.add(southButton, BorderLayout.SOUTH);
+        frame.add(eastButton, BorderLayout.EAST);
+        frame.add(westButton, BorderLayout.WEST);
+        frame.add(centerButton, BorderLayout.CENTER);
+
+        frame.setSize(400, 300);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`Region	Button Shown
+North	[ North ]
+South	[ South ]
+East	[ East ]
+West	[ West ]
+Center	[ Center ]
+
+The North button is at the top of the window.
+
+The South button is at the bottom.
+
+The East button is aligned to the right.
+
+The West button is aligned to the left.
+
+The Center button fills the remaining middle space.
+`
+},
+
+{
+title:"4. Create a simple AWT application that displays a TextField with FlowLayout manager.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class TextFieldFlowLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("TextField Example");
+        frame.setLayout(new FlowLayout());
+
+        TextField textField = new TextField(20);
+        frame.add(textField);
+
+        frame.setSize(300, 150);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}        
+}`,
+output:`[                    ]   ← Empty TextField (20 columns wide)
+[ Hello World       ]   ← after typing in the field
+`
+},
+
+{
+title:"5. Create a simple AWT application that displays a TextField with Custom Layout.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class TextFieldCustomLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("Custom Layout TextField");
+        frame.setLayout(null);
+
+        TextField textField = new TextField();
+        textField.setBounds(80, 70, 140, 30);
+        frame.add(textField);
+
+        frame.setSize(300, 200);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`
+[              ]   ← You can click and type here
+`
+},
+
+{
+title:"6. Create a simple AWT application that displays a Checkbox with FlowLayout manager.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class CheckboxFlowLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("Checkbox Example");
+        frame.setLayout(new FlowLayout());
+
+        Checkbox checkbox = new Checkbox("Accept Terms");
+        frame.add(checkbox);
+
+        frame.setSize(300, 150);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`[ ] Accept Terms
+`
+},
+
+{
+title:"7. Create a simple AWT application that displays a Checkbox with Custom Layout.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class CheckboxCustomLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("Checkbox Custom Layout");
+        frame.setLayout(null);
+
+        Checkbox checkbox = new Checkbox("Accept Terms");
+        checkbox.setBounds(100, 80, 150, 30);
+        frame.add(checkbox);
+
+        frame.setSize(350, 200);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`
+[ ] Accept Terms
+`
+},
+
+{
+title:"8. Create a simple AWT application that displays a Label with FlowLayout manager.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class LabelFlowLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("Label Example");
+        frame.setLayout(new FlowLayout());
+
+        Label label = new Label("Hello, AWT Label!");
+        frame.add(label);
+
+        frame.setSize(300, 150);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`Hello, AWT Label!
+`
+},
+
+{
+title:"9. Create a simple AWT application that displays a Label with Custom Layout.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class LabelCustomLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("Label Custom Layout");
+        frame.setLayout(null);
+
+        Label label = new Label("Hello, Custom Layout!");
+        label.setBounds(80, 70, 200, 30);
+        frame.add(label);
+
+        frame.setSize(300, 200);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+
+}`,
+output:`Hello, Custom Layout!
+`
+},
+
+{
+title:"10. Create a simple AWT application that displays a Choice with FlowLayout manager.",
+code:`   import java.awt.*;
+import java.awt.event.*;
+
+public class ChoiceFlowLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("Choice Example");
+        frame.setLayout(new FlowLayout());
+
+        Choice choice = new Choice();
+        choice.add("Option 1");
+        choice.add("Option 2");
+        choice.add("Option 3");
+        choice.add("Option 4");
+        frame.add(choice);
+
+        frame.setSize(300, 150);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}           
+}`,
+output:`Option 1
+Option 2
+Option 3
+Option 4
+`
+},
+
+{
+title:"11. Create a simple AWT application that displays a Choice with Custom Layout.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class ChoiceCustomLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("Choice Custom Layout");
+        frame.setLayout(null);
+
+        Choice choice = new Choice();
+        choice.add("Option 1");
+        choice.add("Option 2");
+        choice.add("Option 3");
+        choice.add("Option 4");
+        choice.setBounds(80, 70, 150, 30);
+        frame.add(choice);
+
+        frame.setSize(300, 200);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`Option 1
+Option 2
+Option 3
+Option 4
+`
+},
+
+{
+title:"12. Create a simple AWT application that displays a CheckboxGroup with FlowLayout manager.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class CheckboxGroupFlowLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("CheckboxGroup Example");
+        frame.setLayout(new FlowLayout());
+
+        CheckboxGroup group = new CheckboxGroup();
+
+        Checkbox option1 = new Checkbox("Option 1", group, false);
+        Checkbox option2 = new Checkbox("Option 2", group, false);
+        Checkbox option3 = new Checkbox("Option 3", group, false);
+
+        frame.add(option1);
+        frame.add(option2);
+        frame.add(option3);
+
+        frame.setSize(300, 150);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+
+}`,
+output:`( ) Option 1  
+ ( ) Option 2 
+  ( ) Option 3
+`
+},
+
+{
+title:"13. Create a simple AWT application that displays a CheckboxGroup with Custom Layout.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class CheckboxGroupCustomLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("CheckboxGroup Custom Layout");
+        frame.setLayout(null);
+
+        CheckboxGroup group = new CheckboxGroup();
+
+        Checkbox option1 = new Checkbox("Option 1", group, false);
+        option1.setBounds(100, 50, 100, 30);
+        Checkbox option2 = new Checkbox("Option 2", group, false);
+        option2.setBounds(100, 90, 100, 30);
+        Checkbox option3 = new Checkbox("Option 3", group, false);
+        option3.setBounds(100, 130, 100, 30);
+
+        frame.add(option1);
+        frame.add(option2);
+        frame.add(option3);
+
+        frame.setSize(300, 250);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`( ) Option 1
+( ) Option 2
+( ) Option 3
+`
+},
+
+
+{
+title:"14. Create a simple AWT application that displays a List with FlowLayout manager.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class ListFlowLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("List Example");
+        frame.setLayout(new FlowLayout());
+
+        List list = new List(4, false);  // 4 visible rows, single selection
+        list.add("Item 1");
+        list.add("Item 2");
+        list.add("Item 3");
+        list.add("Item 4");
+        list.add("Item 5");
+
+        frame.add(list);
+
+        frame.setSize(300, 200);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`Item 1
+Item 2
+Item 3
+Item 4
+`
+},
+
+{
+title:"15. Create a simple AWT application that displays a List with Custom Layout.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class ListCustomLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("List Custom Layout");
+        frame.setLayout(null);
+
+        List list = new List(4, false);  // 4 visible rows, single selection
+        list.add("Item 1");
+        list.add("Item 2");
+        list.add("Item 3");
+        list.add("Item 4");
+        list.add("Item 5");
+
+        list.setBounds(80, 60, 150, 80);
+        frame.add(list);
+
+        frame.setSize(300, 200);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`Item 1
+Item 2
+Item 3
+Item 4
+`
+},
+
+{
+title:"16. Create a simple AWT application that displays a TextArea with FlowLayout manager.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class TextAreaFlowLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("TextArea Example");
+        frame.setLayout(new FlowLayout());
+
+        TextArea textArea = new TextArea(5, 30);  // 5 rows, 30 columns
+        frame.add(textArea);
+
+        frame.setSize(400, 250);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`
++---------------------------------------------+
+|                 TextArea Example            |
+| +-----------------------------------------+ |
+| |                                         | |
+| |                                         | |
+| |                                         | |
+| |                                         | |
+| |                                         | |
+| +-----------------------------------------+ |
+|                                             |
++---------------------------------------------+
+`
+},
+
+{
+title:"17. Create a simple AWT application that displays a TextArea with Custom Layout.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class TextAreaCustomLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("TextArea Custom Layout");
+        frame.setLayout(null);
+
+        TextArea textArea = new TextArea();
+        textArea.setBounds(50, 60, 300, 150);
+        frame.add(textArea);
+
+        frame.setSize(400, 300);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+}`,
+output:`
++--------------------------------------------+
+|           TextArea Custom Layout           |
+|                                            |
+|   +------------------------------------+   |
+|   |                                    |   |
+|   |                                    |   |
+|   |                                    |   |
+|   |                                    |   |
+|   |                                    |   |
+|   +------------------------------------+   |
+|                                            |
++--------------------------------------------+
+`
+},
+
+{
+title:"18. Create a simple AWT application design a calculator that displays buttons, TextField with GridLayout manager.",
+code:`import java.awt.*;
+import java.awt.event.*;
+
+public class CalculatorGridLayout {
+    public static void main(String[] args) {
+        Frame frame = new Frame("Simple Calculator");
+        frame.setLayout(new BorderLayout());
+
+        TextField textField = new TextField();
+        textField.setEditable(false);
+        frame.add(textField, BorderLayout.NORTH);
+
+        Panel buttonPanel = new Panel();
+        buttonPanel.setLayout(new GridLayout(4, 4, 5, 5)); // 4x4 grid with gaps
+
+        String[] buttons = {
+            "7", "8", "9", "/",
+            "4", "5", "6", "*",
+            "1", "2", "3", "-",
+            "0", ".", "=", "+"
+        };
+
+        for (String label : buttons) {
+            Button btn = new Button(label);
+            buttonPanel.add(btn);
+        }
+
+        frame.add(buttonPanel, BorderLayout.CENTER);
+
+        frame.setSize(300, 400);
+        frame.setVisible(true);
+
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                frame.dispose();
+            }
+        });
+    }
+}
+
+}`,
+output:`
++--------------------------------+
+| [ <-- TextField (non-editable)]|  
++--------------------------------+
+|  7    |  8     |  9    |  /    |
+|--------------------------------|
+|  4    |  5     |  6    |  *    |
+|--------------------------------|
+|  1    |  2     |  3    |  -    |
+|--------------------------------|
+|  0    |  .     |  =    |  +    |
++--------------------------------+
+`
+},
+
+    ];
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>

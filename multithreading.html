@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+      white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">APPLETS - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(0)">Q1. Write a Java program to create a basic Java thread that prints "Hello, World!" when executed.</div>
+<div class="question" onclick="showProgram(1)">Q2. Write a Java program that creates two threads to find and print even and odd numbers from 1 to 20.</div>
+<div class="question" onclick="showProgram(2)">Q3. Write a Java program that sorts an array of integers using multiple threads.</div>
+<div class="question" onclick="showProgram(3)">Q4. Write a Java program that performs matrix multiplication using multiple threads.</div>
+<div class="question" onclick="showProgram(4)">Q5. Write a Java program that calculates the sum of all prime numbers up to a given limit using multiple threads.</div>
+<div class="question" onclick="showProgram(5)">Q6. Write a Java program to implement a concurrent web crawler that crawls multiple websites simultaneously using threads.</div>
+<div class="question" onclick="showProgram(6)">Q7. Write a Java program that creates a bank account with concurrent deposits and withdrawals using threads.</div>
+<div class="question" onclick="showProgram(7)">Q8. Create the program to create multiple threads by using Runnbale interface</div>
+<div class="question" onclick="showProgram(8)">Q9. Create the program to create multiple threads by using Thread class</div>
+<div class="question" onclick="showProgram(9)">Q10.Create the program to create multiple threads, set its name and its priority.</div>
+<div class="question" onclick="showProgram(10)">Q11. Create the program to create multiple threads, show an example of synchronization keyword.</div>
+<div class="question" onclick="showProgram(11)">Q12. Create the program to create multiple threads, show an example of notify, notifyall, wait, resume, sleep methods.</div>
+<div class="question" onclick="showProgram(12)">Q13. Create the program to create multiple threads, show an example of join and yield methods.</div>
+
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = [
+      {
+        title: "1. Write a Java program to create a basic Java thread that prints Hello, World! when executed.",
+        code: `class HelloWorldThread extends Thread {
+    public void run() {
+        System.out.println("Hello, World!");
+    }
+
+    public static void main(String[] args) {
+        // Create a thread object
+        HelloWorldThread thread = new HelloWorldThread();
+        
+        // Start the thread
+        thread.start();
+    }
+}
+}`,
+        output:`Hello, World!`
+      },
+      {
+        title: "2. Write a Java program that creates two threads to find and print even and odd numbers from 1 to 20.",
+        code: `// File: EvenOddThreads.java
+class EvenThread extends Thread {
+    public void run() {
+        System.out.println("Even numbers from 1 to 20:");
+        for (int i = 1; i <= 20; i++) {
+            if (i % 2 == 0) {
+                System.out.println("Even: " + i);
+            }
+        }
+    }
+}
+
+class OddThread extends Thread {
+    public void run() {
+        System.out.println("Odd numbers from 1 to 20:");
+        for (int i = 1; i <= 20; i++) {
+            if (i % 2 != 0) {
+                System.out.println("Odd: " + i);
+            }
+        }
+    }
+}
+
+public class EvenOddThreads {
+    public static void main(String[] args) {
+        EvenThread evenThread = new EvenThread();
+        OddThread oddThread = new OddThread();
+
+        evenThread.start();
+        oddThread.start();
+    }
+}
+ }`,
+        output: `Even numbers from 1 to 20:
+Even: 2
+Even: 4
+Even: 6
+Even: 8
+Even: 10
+Even: 12
+Even: 14
+Even: 16
+Even: 18
+Even: 20
+Odd numbers from 1 to 20:
+Odd: 1
+Odd: 3
+Odd: 5
+Odd: 7
+Odd: 9
+Odd: 11
+Odd: 13
+Odd: 15
+Odd: 17
+Odd: 19
+`
+      },
+{
+title:"3. Write a Java program that sorts an array of integers using multiple threads.",
+code:`import java.util.Arrays;
+
+class SortThread extends Thread {
+    private int[] arr;
+
+    public SortThread(int[] arr) {
+        this.arr = arr;
+    }
+
+    public void run() {
+        Arrays.sort(arr);
+    }
+
+    public int[] getSortedArray() {
+        return arr;
+    }
+}
+
+public class MultiThreadedSort {
+    public static void main(String[] args) {
+        int[] array = {38, 27, 43, 3, 9, 82, 10, 15, 7, 55};
+
+        System.out.println("Original Array:");
+        System.out.println(Arrays.toString(array));
+
+        // Split the array into two halves
+        int mid = array.length / 2;
+        int[] firstHalf = Arrays.copyOfRange(array, 0, mid);
+        int[] secondHalf = Arrays.copyOfRange(array, mid, array.length);
+
+        // Create two sorting threads
+        SortThread thread1 = new SortThread(firstHalf);
+        SortThread thread2 = new SortThread(secondHalf);
+
+        // Start both threads
+        thread1.start();
+        thread2.start();
+
+        // Wait for both threads to finish
+        try {
+            thread1.join();
+            thread2.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        // Merge the sorted halves
+        int[] sortedArray = merge(thread1.getSortedArray(), thread2.getSortedArray());
+
+        System.out.println("\nSorted Array:");
+        System.out.println(Arrays.toString(sortedArray));
+    }
+
+    // Merge two sorted arrays
+    private static int[] merge(int[] arr1, int[] arr2) {
+        int[] merged = new int[arr1.length + arr2.length];
+        int i = 0, j = 0, k = 0;
+
+        while (i < arr1.length && j < arr2.length) {
+            if (arr1[i] <= arr2[j]) {
+                merged[k++] = arr1[i++];
+            } else {
+                merged[k++] = arr2[j++];
+            }
+        }
+
+        while (i < arr1.length) {
+            merged[k++] = arr1[i++];
+        }
+
+        while (j < arr2.length) {
+            merged[k++] = arr2[j++];
+        }
+
+        return merged;
+    }
+}
+}`,
+output:`Original Array:
+[38, 27, 43, 3, 9, 82, 10, 15, 7, 55]
+
+Sorted Array:
+[3, 7, 9, 10, 15, 27, 38, 43, 55, 82]
+`
+},
+
+{
+title:"4. Write a Java program that performs matrix multiplication using multiple threads.",
+code:`class MatrixMultiplicationThread extends Thread {
+    private int row;
+    private int[][] A;
+    private int[][] B;
+    private int[][] result;
+
+    public MatrixMultiplicationThread(int row, int[][] A, int[][] B, int[][] result) {
+        this.row = row;
+        this.A = A;
+        this.B = B;
+        this.result = result;
+    }
+
+    public void run() {
+        int colsB = B[0].length;
+        int colsA = A[0].length;
+
+        for (int j = 0; j < colsB; j++) {
+            int sum = 0;
+            for (int k = 0; k < colsA; k++) {
+                sum += A[row][k] * B[k][j];
+            }
+            result[row][j] = sum;
+        }
+    }
+}
+
+public class MultiThreadedMatrixMultiplication {
+    public static void main(String[] args) {
+        int[][] A = {
+            {1, 2, 3},
+            {4, 5, 6},
+            {7, 8, 9}
+        };
+
+        int[][] B = {
+            {9, 8, 7},
+            {6, 5, 4},
+            {3, 2, 1}
+        };
+
+        int rowsA = A.length;
+        int colsB = B[0].length;
+        int[][] result = new int[rowsA][colsB];
+
+        // Create and start one thread per row
+        MatrixMultiplicationThread[] threads = new MatrixMultiplicationThread[rowsA];
+        for (int i = 0; i < rowsA; i++) {
+            threads[i] = new MatrixMultiplicationThread(i, A, B, result);
+            threads[i].start();
+        }
+
+        // Wait for all threads to finish
+        for (int i = 0; i < rowsA; i++) {
+            try {
+                threads[i].join();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+
+        // Print the result matrix
+        System.out.println("Resultant Matrix (A x B):");
+        for (int i = 0; i < rowsA; i++) {
+            for (int j = 0; j < colsB; j++) {
+                System.out.print(result[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+}`,
+output:`Resultant Matrix (A x B):
+30 24 18 
+84 69 54 
+138 114 90 
+`
+},
+
+{
+title:"5. Write a Java program that calculates the sum of all prime numbers up to a given limit using multiple threads.",
+code:`class PrimeSumThread extends Thread {
+    private int start;
+    private int end;
+    private long partialSum = 0;
+
+    public PrimeSumThread(int start, int end) {
+        this.start = start;
+        this.end = end;
+    }
+
+    // Method to check if a number is prime
+    private boolean isPrime(int n) {
+        if (n < 2) return false;
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+
+    public void run() {
+        for (int i = start; i <= end; i++) {
+            if (isPrime(i)) {
+                partialSum += i;
+            }
+        }
+    }
+
+    public long getPartialSum() {
+        return partialSum;
+    }
+}
+
+public class MultiThreadedPrimeSum {
+    public static void main(String[] args) {
+        int limit = 100; // You can change this value
+        int numThreads = 4; // Number of threads to use
+
+        int range = limit / numThreads;
+        PrimeSumThread[] threads = new PrimeSumThread[numThreads];
+
+        // Create and start threads
+        int start = 1;
+        for (int i = 0; i < numThreads; i++) {
+            int end = (i == numThreads - 1) ? limit : start + range - 1;
+            threads[i] = new PrimeSumThread(start, end);
+            threads[i].start();
+            start = end + 1;
+        }
+
+        // Wait for all threads to finish
+        long totalSum = 0;
+        for (int i = 0; i < numThreads; i++) {
+            try {
+                threads[i].join();
+                totalSum += threads[i].getPartialSum();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+
+        // Print the result
+        System.out.println("Sum of all prime numbers up to " + limit + " is: " + totalSum);
+    }
+}
+
+}`,
+output:`Sum of all prime numbers up to 100 is: 1060
+`
+},
+
+{
+title:"6. Write a Java program to implement a concurrent web crawler that crawls multiple websites simultaneously using threads.",
+code:`import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.URL;
+
+class CrawlerThread extends Thread {
+    private String url;
+
+    public CrawlerThread(String url) {
+        this.url = url;
+    }
+
+    public void run() {
+        try {
+            System.out.println("Crawling: " + url);
+            URL site = new URL(url);
+            BufferedReader in = new BufferedReader(new InputStreamReader(site.openStream()));
+
+            String inputLine;
+            StringBuilder content = new StringBuilder();
+            while ((inputLine = in.readLine()) != null) {
+                content.append(inputLine);
+            }
+            in.close();
+
+            // Extract title (simple regex-based approach)
+            String html = content.toString();
+            String title = "";
+            int start = html.indexOf("<title>");
+            int end = html.indexOf("</title>");
+            if (start != -1 && end != -1 && start < end) {
+                title = html.substring(start + 7, end);
+            }
+
+            System.out.println("Title of " + url + " → " + title);
+        } catch (Exception e) {
+            System.out.println("Error crawling " + url + ": " + e.getMessage());
+        }
+    }
+}
+
+public class ConcurrentWebCrawler {
+    public static void main(String[] args) {
+        // List of websites to crawl
+        String[] urls = {
+            "https://example.com",
+            "https://www.wikipedia.org",
+            "https://www.openai.com",
+            "https://www.github.com"
+        };
+
+        // Create and start one thread per website
+        CrawlerThread[] threads = new CrawlerThread[urls.length];
+        for (int i = 0; i < urls.length; i++) {
+            threads[i] = new CrawlerThread(urls[i]);
+            threads[i].start();
+        }
+
+        // Wait for all threads to complete
+        for (int i = 0; i < urls.length; i++) {
+            try {
+                threads[i].join();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+
+        System.out.println("\nCrawling completed.");
+    }
+}
+}`,
+output:`Crawling: https://example.com
+Crawling: https://www.wikipedia.org
+Crawling: https://www.openai.com
+Crawling: https://www.github.com
+Title of https://example.com → Example Domain
+Title of https://www.wikipedia.org → Wikipedia
+Title of https://www.openai.com → OpenAI
+Title of https://www.github.com → GitHub: Let’s build from here · GitHub
+
+Crawling completed.
+`
+},
+
+{
+title:"7. Write a Java program that creates a bank account with concurrent deposits and withdrawals using threads.",
+code:`class BankAccount {
+    private int balance;
+
+    public BankAccount(int initialBalance) {
+        this.balance = initialBalance;
+    }
+
+    // Synchronized method to deposit money
+    public synchronized void deposit(int amount) {
+        balance += amount;
+        System.out.println(Thread.currentThread().getName() + " deposited " + amount +
+                           " | Current Balance: " + balance);
+        notify(); // wake up any waiting threads
+    }
+
+    // Synchronized method to withdraw money
+    public synchronized void withdraw(int amount) {
+        while (balance < amount) {
+            System.out.println(Thread.currentThread().getName() +
+                               " waiting to withdraw " + amount + " (Insufficient balance: " + balance + ")");
+            try {
+                wait(); // wait until deposit occurs
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+        balance -= amount;
+        System.out.println(Thread.currentThread().getName() + " withdrew " + amount +
+                           " | Current Balance: " + balance);
+    }
+
+    public int getBalance() {
+        return balance;
+    }
+}
+
+// Deposit Thread
+class DepositThread extends Thread {
+    private BankAccount account;
+    private int amount;
+
+    public DepositThread(BankAccount account, int amount, String name) {
+        super(name);
+        this.account = account;
+        this.amount = amount;
+    }
+
+    public void run() {
+        for (int i = 0; i < 3; i++) { // deposit 3 times
+            account.deposit(amount);
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+// Withdraw Thread
+class WithdrawThread extends Thread {
+    private BankAccount account;
+    private int amount;
+
+    public WithdrawThread(BankAccount account, int amount, String name) {
+        super(name);
+        this.account = account;
+        this.amount = amount;
+    }
+
+    public void run() {
+        for (int i = 0; i < 3; i++) { // withdraw 3 times
+            account.withdraw(amount);
+            try {
+                Thread.sleep(700);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+public class BankAccountDemo {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount(1000); // initial balance
+
+        DepositThread depositor1 = new DepositThread(account, 500, "Depositor-1");
+        WithdrawThread withdrawer1 = new WithdrawThread(account, 700, "Withdrawer-1");
+        WithdrawThread withdrawer2 = new WithdrawThread(account, 800, "Withdrawer-2");
+
+        depositor1.start();
+        withdrawer1.start();
+        withdrawer2.start();
+
+        try {
+            depositor1.join();
+            withdrawer1.join();
+            withdrawer2.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println("\nFinal Account Balance: " + account.getBalance());
+    }
+}
+}`,
+output:`Depositor-1 deposited 500 | Current Balance: 1500
+Withdrawer-1 withdrew 700 | Current Balance: 800
+Withdrawer-2 withdrew 800 | Current Balance: 0
+Withdrawer-1 waiting to withdraw 700 (Insufficient balance: 0)
+Depositor-1 deposited 500 | Current Balance: 500
+Withdrawer-1 waiting to withdraw 700 (Insufficient balance: 500)
+Depositor-1 deposited 500 | Current Balance: 1000
+Withdrawer-1 withdrew 700 | Current Balance: 300
+Withdrawer-2 waiting to withdraw 800 (Insufficient balance: 300)
+Withdrawer-2 waiting to withdraw 800 (Insufficient balance: 300)
+Withdrawer-2 waiting to withdraw 800 (Insufficient balance: 300)
+
+Final Account Balance: 300
+`
+},
+
+{
+title:"8. Create the program to create multiple threads by using Runnbale interface",
+code:`class MyRunnable implements Runnable {
+    private String taskName;
+
+    public MyRunnable(String taskName) {
+        this.taskName = taskName;
+    }
+
+    @Override
+    public void run() {
+        // Each thread prints its name and task 5 times
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(Thread.currentThread().getName() + " is executing " + taskName + " (iteration " + i + ")");
+            try {
+                Thread.sleep(500); // Simulate work
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+        System.out.println(Thread.currentThread().getName() + " has finished " + taskName);
+    }
+}
+
+public class MultipleThreadsRunnable {
+    public static void main(String[] args) {
+        // Create multiple Runnable tasks
+        MyRunnable task1 = new MyRunnable("Task-1");
+        MyRunnable task2 = new MyRunnable("Task-2");
+        MyRunnable task3 = new MyRunnable("Task-3");
+
+        // Create threads and assign Runnable tasks
+        Thread thread1 = new Thread(task1, "Thread-A");
+        Thread thread2 = new Thread(task2, "Thread-B");
+        Thread thread3 = new Thread(task3, "Thread-C");
+
+        // Start the threads
+        thread1.start();
+        thread2.start();
+        thread3.start();
+
+        // Wait for all threads to complete
+        try {
+            thread1.join();
+            thread2.join();
+            thread3.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println("\nAll threads have finished execution.");
+    }
+}
+}`,
+output:`Thread-A is executing Task-1 (iteration 1)
+Thread-B is executing Task-2 (iteration 1)
+Thread-C is executing Task-3 (iteration 1)
+Thread-B is executing Task-2 (iteration 2)
+Thread-A is executing Task-1 (iteration 2)
+Thread-C is executing Task-3 (iteration 2)
+...
+Thread-A has finished Task-1
+Thread-B has finished Task-2
+Thread-C has finished Task-3
+
+All threads have finished execution.
+`
+},
+
+{
+title:"9. Create the program to create multiple threads by using Thread class",
+code:`// File: MultipleThreadsByThreadClass.java
+
+class MyThread extends Thread {
+    private String taskName;
+
+    public MyThread(String taskName) {
+        this.taskName = taskName;
+    }
+
+    @Override
+    public void run() {
+        // Each thread prints its task 5 times
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(getName() + " is executing " + taskName + " (iteration " + i + ")");
+            try {
+                Thread.sleep(500); // Simulate some work
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+        System.out.println(getName() + " has finished " + taskName);
+    }
+}
+
+public class MultipleThreadsByThreadClass {
+    public static void main(String[] args) {
+        // Create multiple threads
+        MyThread thread1 = new MyThread("Task-1");
+        MyThread thread2 = new MyThread("Task-2");
+        MyThread thread3 = new MyThread("Task-3");
+
+        // Set custom thread names
+        thread1.setName("Thread-A");
+        thread2.setName("Thread-B");
+        thread3.setName("Thread-C");
+
+        // Start threads
+        thread1.start();
+        thread2.start();
+        thread3.start();
+
+        // Wait for all threads to finish
+        try {
+            thread1.join();
+            thread2.join();
+            thread3.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println("\nAll threads have completed execution.");
+    }
+}
+}`,
+output:`Thread-A is executing Task-1 (iteration 1)
+Thread-B is executing Task-2 (iteration 1)
+Thread-C is executing Task-3 (iteration 1)
+Thread-A is executing Task-1 (iteration 2)
+Thread-C is executing Task-3 (iteration 2)
+Thread-B is executing Task-2 (iteration 2)
+...
+Thread-A has finished Task-1
+Thread-C has finished Task-3
+Thread-B has finished Task-2
+
+All threads have completed execution.
+`
+},
+
+{
+title:"10. Create the program to create multiple threads, set its name and its priority.",
+code:` class MyThread extends Thread {
+    public MyThread(String name) {
+        super(name); // Set the thread name
+    }
+
+    @Override
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(getName() + " (Priority: " + getPriority() + ") → iteration " + i);
+            try {
+                Thread.sleep(400); // Simulate work
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+        System.out.println(getName() + " has finished execution.");
+    }
+}
+
+public class ThreadNameAndPriorityDemo {
+    public static void main(String[] args) {
+        // Create multiple threads with custom names
+        MyThread t1 = new MyThread("Thread-One");
+        MyThread t2 = new MyThread("Thread-Two");
+        MyThread t3 = new MyThread("Thread-Three");
+
+        // Set different priorities (1 to 10)
+        t1.setPriority(Thread.MIN_PRIORITY); // Priority = 1
+        t2.setPriority(Thread.NORM_PRIORITY); // Priority = 5 (default)
+        t3.setPriority(Thread.MAX_PRIORITY); // Priority = 10
+
+        // Start all threads
+        t1.start();
+        t2.start();
+        t3.start();
+
+        // Wait for all threads to finish
+        try {
+            t1.join();
+            t2.join();
+            t3.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println("\nAll threads have completed execution.");
+    }
+}            
+}`,
+output:`Thread-Three (Priority: 10) → iteration 1
+Thread-Two (Priority: 5) → iteration 1
+Thread-One (Priority: 1) → iteration 1
+Thread-Three (Priority: 10) → iteration 2
+Thread-Three (Priority: 10) → iteration 3
+Thread-Two (Priority: 5) → iteration 2
+Thread-One (Priority: 1) → iteration 2
+Thread-Three has finished execution.
+Thread-Two has finished execution.
+Thread-One has finished execution.
+
+All threads have completed execution.
+`
+},
+
+{
+title:"11. Create the program to create multiple threads, show an example of synchronization keyword.",
+code:`class Counter {
+    private int count = 0;
+
+    // Synchronized method ensures only one thread can access it at a time
+    public synchronized void increment() {
+        count++;
+        System.out.println(Thread.currentThread().getName() + " incremented count to " + count);
+    }
+
+    public int getCount() {
+        return count;
+    }
+}
+
+class CounterThread extends Thread {
+    private Counter counter;
+
+    public CounterThread(Counter counter, String name) {
+        super(name); // Set thread name
+        this.counter = counter;
+    }
+
+    @Override
+    public void run() {
+        for (int i = 0; i < 5; i++) {
+            counter.increment();
+            try {
+                Thread.sleep(300); // Simulate some work
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+public class SynchronizedThreadsDemo {
+    public static void main(String[] args) {
+        Counter sharedCounter = new Counter();
+
+        // Create multiple threads sharing the same counter
+        CounterThread t1 = new CounterThread(sharedCounter, "Thread-A");
+        CounterThread t2 = new CounterThread(sharedCounter, "Thread-B");
+        CounterThread t3 = new CounterThread(sharedCounter, "Thread-C");
+
+        // Start threads
+        t1.start();
+        t2.start();
+        t3.start();
+
+        // Wait for all threads to finish
+        try {
+            t1.join();
+            t2.join();
+            t3.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println("\nFinal count: " + sharedCounter.getCount());
+    }
+}
+}`,
+output:`Thread-A incremented count to 1
+Thread-B incremented count to 2
+Thread-C incremented count to 3
+Thread-A incremented count to 4
+Thread-B incremented count to 5
+Thread-C incremented count to 6
+Thread-A incremented count to 7
+Thread-B incremented count to 8
+Thread-C incremented count to 9
+Thread-A incremented count to 10
+Thread-B incremented count to 11
+Thread-C incremented count to 12
+Thread-A incremented count to 13
+Thread-B incremented count to 14
+Thread-C incremented count to 15
+
+Final count: 15
+`
+},
+
+{
+title:"12. Create the program to create multiple threads, show an example of notify, notifyall, wait, resume, sleep methods.",
+code:`class SharedResource {
+    private int data;
+    private boolean available = false;
+
+    // Producer produces data
+    public synchronized void produce(int value) {
+        while (available) { // wait if data is already produced
+            try {
+                wait(); // wait until consumer consumes
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+        data = value;
+        available = true;
+        System.out.println(Thread.currentThread().getName() + " produced: " + data);
+        notify(); // notify one waiting thread (consumer)
+    }
+
+    // Consumer consumes data
+    public synchronized void consume() {
+        while (!available) { // wait if no data
+            try {
+                wait(); // wait until producer produces
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+        System.out.println(Thread.currentThread().getName() + " consumed: " + data);
+        available = false;
+        notify(); // notify producer
+    }
+}
+
+// Producer Thread
+class Producer extends Thread {
+    private SharedResource resource;
+
+    public Producer(SharedResource resource) {
+        this.resource = resource;
+    }
+
+    @Override
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            resource.produce(i);
+            try {
+                Thread.sleep(500); // simulate production time
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+// Consumer Thread
+class Consumer extends Thread {
+    private SharedResource resource;
+
+    public Consumer(SharedResource resource) {
+        this.resource = resource;
+    }
+
+    @Override
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            resource.consume();
+            try {
+                Thread.sleep(700); // simulate consumption time
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+public class ThreadCommunicationDemo {
+    public static void main(String[] args) {
+        SharedResource resource = new SharedResource();
+
+        Producer producer = new Producer(resource);
+        Consumer consumer1 = new Consumer(resource);
+        Consumer consumer2 = new Consumer(resource);
+
+        // Start threads
+        producer.setName("Producer-Thread");
+        consumer1.setName("Consumer-Thread-1");
+        consumer2.setName("Consumer-Thread-2");
+
+        producer.start();
+        consumer1.start();
+        consumer2.start();
+
+        // Sleep main thread to simulate pause
+        try {
+            Thread.sleep(10000); // main thread sleeps 10 sec
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println("\nMain thread finished execution.");
+    }
+}
+}`,
+output:`Producer-Thread produced: 1
+Consumer-Thread-1 consumed: 1
+Producer-Thread produced: 2
+Consumer-Thread-2 consumed: 2
+Producer-Thread produced: 3
+Consumer-Thread-1 consumed: 3
+Producer-Thread produced: 4
+Consumer-Thread-2 consumed: 4
+Producer-Thread produced: 5
+Consumer-Thread-1 consumed: 5
+
+Main thread finished execution.
+`
+},
+
+{
+title:"13. Create the program to create multiple threads, show an example of join and yield methods.",
+code:`class MyThread extends Thread {
+    public MyThread(String name) {
+        super(name); // Set thread name
+    }
+
+    @Override
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(getName() + " → iteration " + i);
+            
+            // Suggest to yield CPU to other threads
+            if (i == 3) {
+                System.out.println(getName() + " is yielding...");
+                Thread.yield();
+            }
+
+            try {
+                Thread.sleep(400); // Simulate some work
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+        System.out.println(getName() + " has finished execution.");
+    }
+}
+
+public class JoinAndYieldDemo {
+    public static void main(String[] args) {
+        MyThread t1 = new MyThread("Thread-A");
+        MyThread t2 = new MyThread("Thread-B");
+        MyThread t3 = new MyThread("Thread-C");
+
+        t1.start();
+        t2.start();
+
+        try {
+            // Wait for t1 to finish before starting t3
+            t1.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        t3.start(); // t3 starts after t1 finishes
+
+        // Wait for all threads to finish
+        try {
+            t1.join();
+            t2.join();
+            t3.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println("\nAll threads have completed execution.");
+    }
+}
+}`,
+output:`Thread-A → iteration 1
+Thread-B → iteration 1
+Thread-A → iteration 2
+Thread-B → iteration 2
+Thread-A → iteration 3
+Thread-A is yielding...
+Thread-B → iteration 3
+Thread-A → iteration 4
+Thread-B → iteration 4
+Thread-A → iteration 5
+Thread-A has finished execution.
+Thread-C → iteration 1
+Thread-B → iteration 5
+Thread-B has finished execution.
+Thread-C → iteration 2
+Thread-C → iteration 3
+Thread-C → iteration 4
+Thread-C → iteration 5
+Thread-C has finished execution.
+
+All threads have completed execution.
+`
+},
+
+
+
+   
+
+    ];
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,3729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">BASIC - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+     <div class="question" onclick="showProgram(1)">1. Write a Java program to print ‘Hello World!’ on screen</div>
+<div class="question" onclick="showProgram(2)">2. Write a Java program to print the sum of two numbers</div>
+<div class="question" onclick="showProgram(3)">3. Write a Java program that takes two numbers and display the product of two numbers</div>
+<div class="question" onclick="showProgram(4)">4. Write a Java program to print the sum, multiply, subtract, divide and remainder of two numbers</div>
+<div class="question" onclick="showProgram(5)">5. Write a Java program that takes five numbers as input to calculate and print the average of the numbers</div>
+<div class="question" onclick="showProgram(6)">6. Write a Java program to swap two variables</div>
+<div class="question" onclick="showProgram(7)">7. Write a Java program to convert a decimal number to binary numbers</div>
+<div class="question" onclick="showProgram(8)">8. Write a Java program to convert a binary number to decimal number</div>
+<div class="question" onclick="showProgram(9)">9. Write a Java program to check whether Java is installed on your computer or not</div>
+<div class="question" onclick="showProgram(10)">10. Write a Java program and compute the sum of the digits of an integer</div>
+<div class="question" onclick="showProgram(11)">11. Write a Java program to compare two numbers</div>
+<div class="question" onclick="showProgram(12)">12. Write a Java program to count the letters, spaces, numbers and other characters of an input string</div>
+<div class="question" onclick="showProgram(13)">13. Write a Java program to print the ascii value of a given character</div>
+<div class="question" onclick="showProgram(14)">14. Write a Java program that accepts an integer (n) and computes the value of n+nn+nnn</div>
+<div class="question" onclick="showProgram(15)">15. Write a Java program to display the system time</div>
+<div class="question" onclick="showProgram(16)">16. Write a Java program to print the odd numbers from 1 to 20</div>
+<div class="question" onclick="showProgram(17)">17. Write a Java program to print the even numbers from 1 to 20</div>
+<div class="question" onclick="showProgram(18)">18. Write a Java program to convert a string to an integer</div>
+<div class="question" onclick="showProgram(19)">19. Write a Java program to convert seconds to hour, minute and seconds</div>
+<div class="question" onclick="showProgram(20)">20. Write a Java program to compute the sum of the first 100 prime numbers</div>
+<div class="question" onclick="showProgram(21)">21. Write a Java program to swap the first and last elements of an array and create a new array</div>
+<div class="question" onclick="showProgram(22)">22. Write a Java program to count the number of even and odd elements in a given array</div>
+<div class="question" onclick="showProgram(23)">23. Write a Java program to compute the square root of a given integer</div>
+<div class="question" onclick="showProgram(24)">24. Write a Java program to check if a positive number is a palindrome or not</div>
+<div class="question" onclick="showProgram(25)">25. Write a Java program to add two numbers without using any arithmetic operators</div>
+<div class="question" onclick="showProgram(26)">26. Write a Java program to add all the digits of a given positive integer</div>
+<div class="question" onclick="showProgram(27)">27. Java program to find area of circle</div>
+<div class="question" onclick="showProgram(28)">28. Java Program to find area of rectangle</div>
+<div class="question" onclick="showProgram(29)">29. Java Program to find area of triangle</div>
+<div class="question" onclick="showProgram(30)">30. Java Program to find area of equilateral triangle</div>
+<div class="question" onclick="showProgram(31)">31. Java Program to find area of rhombus</div>
+<div class="question" onclick="showProgram(32)">32. Java Program to find area of parallelogram</div>
+<div class="question" onclick="showProgram(33)">33. Java Program to find area of Prism</div>
+<div class="question" onclick="showProgram(34)">34. Java Program to find volume of sphere</div>
+<div class="question" onclick="showProgram(35)">35. Java Program to find volume of cylinder</div>
+<div class="question" onclick="showProgram(36)">36. Java Program to find volume of cuboid</div>
+<div class="question" onclick="showProgram(37)">37. Java Program to find volume of cone</div>
+<div class="question" onclick="showProgram(38)">38. Java program to find surface area of cuboid</div>
+<div class="question" onclick="showProgram(39)">39. Java program to find surface area of cylinder</div>
+<div class="question" onclick="showProgram(40)">40. Java program to find surface area of cube</div>
+<div class="question" onclick="showProgram(41)">41. Java program to calculate average marks</div>
+<div class="question" onclick="showProgram(42)">42. Java program to check vowel or consonant</div>
+<div class="question" onclick="showProgram(43)">43. Java program to sum of N numbers</div>
+<div class="question" onclick="showProgram(44)">44. Java program to find factorial of any number</div>
+<div class="question" onclick="showProgram(45)">45. Java Program to calculate electricity bill</div>
+<div class="question" onclick="showProgram(46)">46. Java Program To Calculate CGPA Percentage</div>
+<div class="question" onclick="showProgram(47)">47. Java Program to calculate compound interest</div>
+<div class="question" onclick="showProgram(48)">48. Java Program To Calculate Batting Average</div>
+<div class="question" onclick="showProgram(49)">49. Java Program to Calculate Commission Percentage</div>
+<div class="question" onclick="showProgram(50)">50. Java Program To Find Distance Between Two Points</div>
+<div class="question" onclick="showProgram(51)">51. Java Program To Calculate Power Of Number</div>
+<div class="question" onclick="showProgram(52)">52. Write a Java program to take three numbers from the user and print the greatest number</div>
+<div class="question" onclick="showProgram(53)">53. Write a Java program to find the number of days in a month</div>
+<div class="question" onclick="showProgram(54)">54. Write a Java program to test a number is positive or negative</div>
+<div class="question" onclick="showProgram(55)">55. Write a Java Program to accept number of week’s day (1-7) and print name of the day</div>
+<div class="question" onclick="showProgram(56)">56. Write a Java program that takes a year from user and print whether that year is a leap year or not</div>
+<div class="question" onclick="showProgram(57)">57. Write a Java program to input 5 numbers from keyboard and find their sum and average</div>
+<div class="question" onclick="showProgram(58)">58. Write a program in Java to display the first 5 natural numbers</div>
+<div class="question" onclick="showProgram(59)">59. Write a java program to check vowel or consonant</div>
+<div class="question" onclick="showProgram(60)">60. Write a Java program to display the cube of the number upto given an integer</div>
+<div class="question" onclick="showProgram(61)">61. Write a Java program to display the n terms of odd natural number and their sum</div>
+<div class="question" onclick="showProgram(62)">62. Write a Java program to display the multiplication table of a given integer</div>
+<div class="question" onclick="showProgram(63)">63. Write a Java program that reads an integer and check whether it is negative, zero, or positive</div>
+<div class="question" onclick="showProgram(64)">64. Write a Java program that reads an positive integer and count the number of digits</div>
+<div class="question" onclick="showProgram(65)">65. Write a Java program that accepts three numbers and check All numbers are equal or not</div>
+<div class="question" onclick="showProgram(66)">66. Write a java program that accepts three numbers from the user and check if numbers are in “increasing” or “decreasing” order</div>
+<div class="question" onclick="showProgram(67)">67. Write a Java program that determines a student’s grade</div>
+<div class="question" onclick="showProgram(68)">68. Write a Java program to create a simple calculator</div>
+<div class="question" onclick="showProgram(69)">69. Write a Java program to concatenate two string</div>
+<div class="question" onclick="showProgram(70)">70. Write a Java program to convert all characters in a string to lowercase</div>
+<div class="question" onclick="showProgram(71)">71. Write a Java program to convert all characters in a string to uppercase</div>
+<div class="question" onclick="showProgram(72)">72. Write a Java program to trim a string(remove whitespaces)</div>
+<div class="question" onclick="showProgram(73)">73. Write a Java program to get a substring of a given string between two specified positions</div>
+<div class="question" onclick="showProgram(74)">74. Write a Java program to replace all the ‘d’ characters with ‘f’ characters</div>
+<div class="question" onclick="showProgram(75)">75. Write a java program to get the length of a given string</div>
+<div class="question" onclick="showProgram(76)">76. Write a java program to print current date and time in the specified format</div>
+<div class="question" onclick="showProgram(77)">77. Write a Java program to get the character at the given index within the String</div>
+<div class="question" onclick="showProgram(78)">78. Write a java program to remove a particular character from a string</div>
+<div class="question" onclick="showProgram(79)">79. Write a java program to reverse a String</div>
+<div class="question" onclick="showProgram(80)">80. Write a java program to remove html tags from a string</div>
+<div class="question" onclick="showProgram(81)">81. Write a java program to count total number of lines from a string</div>
+<div class="question" onclick="showProgram(82)">82. Write a Java program to sum values of an array</div>
+<div class="question" onclick="showProgram(83)">83. Write a Java program to find the index of an array element</div>
+<div class="question" onclick="showProgram(84)">84. Write a Java program to calculate the average value of array elements</div>
+<div class="question" onclick="showProgram(85)">85. Write a Java program to test if an array contains a specific value</div>
+<div class="question" onclick="showProgram(86)">86. Write a Java program to find the maximum and minimum value of an array</div>
+<div class="question" onclick="showProgram(87)">87. Write a Java program to insert an element (specific position) into an array</div>
+<div class="question" onclick="showProgram(88)">88. Write a Java program to reverse an array of integer values</div>
+<div class="question" onclick="showProgram(89)">89. Write a Java program to find the common elements between two arrays</div>
+<div class="question" onclick="showProgram(90)">90. Write a Java program to find the duplicate values of an array of integer values</div>
+<div class="question" onclick="showProgram(91)">91. Write a Java program to convert an array to ArrayList</div>
+<div class="question" onclick="showProgram(92)">92. Write a Java program to add two matrices of the same size</div>
+<div class="question" onclick="showProgram(93)">93. Write a Java program to find second largest number from the array</div>
+<div class="question" onclick="showProgram(94)">94. Write a Java program to find second lowest number from the array</div>
+<div class="question" onclick="showProgram(95)">95. Write a Java program to find the number of even and odd integers in a given array of integers</div>
+<div class="question" onclick="showProgram(96)">96. Write a Java program to get the difference between the largest and smallest values in an array of integers</div>
+<div class="question" onclick="showProgram(97)">97. Write a Java program to segregate all 0s on left side and all 1s on right side of a given array of 0s and 1s</div>
+<div class="question" onclick="showProgram(98)">98. Write a Java program to cyclically rotate a given array clockwise by one</div>
+<div class="question" onclick="showProgram(99)">99. Java program to print all unique element in an array</div>
+<div class="question" onclick="showProgram(100)">100. Write a Java Program to Sort the Array in an Ascending Order</div>
+<div class="question" onclick="showProgram(101)">101. Write a Java Program to Sort the Array in a Descending Order</div>
+<div class="question" onclick="showProgram(102)">102. Write a Java Program to Sort Names in an Alphabetical Order</div>
+<div class="question" onclick="showProgram(103)">103. Write a Java Program to Display Transpose Matrix</div>
+<div class="question" onclick="showProgram(104)">104. Write a Java Program to Search Key Elements in an Array</div>
+<div class="question" onclick="showProgram(105)">105. Write a Java Program to Accept the Marks of a Student and find Total Marks and Percentage</div>
+<div class="question" onclick="showProgram(106)">106. Write a java program to print numbers from 1 to 10 using loop</div>
+<div class="question" onclick="showProgram(107)">107. Write a java program to calculate the sum of first 10 natural number using loop</div>
+<div class="question" onclick="showProgram(108)">108. Write a Java program to print multiplication table of given number</div>
+<div class="question" onclick="showProgram(109)">109. Write a Java program to find the factorial value of any number entered through the keyboard</div>
+<div class="question" onclick="showProgram(110)">110. Write a Java program that prompts the user to input an integer and then outputs the number with the digits reversed order</div>
+<div class="question" onclick="showProgram(111)">111. Write a Java program that reads a set of integers, and then prints the sum of the even and odd integers using loop</div>
+<div class="question" onclick="showProgram(112)">112. Write a Java program to check whether the number is a prime number or not</div>
+<div class="question" onclick="showProgram(113)">113. Write a Java program to calculate HCF of Two given numbers using loop</div>
+<div class="question" onclick="showProgram(114)">114. Write a Java program to enter the numbers till the user wants and at the end it should display the count of positive, negative and zeros</div>
+<div class="question" onclick="showProgram(115)">115. Write a Java program to enter the numbers till the user wants and at the end the program should display the largest and smallest numbers entered</div>
+<div class="question" onclick="showProgram(116)">116. Write a Java program to print out all Armstrong numbers between 1 to 600 using loop</div>
+<div class="question" onclick="showProgram(117)">117. Write a java program to count total number of notes in entered amount using loop</div>
+<div class="question" onclick="showProgram(118)">118. Write a Java program to print Fibonacci series of n terms where n is input by user using loop</div>
+<div class="question" onclick="showProgram(119)">119. Write a java program to calculate the sum of following series where n is input by user</div>
+<div class="question" onclick="showProgram(120)">120. Write a Java method to compute the average of three numbers</div>
+<div class="question" onclick="showProgram(121)">121. Write a Java method to find the smallest number among three numbers</div>
+<div class="question" onclick="showProgram(122)">122. Write a Java method to count all words in a string</div>
+<div class="question" onclick="showProgram(123)">123. Write a Java method to count all vowels in a string</div>
+<div class="question" onclick="showProgram(124)">124. Write a Java method to compute the sum of the digits in an integer</div>
+<div class="question" onclick="showProgram(125)">125. Write a Java method to check whether an year entered by the user is a leap year or not</div>
+<div class="question" onclick="showProgram(126)">126. Write a Java method to calculate the area of a triangle</div>
+<div class="question" onclick="showProgram(127)">127. Write a Java method to find the area of a pentagon</div>
+<div class="question" onclick="showProgram(128)">128. Write a Java method to find number is even number or not</div>
+<div class="question" onclick="showProgram(129)">129. Write a Java method to check numbers is palindrome number or not</div>
+<div class="question" onclick="showProgram(130)">130. Write a Java method to displays prime numbers between 1 to 20</div>
+<div class="question" onclick="showProgram(131)">131. Write a Java method to find GCD and LCM of Two Numbers</div>
+<div class="question" onclick="showProgram(132)">132. Write a Java method to find factorial using recursion in java</div>
+<div class="question" onclick="showProgram(133)">133. Write a Java program to reverse an integer number</div>
+<div class="question" onclick="showProgram(134)">134. Write a Java program to round a float number to specified decimals</div>
+<div class="question" onclick="showProgram(135)">135. Write a Java program to test if a double number is an integer</div>
+<div class="question" onclick="showProgram(136)">136. Write a Java program to round up the result of integer division</div>
+<div class="question" onclick="showProgram(137)">137. Write a Java program to convert Roman number to an integer number</div>
+<div class="question" onclick="showProgram(138)">138. Write a Java program to convert a float value to absolute value</div>
+<div class="question" onclick="showProgram(139)">139. Write a Java program to accept a float value of number and return a rounded float value</div>
+
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = {
+1: {
+    title: "1. Hello World",
+    code: `
+public class Program1 {
+    public static void main(String[] args) {
+        System.out.println("Hello World!");
+    }
+}
+    `,
+    output: `Hello World!`
+  },
+  2: {
+    title: "2. Sum of Two Numbers",
+    code: `
+class SumTwoNumbers {
+    public static void main(String[] args) {
+        int a = 5, b = 10;
+        int sum = a + b;
+        System.out.println("Sum = " + sum);
+    }
+}
+    `,
+    output: `Sum = 15`
+  },
+  3: {
+    title: "3. Product of Two Numbers",
+    code: `
+import java.io.*;
+
+public class Program3 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter first number: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter second number: ");
+        int b = Integer.parseInt(br.readLine());
+
+        int product = a * b;
+        System.out.println("Product = " + product);
+    }
+}
+    `,
+
+  output: `Enter first number: 
+5
+Enter second number: 6
+Product = 30`
+},
+
+  4: {
+    title: "4. Sum, Multiply, Subtract, Divide, Remainder",
+    code: `
+import java.io.*;
+
+public class Program4 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter first number: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter second number: ");
+        int b = Integer.parseInt(br.readLine());
+
+        System.out.println("Sum = " + (a+b));
+        System.out.println("Difference = " + (a-b));
+        System.out.println("Product = " + (a*b));
+        System.out.println("Quotient = " + (a/b));
+        System.out.println("Remainder = " + (a%b));
+    }
+}
+    `,
+    output: `Enter first number: 12
+Enter second number: 5
+Sum = 17
+Difference = 7
+Product = 60
+Quotient = 2
+Remainder = 2`
+  },
+  5: {
+    title: "5. Average of Five Numbers",
+    code: `
+class AverageFiveNumbers {
+    public static void main(String[] args) throws java.io.IOException {
+        java.io.InputStreamReader isr = new java.io.InputStreamReader(System.in);
+        java.io.BufferedReader br = new java.io.BufferedReader(isr);
+
+        System.out.println("Enter 5 numbers:");
+        double n1 = Double.parseDouble(br.readLine());
+        double n2 = Double.parseDouble(br.readLine());
+        double n3 = Double.parseDouble(br.readLine());
+        double n4 = Double.parseDouble(br.readLine());
+        double n5 = Double.parseDouble(br.readLine());
+
+        double avg = (n1 + n2 + n3 + n4 + n5) / 5;
+        System.out.println("Average = " + avg);
+    }
+}
+    `,
+    output: `Enter 5 numbers:
+10
+20
+30
+40
+50
+Average = 30.0`
+  },
+
+   6: {
+    title: "6. Swap Two Variables",
+    code: `
+import java.io.*;
+
+public class Program6 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter first number: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter second number: ");
+        int b = Integer.parseInt(br.readLine());
+
+        int temp = a;
+        a = b;
+        b = temp;
+
+        System.out.println("After swapping: a = " + a + ", b = " + b);
+    }
+}
+
+    `,
+    output: `Enter first number: 15
+Enter second number: 25
+After swapping: a = 25, b = 15
+`
+  },
+
+ 
+
+   7: {
+    title: "7. Decimal to Binary",
+    code: `
+import java.io.*;
+
+public class Program7 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter decimal number: ");
+        int n = Integer.parseInt(br.readLine());
+        String binary = "";
+        int num = n;
+        while(num > 0){
+            binary = (num % 2) + binary;
+            num = num / 2;
+        }
+        System.out.println("Binary of " + n + " = " + binary);
+    }
+}
+
+    `,
+    output: `Enter decimal number: 13
+Binary of 13 = 1101
+`
+  },
+
+
+   8: {
+    title: "8. Binary to Decimal",
+    code: `
+import java.io.*;
+
+public class Program8 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter binary number: ");
+        String binary = br.readLine();
+        int decimal = 0;
+        int length = binary.length();
+        for(int i=0; i<length; i++){
+            if(binary.charAt(length-1-i) == '1'){
+                decimal += Math.pow(2, i);
+            }
+        }
+        System.out.println("Decimal = " + decimal);
+    }
+}
+
+    `,
+    output: `Enter binary number: 1010
+Decimal = 10
+`
+  },
+
+     9: {
+    title: "9. Check if Java is Installed",
+    code: `
+public class Program9 {
+    public static void main(String[] args) {
+        System.out.println("If this program runs, Java is installed on your computer!");
+    }
+}
+
+    `,
+    output: `If this program runs, Java is installed on your computer!
+`
+  },
+
+
+     10: {
+    title: "10. Sum of Digits",
+    code: `
+import java.io.*;
+
+public class Program10 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter an integer: ");
+        int n = Integer.parseInt(br.readLine());
+        int sum = 0;
+        int temp = n;
+        while(temp > 0){
+            sum += temp % 10;
+            temp /= 10;
+        }
+        System.out.println("Sum of digits of " + n + " = " + sum);
+    }
+}
+
+    `,
+    output: `Enter an integer: 1234
+Sum of digits of 1234 = 10
+`
+  },
+
+
+
+     11: {
+    title: "11. Compare Two Numbers",
+    code: `
+import java.io.*;
+
+public class Program11 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter first number: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter second number: ");
+        int b = Integer.parseInt(br.readLine());
+
+        if(a > b) {
+            System.out.println(a + " is greater");
+        } else if(b > a) {
+            System.out.println(b + " is greater");
+        } else {
+            System.out.println("Both numbers are equal");
+        }
+    }
+}
+
+    `,
+    output: `Enter first number: 10
+Enter second number: 20
+20 is greater
+`
+  },
+
+
+
+     12: {
+    title: "12. Count Letters, Digits, Spaces, Others",
+    code: `
+import java.io.*;
+
+public class Program12 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter a string: ");
+        String str = br.readLine();
+
+        int letters = 0, digits = 0, spaces = 0, others = 0;
+
+        for(int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            
+            if((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+                letters++;
+            } 
+            else if(ch >= '0' && ch <= '9') {
+                digits++;
+            } 
+            else if(ch == ' ') {
+                spaces++;
+            } 
+            else {
+                others++;
+            }
+        }
+
+        System.out.println("Letters: " + letters);
+        System.out.println("Digits: " + digits);
+        System.out.println("Spaces: " + spaces);
+        System.out.println("Others: " + others);
+    }
+}
+
+    `,
+    output: `Enter a string: Hello 123 !
+Letters: 5
+Digits: 3
+Spaces: 2
+Others: 1
+`
+  },
+
+
+
+     13: {
+    title: "13. ASCII Value of Character",
+    code: `
+import java.io.*;
+
+public class Program13 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter a character: ");
+        char ch = (char) br.read();
+
+        System.out.println("ASCII value of " + ch + " = " + (int)ch);
+    }
+}
+
+    `,
+    output: `Enter a character: A
+ASCII value of A = 65
+`
+  },
+
+
+     14: {
+    title: "14. Compute n + nn + nnn",
+    code: `
+import java.io.*;
+
+public class Program14 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter a number: ");
+        String n = br.readLine();
+
+        int num1 = Integer.parseInt(n);
+        int num2 = Integer.parseInt(n+n);
+        int num3 = Integer.parseInt(n+n+n);
+
+        int result = num1 + num2 + num3;
+        System.out.println("Result of n + nn + nnn = " + result);
+    }
+}
+
+    `,
+    output: `Enter a number: 5
+Result of n + nn + nnn = 615
+
+`
+  },
+
+
+
+
+     15: {
+    title: "15. Display System Time",
+    code: `
+import java.util.Date;
+
+public class Program15 {
+    public static void main(String[] args) {
+        Date date = new Date();
+        System.out.println("Current system time: " + date);
+    }
+}
+
+    `,
+    output: `Current system time: Tue Oct 14 14:25:30 IST 2025
+`
+  },
+
+
+
+
+
+     16: {
+    title: "16. Print Odd Numbers 1 to 20",
+    code: `
+public class Program16 {
+    public static void main(String[] args) {
+        for(int i=1; i<=20; i+=2){
+            System.out.print(i + " ");
+        }
+    }
+}
+
+    `,
+    output: `1 3 5 7 9 11 13 15 17 19 
+`
+  },
+
+
+
+
+
+
+     17: {
+    title: "17. Print Even Numbers 1 to 20",
+    code: `
+public class Program17 {
+    public static void main(String[] args) {
+        for(int i=2; i<=20; i+=2){
+            System.out.print(i + " ");
+        }
+    }
+}
+
+    `,
+    output: `2 4 6 8 10 12 14 16 18 20 
+`
+  },
+
+
+
+
+     18:{
+    title: "18. Convert String to Integer",
+    code: `
+import java.io.*;
+
+public class Program18 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter a number string: ");
+        String str = br.readLine();
+
+        int num = Integer.parseInt(str);
+        System.out.println("Integer value = " + num);
+    }
+}
+
+    `,
+    output: `Enter a number string: 123
+Integer value = 123
+`
+  },
+
+
+
+
+
+
+     19: {
+    title: "19. Convert Seconds to Hours, Minutes, Seconds",
+    code: `
+import java.io.*;
+
+public class Program19 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter seconds: ");
+        int totalSeconds = Integer.parseInt(br.readLine());
+
+        int hours = totalSeconds / 3600;
+        int minutes = (totalSeconds % 3600) / 60;
+        int seconds = totalSeconds % 60;
+
+        System.out.println(hours + " hours " + minutes + " minutes " + seconds + " seconds");
+    }
+}
+
+    `,
+    output: `Enter seconds: 3665
+1 hours 1 minutes 5 seconds
+`
+  },
+
+
+     20: {
+    title: "20. Sum of First 100 Prime Numbers",
+    code: `
+public class Program20 {
+    public static void main(String[] args) {
+        int count=0, num=2, sum=0;
+        while(count < 100){
+            boolean isPrime = true;
+            for(int i=2; i<=Math.sqrt(num); i++){
+                if(num % i == 0){
+                    isPrime = false;
+                    break;
+                }
+            }
+            if(isPrime){
+                sum += num;
+                count++;
+            }
+            num++;
+        }
+        System.out.println("Sum of first 100 prime numbers = " + sum);
+    }
+}
+
+    `,
+    output: `Sum of first 100 prime numbers = 24133
+`
+  },
+
+
+     21: {
+    title: "21. Swap First and Last Elements of an Array",
+    code: `
+public class Program1 {
+    public static void main(String[] args) {
+        System.out.println("Hello World!");
+    }
+}
+    `,
+    output: `Enter 5 numbers:
+1
+2
+3
+4
+5
+New array: 5 2 3 4 1
+`
+  },
+
+
+
+
+
+
+     22: {
+    title: "22. Count Even and Odd Elements in Array",
+    code: `
+import java.io.*;
+
+public class Program22 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        int[] arr = new int[5];
+        System.out.println("Enter 5 numbers:");
+        for(int i=0; i<5; i++) arr[i] = Integer.parseInt(br.readLine());
+
+        int even=0, odd=0;
+        for(int i=0; i<5; i++) {
+            if(arr[i] % 2 == 0) even++;
+            else odd++;
+        }
+
+        System.out.println("Even numbers: " + even);
+        System.out.println("Odd numbers: " + odd);
+    }
+}
+
+    `,
+    output: `Enter 5 numbers:
+1
+2
+3
+4
+5
+Even numbers: 2
+Odd numbers: 3
+`
+  },
+
+
+     23: {
+    title: "23. Square Root of a Number",
+    code: `
+import java.io.*;
+
+public class Program23 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter a number: ");
+        int n = Integer.parseInt(br.readLine());
+
+        double sqrt = Math.sqrt(n);
+        System.out.println("Square root = " + sqrt);
+    }
+}
+
+    `,
+    output: `Enter a number: 16
+Square root = 4.0
+`
+  },
+
+
+
+
+     24: {
+    title: "24. Check Palindrome Number",
+    code: `
+import java.io.*;
+
+public class Program24 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter a positive number: ");
+        int n = Integer.parseInt(br.readLine());
+        int temp = n, rev = 0;
+
+        while(temp > 0) {
+            int digit = temp % 10;
+            rev = rev*10 + digit;
+            temp /= 10;
+        }
+
+        if(n == rev) System.out.println(n + " is a palindrome");
+        else System.out.println(n + " is not a palindrome");
+    }
+}
+}
+}
+    `,
+    output: `Enter a positive number: 121
+121 is a palindrome
+`
+  },
+
+
+
+
+     25: {
+    title: "25. Add Two Numbers Without Arithmetic Operators",
+    code: `
+    import java.io.*;
+
+public class Program25 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter first number: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter second number: ");
+        int b = Integer.parseInt(br.readLine());
+
+        // Using bitwise operators
+        while(b != 0){
+            int carry = a & b;
+            a = a ^ b;
+            b = carry << 1;
+        }
+
+        System.out.println("Sum = " + a);
+    }
+}
+
+    `,
+    output: `Enter first number: 10
+Enter second number: 5
+Sum = 15
+`
+  },
+
+
+
+
+     26: {
+    title: "26. Add All Digits of a Positive Integer",
+    code: `
+import java.io.*;
+
+public class Program26 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter a positive number: ");
+        int n = Integer.parseInt(br.readLine());
+        int sum = 0, temp = n;
+
+        while(temp > 0) {
+            sum += temp % 10;
+            temp /= 10;
+        }
+
+        System.out.println("Sum of digits = " + sum);
+    }
+}
+
+    `,
+    output: `Enter a positive number: 123
+Sum of digits = 6
+`
+  },
+
+
+
+
+     27: {
+    title: "27. Area of Circle",
+    code: `
+import java.io.*;
+
+public class Program27 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter radius: ");
+        double r = Double.parseDouble(br.readLine());
+        double area = 3.14 * r * r;
+
+        System.out.println("Area of circle = " + area);
+    }
+}
+
+    `,
+    output: `Enter radius: 5
+Area of circle = 78.5
+`
+  },
+
+
+
+
+     28: {
+    title: "28. Area of Rectangle",
+    code: `
+import java.io.*;
+
+public class Program28 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter length: ");
+        double l = Double.parseDouble(br.readLine());
+        System.out.print("Enter width: ");
+        double w = Double.parseDouble(br.readLine());
+
+        double area = l * w;
+        System.out.println("Area of rectangle = " + area);
+    }
+}
+
+    `,
+    output: `Enter length: 10
+Enter width: 5
+Area of rectangle = 50.0
+`
+  },
+
+
+
+
+
+     29: {
+    title: "29. Area of Triangle",
+    code: `import java.io.*;
+
+public class Program29 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter base: ");
+        double b = Double.parseDouble(br.readLine());
+        System.out.print("Enter height: ");
+        double h = Double.parseDouble(br.readLine());
+
+        double area = 0.5 * b * h;
+        System.out.println("Area of triangle = " + area);
+    }
+}
+
+
+    `,
+    output: `Enter base: 10
+Enter height: 5
+Area of triangle = 25.0
+`
+  },
+
+
+
+    30: {
+  title: "30. Area of Equilateral Triangle",
+  code: `
+import java.io.*;
+
+public class Program30 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter side: ");
+        double side = Double.parseDouble(br.readLine());
+
+        double area = (Math.sqrt(3) / 4) * side * side;
+        System.out.println("Area of equilateral triangle = " + area);
+    }
+}
+  `,
+  output: `Enter side: 6
+Area of equilateral triangle = 15.588457268119896
+`
+},
+
+31: {
+  title: "31. Area of Rhombus",
+  code: `
+import java.io.*;
+
+public class Program31 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter first diagonal: ");
+        double d1 = Double.parseDouble(br.readLine());
+        System.out.print("Enter second diagonal: ");
+        double d2 = Double.parseDouble(br.readLine());
+
+        double area = (d1 * d2) / 2;
+        System.out.println("Area of rhombus = " + area);
+    }
+}
+  `,
+  output: `Enter first diagonal: 6
+Enter second diagonal: 8
+Area of rhombus = 24.0
+`
+},
+
+32: {
+  title: "32. Area of Parallelogram",
+  code: `
+import java.io.*;
+
+public class Program32 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter base: ");
+        double base = Double.parseDouble(br.readLine());
+        System.out.print("Enter height: ");
+        double height = Double.parseDouble(br.readLine());
+
+        double area = base * height;
+        System.out.println("Area of parallelogram = " + area);
+    }
+}
+  `,
+  output: `Enter base: 5
+Enter height: 8
+Area of parallelogram = 40.0
+`
+},
+
+33: {
+  title: "33. Area of Prism",
+  code: `
+import java.io.*;
+
+public class Program33 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter base area: ");
+        double baseArea = Double.parseDouble(br.readLine());
+        System.out.print("Enter perimeter of base: ");
+        double perimeter = Double.parseDouble(br.readLine());
+        System.out.print("Enter height: ");
+        double height = Double.parseDouble(br.readLine());
+
+        double area = 2 * baseArea + perimeter * height;
+        System.out.println("Surface area of prism = " + area);
+    }
+}
+  `,
+  output: `Enter base area: 10
+Enter perimeter of base: 12
+Enter height: 5
+Surface area of prism = 110.0
+`
+},
+
+34: {
+  title: "34. Volume of Sphere",
+  code: `
+import java.io.*;
+
+public class Program34 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter radius: ");
+        double r = Double.parseDouble(br.readLine());
+
+        double volume = (4.0 / 3.0) * 3.14 * r * r * r;
+        System.out.println("Volume of sphere = " + volume);
+    }
+}
+  `,
+  output: `Enter radius: 3
+Volume of sphere = 113.03999999999999
+`
+},
+
+35: {
+  title: "35. Volume of Cylinder",
+  code: `
+import java.io.*;
+
+public class Program35 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter radius: ");
+        double r = Double.parseDouble(br.readLine());
+        System.out.print("Enter height: ");
+   double h = Double.parseDouble(br.readLine());
+
+        double volume = 3.14 * r * r * h;
+        System.out.println("Volume of cylinder = " + volume);
+    }
+}
+  `,
+  output: `Enter radius: 4
+Enter height: 10
+Volume of cylinder = 502.4
+`
+},
+
+36: {
+  title: "36. Volume of Cuboid",
+  code: `
+import java.io.*;
+
+public class Program36 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter length: ");
+        double l = Double.parseDouble(br.readLine());
+        System.out.print("Enter width: ");
+        double w = Double.parseDouble(br.readLine());
+        System.out.print("Enter height: ");
+        double h = Double.parseDouble(br.readLine());
+
+        double volume = l * w * h;
+        System.out.println("Volume of cuboid = " + volume);
+    }
+}
+  `,
+  output: `Enter length: 5
+Enter width: 4
+Enter height: 3
+Volume of cuboid = 60.0
+`
+},
+
+37: {
+  title: "37. Volume of Cone",
+  code: `
+import java.io.*;
+
+public class Program37 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter radius: ");
+        double r = Double.parseDouble(br.readLine());
+        System.out.print("Enter height: ");
+        double h = Double.parseDouble(br.readLine());
+
+        double volume = (3.14 * r * r * h) / 3;
+        System.out.println("Volume of cone = " + volume);
+    }
+}
+  `,
+  output: `Enter radius: 3
+Enter height: 7
+Volume of cone = 65.94
+`
+},
+
+38: {
+  title: "38. Surface Area of Cuboid",
+  code: `
+import java.io.*;
+
+public class Program38 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter length: ");
+        double l = Double.parseDouble(br.readLine());
+        System.out.print("Enter width: ");
+        double w = Double.parseDouble(br.readLine());
+        System.out.print("Enter height: ");
+        double h = Double.parseDouble(br.readLine());
+
+        double area = 2 * (l * w + w * h + l * h);
+        System.out.println("Surface area of cuboid = " + area);
+    }
+}
+  `,
+  output: `Enter length: 4
+Enter width: 5
+Enter height: 6
+Surface area of cuboid = 148.0
+`
+},
+
+39: {
+  title: "39. Surface Area of Cylinder",
+  code: `
+import java.io.*;
+
+public class Program39 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter radius: ");
+        double r = Double.parseDouble(br.readLine());
+        System.out.print("Enter height: ");
+        double h = Double.parseDouble(br.readLine());
+
+        double area = 2 * 3.14 * r * (r + h);
+        System.out.println("Surface area of cylinder = " + area);
+    }
+}
+  `,
+  output: `Enter radius: 3
+Enter height: 5
+Surface area of cylinder = 150.72
+`
+},
+
+40: {
+  title: "40. Surface Area of Cube",
+  code: `
+import java.io.*;
+
+public class Program40 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter side: ");
+        double s = Double.parseDouble(br.readLine());
+
+        double area = 6 * s * s;
+        System.out.println("Surface area of cube = " + area);
+    }
+}
+  `,
+  output: `Enter side: 4
+Surface area of cube = 96.0
+`
+},
+
+     41: {
+  title: "41. Calculate Average Marks",
+  code: `
+import java.io.*;
+
+public class Program41 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter number of subjects: ");
+        int n = Integer.parseInt(br.readLine());
+        int sum = 0;
+
+        for(int i = 1; i <= n; i++) {
+            System.out.print("Enter marks of subject " + i + ": ");
+            int marks = Integer.parseInt(br.readLine());
+            sum += marks;
+        }
+
+        double average = (double) sum / n;
+        System.out.println("Average marks = " + average);
+    }
+}
+  `,
+  output: `Enter number of subjects: 3
+Enter marks of subject 1: 80
+Enter marks of subject 2: 70
+Enter marks of subject 3: 90
+Average marks = 80.0`
+},
+
+42: {
+  title: "42. Check Vowel or Consonant",
+  code: `
+import java.io.*;
+
+public class Program42 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter a character: ");
+        char ch = (char) br.read();
+        ch = Character.toLowerCase(ch);
+
+        if(ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u')
+            System.out.println("Vowel");
+        else
+            System.out.println("Consonant");
+    }
+}
+  `,
+  output: `Enter a character: o
+Vowel`
+},
+
+43: {
+  title: "43. Sum of N Numbers",
+  code: `
+import java.io.*;
+
+public class Program43 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter N: ");
+        int n = Integer.parseInt(br.readLine());
+        int sum = 0;
+
+        for(int i = 1; i <= n; i++) {
+            sum += i;
+        }
+
+        System.out.println("Sum of first " + n + " numbers = " + sum);
+    }
+}
+  `,
+  output: `Enter N: 5
+Sum of first 5 numbers = 15`
+},
+
+44: {
+  title: "44. Factorial of a Number",
+  code: `
+import java.io.*;
+
+public class Program44 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter a number: ");
+        int n = Integer.parseInt(br.readLine());
+        int fact = 1;
+
+        for(int i = 1; i <= n; i++) {
+            fact = fact * i;
+        }
+
+        System.out.println("Factorial = " + fact);
+    }
+}
+  `,
+  output: `Enter a number: 5
+Factorial = 120`
+},
+
+45: {
+  title: "45. Calculate Electricity Bill",
+  code: `
+import java.io.*;
+
+public class Program45 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter units consumed: ");
+        double units = Double.parseDouble(br.readLine());
+        double bill = 0;
+
+        if(units <= 100)
+            bill = units * 1.20;
+        else if(units <= 200)
+            bill = 100 * 1.20 + (units - 100) * 2.00;
+        else
+            bill = 100 * 1.20 + 100 * 2.00 + (units - 200) * 3.00;
+
+        System.out.println("Total Electricity Bill = Rs. " + bill);
+    }
+}
+  `,
+  output: `Enter units consumed: 250
+Total Electricity Bill = Rs. 520.0`
+},
+
+46: {
+  title: "46. Calculate CGPA Percentage",
+  code: `
+import java.io.*;
+
+public class Program46 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter CGPA: ");
+        double cgpa = Double.parseDouble(br.readLine());
+        double percentage = cgpa * 9.5;
+
+        System.out.println("CGPA Percentage = " + percentage + "%");
+    }
+}
+  `,
+  output: `Enter CGPA: 8.2
+CGPA Percentage = 77.9%`
+},
+
+47: {
+  title: "47. Calculate Compound Interest",
+  code: `
+import java.io.*;
+
+public class Program47 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter principal amount: ");
+        double p = Double.parseDouble(br.readLine());
+        System.out.print("Enter rate of interest: ");
+        double r = Double.parseDouble(br.readLine());
+        System.out.print("Enter time (in years): ");
+        double t = Double.parseDouble(br.readLine());
+
+        double amount = p * Math.pow((1 + r/100), t);
+        double ci = amount - p;
+
+        System.out.println("Compound Interest = " + ci);
+    }
+}
+  `,
+  output: `Enter principal amount: 10000
+Enter rate of interest: 5
+Enter time (in years): 2
+Compound Interest = 1025.0`
+},
+
+48: {
+  title: "48. Calculate Batting Average",
+  code: `
+import java.io.*;
+
+public class Program48 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter total runs scored: ");
+        double runs = Double.parseDouble(br.readLine());
+        System.out.print("Enter number of times out: ");
+        double outs = Double.parseDouble(br.readLine());
+
+        double avg = runs / outs;
+        System.out.println("Batting Average = " + avg);
+    }
+}
+  `,
+  output: `Enter total runs scored: 350
+Enter number of times out: 7
+Batting Average = 50.0`
+},
+
+49: {
+  title: "49. Calculate Commission Percentage",
+  code: `
+import java.io.*;
+
+public class Program49 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter total sales: ");
+        double sales = Double.parseDouble(br.readLine());
+        System.out.print("Enter commission earned: ");
+        double commission = Double.parseDouble(br.readLine());
+
+        double percentage = (commission / sales) * 100;
+        System.out.println("Commission Percentage = " + percentage + "%");
+    }
+}
+  `,
+  output: `Enter total sales: 50000
+Enter commission earned: 2500
+Commission Percentage = 5.0%`
+},
+
+50: {
+  title: "50. Find Distance Between Two Points",
+  code: `
+import java.io.*;
+
+public class Program50 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+
+        System.out.print("Enter x1: ");
+        double x1 = Double.parseDouble(br.readLine());
+        System.out.print("Enter y1: ");
+        double y1 = Double.parseDouble(br.readLine());
+        System.out.print("Enter x2: ");
+        double x2 = Double.parseDouble(br.readLine());
+        System.out.print("Enter y2: ");
+        double y2 = Double.parseDouble(br.readLine());
+
+        double distance = Math.sqrt((x2 - x1)*(x2 - x1) + (y2 - y1)*(y2 - y1));
+        System.out.println("Distance between two points = " + distance);
+    }
+}
+  `,
+  output: `Enter x1: 2
+Enter y1: 3
+Enter x2: 5
+Enter y2: 7
+Distance between two points = 5.0`
+},
+51: {
+  title: "51. Java Program To Calculate Power Of Number",
+  code: `
+import java.io.*;
+public class Program51 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter base: ");
+        int base = Integer.parseInt(br.readLine());
+        System.out.print("Enter exponent: ");
+        int exp = Integer.parseInt(br.readLine());
+        int result = 1;
+        for(int i=1; i<=exp; i++){
+            result *= base;
+        }
+        System.out.println("Result: " + result);
+    }
+}
+  `,
+  output: `Enter base: 2
+Enter exponent: 3
+Result: 8`
+},
+
+52: {
+  title: "52. Take three numbers from user and print the greatest number",
+  code: `
+import java.io.*;
+public class Program52 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter first number: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter second number: ");
+        int b = Integer.parseInt(br.readLine());
+        System.out.print("Enter third number: ");
+        int c = Integer.parseInt(br.readLine());
+        int max = a;
+        if(b > max) max = b;
+        if(c > max) max = c;
+        System.out.println("Greatest number: " + max);
+    }
+}
+  `,
+  output: `Enter first number: 5
+Enter second number: 12
+Enter third number: 7
+Greatest number: 12`
+},
+
+53: {
+  title: "53. Find the number of days in a month",
+  code: `
+import java.io.*;
+public class Program53 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter month number (1-12): ");
+        int month = Integer.parseInt(br.readLine());
+        int days;
+        switch(month){
+            case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+                days = 31; break;
+            case 4: case 6: case 9: case 11:
+                days = 30; break;
+            case 2:
+                days = 28; break;
+            default:
+                days = 0;
+        }
+        System.out.println("Number of days: " + days);
+    }
+}
+  `,
+  output: `Enter month number (1-12): 2
+Number of days: 28`
+},
+
+54: {
+  title: "54. Test a number is positive or negative",
+  code: `
+import java.io.*;
+public class Program54 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a number: ");
+        int n = Integer.parseInt(br.readLine());
+        if(n > 0) System.out.println("Positive");
+        else if(n < 0) System.out.println("Negative");
+        else System.out.println("Zero");
+    }
+}
+  `,
+  output: `Enter a number: -5
+Negative`
+},
+
+55: {
+  title: "55. Accept number of week’s day (1-7) and print name of the day",
+  code: `
+import java.io.*;
+public class Program55 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter day number (1-7): ");
+        int day = Integer.parseInt(br.readLine());
+        String name;
+        switch(day){
+            case 1: name="Sunday"; break;
+            case 2: name="Monday"; break;
+            case 3: name="Tuesday"; break;
+            case 4: name="Wednesday"; break;
+            case 5: name="Thursday"; break;
+            case 6: name="Friday"; break;
+            case 7: name="Saturday"; break;
+            default: name="Invalid";
+        }
+        System.out.println("Day: " + name);
+    }
+}
+  `,
+  output: `Enter day number (1-7): 3
+Day: Tuesday`
+},
+
+56: {
+  title: "56. Check whether a year is a leap year or not",
+  code: `
+import java.io.*;
+public class Program56 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a year: ");
+        int year = Integer.parseInt(br.readLine());
+        boolean leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        System.out.println(year + (leap ? " is a leap year" : " is not a leap year"));
+    }
+}
+  `,
+  output: `Enter a year: 2024
+2024 is a leap year`
+},
+
+57: {
+  title: "57. Input 5 numbers from keyboard and find their sum and average",
+  code: `
+import java.io.*;
+public class Program57 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        int sum = 0;
+        for(int i=1;i<=5;i++){
+            System.out.print("Enter number " + i + ": ");
+            sum += Integer.parseInt(br.readLine());
+        }
+        System.out.println("Sum: " + sum);
+        System.out.println("Average: " + (sum/5.0));
+    }
+}
+  `,
+  output: `Enter number 1: 5
+Enter number 2: 10
+Enter number 3: 15
+Enter number 4: 20
+Enter number 5: 25
+Sum: 75
+Average: 15.0`
+},
+
+58: {
+  title: "58. Display the first 5 natural numbers",
+  code: `
+import java.io.*;
+public class Program58 {
+    public static void main(String[] args) {
+        for(int i=1;i<=5;i++){
+            System.out.print(i + " ");
+        }
+    }
+}
+  `,
+  output: `1 2 3 4 5`
+},
+
+59: {
+  title: "59. Check vowel or consonant",
+  code: `
+import java.io.*;
+public class Program59 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a character: ");
+        char ch = br.readLine().charAt(0);
+        if("AEIOUaeiou".indexOf(ch) != -1) System.out.println("Vowel");
+        else System.out.println("Consonant");
+    }
+}
+  `,
+  output: `Enter a character: e
+Vowel`
+},
+
+60: {
+  title: "60. Display the cube of the number upto given an integer",
+  code: `
+import java.io.*;
+public class Program60 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a number: ");
+        int n = Integer.parseInt(br.readLine());
+        for(int i=1;i<=n;i++){
+            System.out.println("Cube of " + i + " = " + (i*i*i));
+        }
+    }
+}
+  `,
+  output: `Enter a number: 3
+Cube of 1 = 1
+Cube of 2 = 8
+Cube of 3 = 27`
+},
+
+61: {
+  title: "61. Display the n terms of odd natural number and their sum",
+  code: `
+import java.io.*;
+public class Program61 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter n: ");
+        int n = Integer.parseInt(br.readLine());
+        int sum = 0;
+        for(int i=1,count=0; count<n; i+=2, count++){
+            System.out.println(i);
+            sum += i;
+        }
+        System.out.println("Sum: " + sum);
+    }
+}
+  `,
+  output: `Enter n: 5
+1
+3
+5
+7
+9
+Sum: 25`
+},
+
+  62: {
+  title: "62. Display the multiplication table of a given integer",
+  code: `
+import java.io.*;
+public class Program62 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a number: ");
+        int n = Integer.parseInt(br.readLine());
+        for(int i=1;i<=10;i++){
+            System.out.println(n + " x " + i + " = " + (n*i));
+        }
+    }
+}
+  `,
+  output: `Enter a number: 5
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50`
+},
+
+63: {
+  title: "63. Check whether an integer is negative, zero, or positive",
+  code: `
+import java.io.*;
+public class Program63 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a number: ");
+        int n = Integer.parseInt(br.readLine());
+        if(n > 0) System.out.println("Positive");
+        else if(n < 0) System.out.println("Negative");
+        else System.out.println("Zero");
+    }
+}
+  `,
+  output: `Enter a number: 0
+Zero`
+},
+
+64: {
+  title: "64. Count the number of digits in a positive integer",
+  code: `
+import java.io.*;
+public class Program64 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a positive integer: ");
+        int n = Integer.parseInt(br.readLine());
+        int count = 0;
+        while(n > 0){
+            n /= 10;
+            count++;
+        }
+        System.out.println("Number of digits: " + count);
+    }
+}
+  `,
+  output: `Enter a positive integer: 12345
+Number of digits: 5`
+},
+
+65: {
+  title: "65. Check if three numbers are all equal",
+  code: `
+import java.io.*;
+public class Program65 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter first number: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter second number: ");
+        int b = Integer.parseInt(br.readLine());
+        System.out.print("Enter third number: ");
+        int c = Integer.parseInt(br.readLine());
+        if(a==b && b==c) System.out.println("All numbers are equal");
+        else System.out.println("Numbers are not equal");
+    }
+}
+  `,
+  output: `Enter first number: 5
+Enter second number: 5
+Enter third number: 5
+All numbers are equal`
+},
+
+66: {
+  title: "66. Check if three numbers are in increasing or decreasing order",
+  code: `
+import java.io.*;
+public class Program66 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter first number: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter second number: ");
+        int b = Integer.parseInt(br.readLine());
+        System.out.print("Enter third number: ");
+        int c = Integer.parseInt(br.readLine());
+        if(a < b && b < c) System.out.println("Increasing order");
+        else if(a > b && b > c) System.out.println("Decreasing order");
+        else System.out.println("Neither increasing nor decreasing");
+    }
+}
+  `,
+  output: `Enter first number: 2
+Enter second number: 5
+Enter third number: 8
+Increasing order`
+},
+
+67: {
+  title: "67. Determine a student’s grade",
+  code: `
+import java.io.*;
+public class Program67 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter marks: ");
+        int marks = Integer.parseInt(br.readLine());
+        String grade;
+        if(marks >= 90) grade = "A";
+        else if(marks >= 75) grade = "B";
+        else if(marks >= 50) grade = "C";
+        else grade = "D";
+        System.out.println("Grade: " + grade);
+    }
+}
+  `,
+  output: `Enter marks: 82
+Grade: B`
+},
+
+68: {
+  title: "68. Simple calculator",
+  code: `
+import java.io.*;
+public class Program68 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter first number: ");
+        double a = Double.parseDouble(br.readLine());
+        System.out.print("Enter second number: ");
+        double b = Double.parseDouble(br.readLine());
+        System.out.print("Enter operator (+,-,*,/): ");
+        char op = br.readLine().charAt(0);
+        double result;
+        switch(op){
+            case '+': result = a + b; break;
+            case '-': result = a - b; break;
+            case '*': result = a * b; break;
+            case '/': result = a / b; break;
+            default: result = 0; System.out.println("Invalid operator");
+        }
+        System.out.println("Result: " + result);
+    }
+}
+  `,
+  output: `Enter first number: 5
+Enter second number: 3
+Enter operator (+,-,*,/): *
+Result: 15.0`
+},
+
+69: {
+  title: "69. Concatenate two strings",
+  code: `
+import java.io.*;
+public class Program69 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter first string: ");
+        String s1 = br.readLine();
+        System.out.print("Enter second string: ");
+        String s2 = br.readLine();
+        System.out.println("Concatenated string: " + s1 + s2);
+    }
+}
+  `,
+  output: `Enter first string: Hello
+Enter second string: World
+Concatenated string: HelloWorld`
+},
+
+70: {
+  title: "70. Convert all characters in a string to lowercase",
+  code: `
+import java.io.*;
+public class Program70 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        System.out.println("Lowercase: " + s.toLowerCase());
+    }
+}
+  `,
+  output: `Enter a string: HELLO
+Lowercase: hello`
+},
+
+71: {
+  title: "71. Convert all characters in a string to uppercase",
+  code: `
+import java.io.*;
+public class Program71 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        System.out.println("Uppercase: " + s.toUpperCase());
+    }
+}
+  `,
+  output: `Enter a string: hello
+Uppercase: HELLO`
+},
+
+72: {
+  title: "72. Trim a string (remove whitespaces)",
+  code: `
+import java.io.*;
+public class Program72 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        System.out.println("Trimmed string: '" + s.trim() + "'");
+    }
+}
+  `,
+  output: `Enter a string:   Hello World  
+Trimmed string: 'Hello World'`
+},
+
+73: {
+  title: "73. Get a substring between two specified positions",
+  code: `
+import java.io.*;
+public class Program73 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        System.out.print("Enter start index: ");
+        int start = Integer.parseInt(br.readLine());
+        System.out.print("Enter end index: ");
+        int end = Integer.parseInt(br.readLine());
+        System.out.println("Substring: " + s.substring(start,end));
+    }
+}
+  `,
+  output: `Enter a string: HelloWorld
+Enter start index: 0
+Enter end index: 5
+Substring: Hello`
+},
+
+74: {
+  title: "74. Replace all 'd' characters with 'f' characters",
+  code: `
+import java.io.*;
+public class Program74 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        System.out.println("Modified string: " + s.replace('d','f'));
+    }
+}
+  `,
+  output: `Enter a string: ladder
+Modified string: laffer`
+},
+
+75: {
+  title: "75. Get the length of a given string",
+  code: `
+import java.io.*;
+public class Program75 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        System.out.println("Length: " + s.length());
+    }
+}
+  `,
+  output: `Enter a string: Hello
+Length: 5`
+},
+
+76: {
+  title: "76. Print current date and time in the specified format",
+  code: `
+import java.io.*;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+public class Program76 {
+    public static void main(String[] args) {
+        Date d = new Date();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+        System.out.println("Current date and time: " + sdf.format(d));
+    }
+}
+  `,
+  output: `Current date and time: 14/10/2025 13:40:55`
+},
+
+77: {
+  title: "77. Get the character at the given index within the String",
+  code: `
+import java.io.*;
+public class Program77 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        System.out.print("Enter index: ");
+        int idx = Integer.parseInt(br.readLine());
+        System.out.println("Character at index " + idx + ": " + s.charAt(idx));
+    }
+}
+  `,
+  output: `Enter a string: Hello
+Enter index: 1
+Character at index 1: e`
+},
+
+78: {
+  title: "78. Remove a particular character from a string",
+  code: `
+import java.io.*;
+public class Program78 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        System.out.print("Enter character to remove: ");
+        char ch = br.readLine().charAt(0);
+        System.out.println("Modified string: " + s.replace(Character.toString(ch),""));
+    }
+}
+  `,
+  output: `Enter a string: hello
+Enter character to remove: l
+Modified string: heo`
+},
+
+79: {
+  title: "79. Reverse a string",
+  code: `
+import java.io.*;
+public class Program79 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        String reversed = new StringBuilder(s).reverse().toString();
+        System.out.println("Reversed string: " + reversed);
+    }
+}
+  `,
+  output: `Enter a string: hello
+Reversed string: olleh`
+},
+
+80: {
+  title: "80. Remove HTML tags from a string",
+  code: `
+import java.io.*;
+public class Program80 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string with HTML: ");
+        String s = br.readLine();
+        System.out.println("Without HTML tags: " + s.replaceAll("<.*?>",""));
+    }
+}
+  `,
+  output: `Enter a string with HTML: <p>Hello</p>
+Without HTML tags: Hello`
+},
+81: {
+  title: "81. Count total number of lines from a string",
+  code: `
+import java.io.*;
+public class Program81 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.println("Enter multiple lines (type 'end' to finish):");
+        int count = 0;
+        String line;
+        while(!(line = br.readLine()).equals("end")){
+            count++;
+        }
+        System.out.println("Total lines: " + count);
+    }
+}
+  `,
+  output: `Enter multiple lines (type 'end' to finish):
+Hello
+World
+end
+Total lines: 2`
+},
+
+82: {
+  title: "82. Sum values of an array",
+  code: `
+import java.io.*;
+public class Program82 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter size of array: ");
+        int n = Integer.parseInt(br.readLine());
+        int[] arr = new int[n];
+        int sum = 0;
+        for(int i=0;i<n;i++){
+            System.out.print("Enter element " + (i+1) + ": ");
+            arr[i] = Integer.parseInt(br.readLine());
+            sum += arr[i];
+        }
+        System.out.println("Sum of array: " + sum);
+    }
+}
+  `,
+  output: `Sum of array: 14`
+},
+
+83: {
+  title: "83. Find the index of an array element",
+  code: `
+import java.io.*;
+public class Program83 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        int[] arr = {3,5,7,9};
+        System.out.print("Enter element to find: ");
+        int key = Integer.parseInt(br.readLine());
+        int idx = -1;
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]==key){
+                idx = i;
+                break;
+            }
+        }
+        if(idx == -1) System.out.println("Not found");
+        else System.out.println("Index: " + idx);
+    }
+}
+  `,
+  output: `Index: 2`
+},
+
+84: {
+  title: "84. Calculate average value of array elements",
+  code: `
+import java.io.*;
+public class Program84 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter size of array: ");
+        int n = Integer.parseInt(br.readLine());
+        int[] arr = new int[n];
+        int sum = 0;
+        for(int i=0;i<n;i++){
+            System.out.print("Enter element " + (i+1) + ": ");
+            arr[i] = Integer.parseInt(br.readLine());
+            sum += arr[i];
+        }
+        double avg = (double)sum / n;
+        System.out.println("Average: " + avg);
+    }
+}
+  `,
+  output: `Average: 4.0`
+},
+
+85: {
+  title: "85. Test if an array contains a specific value",
+  code: `
+import java.io.*;
+public class Program85 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        int[] arr = {1,2,3,4,5};
+        System.out.print("Enter value to check: ");
+        int key = Integer.parseInt(br.readLine());
+        boolean found = false;
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]==key){
+                found = true;
+                break;
+            }
+        }
+        if(found) System.out.println("Value found");
+        else System.out.println("Value not found");
+    }
+}
+  `,
+  output: `Value found`
+},
+
+86: {
+  title: "86. Find the maximum and minimum value of an array",
+  code: `
+import java.io.*;
+public class Program86 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        int[] arr = {5,2,8,1,9};
+        int max = arr[0];
+        int min = arr[0];
+        for(int i=1;i<arr.length;i++){
+            if(arr[i] > max) max = arr[i];
+            if(arr[i] < min) min = arr[i];
+        }
+        System.out.println("Max: " + max + ", Min: " + min);
+    }
+}
+  `,
+  output: `Max: 9, Min: 1`
+},
+
+87: {
+  title: "87. Insert an element at specific position in array",
+  code: `
+import java.io.*;
+public class Program87 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        int[] arr = {1,2,4,5};
+        System.out.print("Enter element to insert: ");
+        int elem = Integer.parseInt(br.readLine());
+        System.out.print("Enter position (0-based): ");
+        int pos = Integer.parseInt(br.readLine());
+        int[] newArr = new int[arr.length + 1];
+        for(int i=0,j=0;i<newArr.length;i++){
+            if(i==pos) newArr[i]=elem;
+            else newArr[i]=arr[j++];
+        }
+        System.out.print("New array: ");
+        for(int i=0;i<newArr.length;i++) System.out.print(newArr[i]+" ");
+    }
+}
+  `,
+  output: `New array: 1 2 3 4 5`
+},
+
+88: {
+  title: "88. Reverse an array of integer values",
+  code: `
+import java.io.*;
+public class Program88 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        int[] arr = {1,2,3,4,5};
+        for(int i=0,j=arr.length-1;i<j;i++,j--){
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+        System.out.print("Reversed array: ");
+        for(int i=0;i<arr.length;i++) System.out.print(arr[i]+" ");
+    }
+}
+  `,
+  output: `Reversed array: 5 4 3 2 1`
+},
+
+89: {
+  title: "89. Find common elements between two arrays",
+  code: `
+import java.io.*;
+public class Program89 {
+    public static void main(String[] args) throws IOException {
+        int[] a1 = {1,2,3,4};
+        int[] a2 = {3,4,5,6};
+        System.out.print("Common elements: ");
+        for(int i=0;i<a1.length;i++){
+            for(int j=0;j<a2.length;j++){
+                if(a1[i]==a2[j]){
+                    System.out.print(a1[i]+" ");
+                    break;
+                }
+            }
+        }
+    }
+}
+  `,
+  output: `Common elements: 3 4`
+},
+
+90: {
+  title: "90. Find duplicate values of an array",
+  code: `
+import java.io.*;
+public class Program90 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {1,2,3,2,4,3};
+        System.out.print("Duplicate values: ");
+        for(int i=0;i<arr.length;i++){
+            for(int j=i+1;j<arr.length;j++){
+                if(arr[i]==arr[j]){
+                    System.out.print(arr[i]+" ");
+                    break;
+                }
+            }
+        }
+    }
+}
+  `,
+  output: `Duplicate values: 2 3`
+},
+
+91: {
+  title: "91. Convert an array to ArrayList manually",
+  code: `
+import java.io.*;
+import java.util.ArrayList;
+public class Program91 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {1,2,3};
+        ArrayList<Integer> list = new ArrayList<>();
+        for(int i=0;i<arr.length;i++){
+            list.add(arr[i]);
+        }
+        System.out.println("ArrayList: " + list);
+    }
+}
+  `,
+  output: `ArrayList: [1, 2, 3]`
+},
+
+92: {
+  title: "92. Add two matrices of same size manually",
+  code: `
+import java.io.*;
+public class Program92 {
+    public static void main(String[] args) throws IOException {
+        int[][] m1 = {{1,2},{3,4}};
+        int[][] m2 = {{5,6},{7,8}};
+        int[][] sum = new int[2][2];
+        for(int i=0;i<2;i++){
+            for(int j=0;j<2;j++){
+                sum[i][j] = m1[i][j] + m2[i][j];
+            }
+        }
+        System.out.println("Sum of matrices:");
+        for(int i=0;i<2;i++){
+            for(int j=0;j<2;j++){
+                System.out.print(sum[i][j]+" ");
+            }
+            System.out.println();
+        }
+    }
+}
+  `,
+  output: `6 8
+10 12`
+},
+
+93: {
+  title: "93. Find second largest number from array manually",
+  code: `
+import java.io.*;
+public class Program93 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {2,5,8,3,9};
+        int largest = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]>largest){
+                second = largest;
+                largest = arr[i];
+            } else if(arr[i]>second && arr[i]!=largest){
+                second = arr[i];
+            }
+        }
+        System.out.println("Second largest: " + second);
+    }
+}
+  `,
+  output: `Second largest: 8`
+},
+
+94: {
+  title: "94. Find second lowest number from array manually",
+  code: `
+import java.io.*;
+public class Program94 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {2,5,8,3,9};
+        int lowest = Integer.MAX_VALUE, second = Integer.MAX_VALUE;
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]<lowest){
+                second = lowest;
+                lowest = arr[i];
+            } else if(arr[i]<second && arr[i]!=lowest){
+                second = arr[i];
+            }
+        }
+        System.out.println("Second lowest: " + second);
+    }
+}
+  `,
+  output: `Second lowest: 3`
+},
+
+95: {
+  title: "95. Count even and odd integers in an array manually",
+  code: `
+import java.io.*;
+public class Program95 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {1,2,3,4,5};
+        int even=0, odd=0;
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]%2==0) even++;
+            else odd++;
+        }
+        System.out.println("Even: " + even + ", Odd: " + odd);
+    }
+}
+  `,
+  output: `Even: 2, Odd: 3`
+},
+
+96: {
+  title: "96. Difference between largest and smallest in array manually",
+  code: `
+import java.io.*;
+public class Program96 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {4,1,7,2};
+        int max = arr[0], min = arr[0];
+        for(int i=1;i<arr.length;i++){
+            if(arr[i]>max) max = arr[i];
+            if(arr[i]<min) min = arr[i];
+        }
+        System.out.println("Difference: " + (max-min));
+    }
+}
+  `,
+  output: `Difference: 6`
+},
+
+97: {
+  title: "97. Segregate 0s on left and 1s on right manually",
+  code: `
+import java.io.*;
+public class Program97 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {0,1,0,1,0,1};
+        int[] result = new int[arr.length];
+        int index=0;
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]==0){
+                result[index++] = 0;
+            }
+        }
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]==1){
+                result[index++] = 1;
+            }
+        }
+        System.out.print("Segregated array: ");
+        for(int i=0;i<result.length;i++) System.out.print(result[i]+" ");
+    }
+}
+  `,
+  output: `Segregated array: 0 0 0 1 1 1`
+},
+
+98: {
+  title: "98. Cyclically rotate array clockwise by one manually",
+  code: `
+import java.io.*;
+public class Program98 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {1,2,3,4,5};
+        int last = arr[arr.length-1];
+        for(int i=arr.length-1;i>0;i--){
+            arr[i] = arr[i-1];
+        }
+        arr[0] = last;
+        System.out.print("Rotated array: ");
+        for(int i=0;i<arr.length;i++) System.out.print(arr[i]+" ");
+    }
+}
+  `,
+  output: `Rotated array: 5 1 2 3 4`
+},
+
+99: {
+  title: "99. Print all unique elements in array manually",
+  code: `
+import java.io.*;
+public class Program99 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {1,2,2,3,4,4,5};
+        System.out.print("Unique elements: ");
+        for(int i=0;i<arr.length;i++){
+            boolean unique = true;
+            for(int j=0;j<arr.length;j++){
+                if(i!=j && arr[i]==arr[j]){
+                    unique=false;
+                    break;
+                }
+            }
+            if(unique) System.out.print(arr[i]+" ");
+        }
+    }
+}
+  `,
+  output: `Unique elements: 1 3 5`
+},
+
+100: {
+  title: "100. Sort the array in ascending order manually",
+  code: `
+import java.io.*;
+public class Program100 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {5,2,8,1};
+        for(int i=0;i<arr.length-1;i++){
+            for(int j=i+1;j<arr.length;j++){
+                if(arr[i]>arr[j]){
+                    int temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+            }
+        }
+        System.out.print("Ascending order: ");
+        for(int i=0;i<arr.length;i++) System.out.print(arr[i]+" ");
+    }
+}
+  `,
+  output: `Ascending order: 1 2 5 8`
+},
+101: {
+  title: "101. Sort the Array in Descending Order manually",
+  code: `
+import java.io.*;
+public class Program101 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {5,2,8,1};
+        for(int i=0;i<arr.length-1;i++){
+            for(int j=i+1;j<arr.length;j++){
+                if(arr[i]<arr[j]){
+                    int temp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = temp;
+                }
+            }
+        }
+        System.out.print("Descending order: ");
+        for(int i=0;i<arr.length;i++) System.out.print(arr[i]+" ");
+    }
+}
+  `,
+  output: `Descending order: 8 5 2 1`
+},
+
+102: {
+  title: "102. Sort Names in Alphabetical Order manually",
+  code: `
+import java.io.*;
+public class Program102 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter number of names: ");
+        int n = Integer.parseInt(br.readLine());
+        String[] names = new String[n];
+        for(int i=0;i<n;i++){
+            System.out.print("Enter name " + (i+1) + ": ");
+            names[i] = br.readLine();
+        }
+        for(int i=0;i<n-1;i++){
+            for(int j=i+1;j<n;j++){
+                if(names[i].compareTo(names[j])>0){
+                    String temp = names[i];
+                    names[i] = names[j];
+                    names[j] = temp;
+                }
+            }
+        }
+        System.out.println("Sorted names:");
+        for(int i=0;i<n;i++) System.out.println(names[i]);
+    }
+}
+  `,
+  output: `Enter number of names: 3
+Enter name 1: Charlie
+Enter name 2: Alice
+Enter name 3: Bob
+Sorted names:
+Alice
+Bob
+Charlie`
+},
+
+103: {
+  title: "103. Display Transpose Matrix manually",
+  code: `
+import java.io.*;
+public class Program103 {
+    public static void main(String[] args) throws IOException {
+        int[][] mat = {{1,2,3},{4,5,6}};
+        int rows = mat.length;
+        int cols = mat[0].length;
+        System.out.println("Transpose:");
+        for(int i=0;i<cols;i++){
+            for(int j=0;j<rows;j++){
+                System.out.print(mat[j][i]+" ");
+            }
+            System.out.println();
+        }
+    }
+}
+  `,
+  output: `Transpose:
+1 4
+2 5
+3 6`
+},
+
+104: {
+  title: "104. Search Key Elements in Array manually",
+  code: `
+import java.io.*;
+public class Program104 {
+    public static void main(String[] args) throws IOException {
+        int[] arr = {1,3,5,7};
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter key to search: ");
+        int key = Integer.parseInt(br.readLine());
+        boolean found=false;
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]==key){
+                found=true;
+                break;
+            }
+        }
+        if(found) System.out.println("Key found");
+        else System.out.println("Key not found");
+    }
+}
+  `,
+  output: `Enter key to search: 5
+Key found`
+},
+
+105: {
+  title: "105. Accept Marks and find Total & Percentage manually",
+  code: `
+import java.io.*;
+public class Program105 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        int[] marks = new int[3];
+        int sum=0;
+        for(int i=0;i<3;i++){
+            System.out.print("Enter marks of subject "+(i+1)+": ");
+            marks[i] = Integer.parseInt(br.readLine());
+            sum += marks[i];
+        }
+        double perc = sum/3.0;
+        System.out.println("Total: "+sum+", Percentage: "+perc);
+    }
+}
+  `,
+  output: `Enter marks of subject 1: 80
+Enter marks of subject 2: 75
+Enter marks of subject 3: 85
+Total: 240, Percentage: 80.0`
+},
+
+106: {
+  title: "106. Print numbers 1 to 10 using loop manually",
+  code: `
+public class Program106 {
+    public static void main(String[] args) {
+        for(int i=1;i<=10;i++){
+            System.out.print(i+" ");
+        }
+    }
+}
+  `,
+  output: `1 2 3 4 5 6 7 8 9 10`
+},
+
+107: {
+  title: "107. Sum of first 10 natural numbers manually",
+  code: `
+public class Program107 {
+    public static void main(String[] args) {
+        int sum=0;
+        for(int i=1;i<=10;i++){
+            sum += i;
+        }
+        System.out.println("Sum: "+sum);
+    }
+}
+  `,
+  output: `Sum: 55`
+},
+
+108: {
+  title: "108. Print multiplication table of given number manually",
+  code: `
+import java.io.*;
+public class Program108 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter number: ");
+        int n = Integer.parseInt(br.readLine());
+        for(int i=1;i<=10;i++){
+            System.out.println(n+" x "+i+" = "+(n*i));
+        }
+    }
+}
+  `,
+  output: `Enter number: 5
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50`
+},
+
+109: {
+  title: "109. Factorial of a number manually",
+  code: `
+import java.io.*;
+public class Program109 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter number: ");
+        int n = Integer.parseInt(br.readLine());
+        int fact=1;
+        for(int i=1;i<=n;i++) fact *= i;
+        System.out.println("Factorial: "+fact);
+    }
+}
+  `,
+  output: `Enter number: 5
+Factorial: 120`
+},
+
+110: {
+  title: "110. Reverse digits of an integer manually",
+  code: `
+import java.io.*;
+public class Program110 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter integer: ");
+        int n = Integer.parseInt(br.readLine());
+        int rev=0;
+        while(n!=0){
+            rev = rev*10 + n%10;
+            n /= 10;
+        }
+        System.out.println("Reversed: "+rev);
+    }
+}
+  `,
+  output: `Enter integer: 123
+Reversed: 321`
+},
+
+111: {
+  title: "111. Sum of even and odd integers using loop manually",
+  code: `
+import java.io.*;
+public class Program111 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter number of integers: ");
+        int n = Integer.parseInt(br.readLine());
+        int evenSum=0, oddSum=0;
+        for(int i=0;i<n;i++){
+            System.out.print("Enter integer "+(i+1)+": ");
+            int val = Integer.parseInt(br.readLine());
+            if(val%2==0) evenSum += val;
+            else oddSum += val;
+        }
+        System.out.println("Sum of even: "+evenSum+", Sum of odd: "+oddSum);
+    }
+}
+  `,
+  output: `Enter number of integers: 5
+Enter integer 1: 1
+Enter integer 2: 2
+Enter integer 3: 3
+Enter integer 4: 4
+Enter integer 5: 5
+Sum of even: 6, Sum of odd: 9`
+},
+112: {
+  title: "112. Check prime number manually",
+  code: `
+import java.io.*;
+public class Program112 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter number: ");
+        int n = Integer.parseInt(br.readLine());
+        boolean prime = true;
+        if(n<=1) prime=false;
+        for(int i=2;i<=n/2;i++){
+            if(n%i==0){
+                prime=false;
+                break;
+            }
+        }
+        if(prime) System.out.println("Prime");
+        else System.out.println("Not prime");
+    }
+}
+  `,
+  output: `Enter number: 17
+Prime`
+},
+
+113: {
+  title: "113. Calculate HCF of two numbers manually",
+  code: `
+import java.io.*;
+public class Program113 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter first number: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter second number: ");
+        int b = Integer.parseInt(br.readLine());
+        int hcf=1;
+        for(int i=1;i<=a && i<=b;i++){
+            if(a%i==0 && b%i==0) hcf=i;
+        }
+        System.out.println("HCF: "+hcf);
+    }
+}
+  `,
+  output: `Enter first number: 24
+Enter second number: 36
+HCF: 12`
+},
+
+114: {
+  title: "114. Count positives, negatives and zeros manually",
+  code: `
+import java.io.*;
+public class Program114 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        int pos=0, neg=0, zero=0;
+        String ans;
+        do{
+            System.out.print("Enter number: ");
+            int n = Integer.parseInt(br.readLine());
+            if(n>0) pos++;
+            else if(n<0) neg++;
+            else zero++;
+            System.out.print("Do you want to continue (y/n)? ");
+            ans = br.readLine();
+        }while(ans.equalsIgnoreCase("y"));
+        System.out.println("Positive: "+pos+", Negative: "+neg+", Zeros: "+zero);
+    }
+}
+  `,
+  output: `Enter number: 5
+Do you want to continue (y/n)? y
+Enter number: -2
+Do you want to continue (y/n)? y
+Enter number: 0
+Do you want to continue (y/n)? n
+Positive: 1, Negative: 1, Zeros: 1`
+},
+
+115: {
+  title: "115. Find largest and smallest numbers manually",
+  code: `
+import java.io.*;
+public class Program115 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        int largest=Integer.MIN_VALUE, smallest=Integer.MAX_VALUE;
+        String ans;
+        do{
+            System.out.print("Enter number: ");
+            int n = Integer.parseInt(br.readLine());
+            if(n>largest) largest=n;
+            if(n<smallest) smallest=n;
+            System.out.print("Do you want to continue (y/n)? ");
+            ans = br.readLine();
+        }while(ans.equalsIgnoreCase("y"));
+        System.out.println("Largest: "+largest+", Smallest: "+smallest);
+    }
+}
+  `,
+  output: `Enter number: 7
+Do you want to continue (y/n)? y
+Enter number: 3
+Do you want to continue (y/n)? y
+Enter number: 10
+Do you want to continue (y/n)? n
+Largest: 10, Smallest: 3`
+},
+
+116: {
+  title: "116. Print all Armstrong numbers from 1 to 600 manually",
+  code: `
+public class Program116 {
+    public static void main(String[] args) {
+        System.out.print("Armstrong numbers: ");
+        for(int i=1;i<=600;i++){
+            int sum=0, num=i;
+            while(num!=0){
+                int rem=num%10;
+                sum += rem*rem*rem;
+                num/=10;
+            }
+            if(sum==i) System.out.print(i+" ");
+        }
+    }
+}
+  `,
+  output: `Armstrong numbers: 1 2 3 4 5 6 7 8 9 153 370 371 407`
+},
+
+117: {
+  title: "117. Count total number of notes in entered amount manually",
+  code: `
+import java.io.*;
+public class Program117 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter amount: ");
+        int amt = Integer.parseInt(br.readLine());
+        int[] notes = {1000,500,100,50,20,10,5,2,1};
+        int totalNotes=0;
+        for(int i=0;i<notes.length;i++){
+            int count = amt/notes[i];
+            amt -= count*notes[i];
+            totalNotes += count;
+        }
+        System.out.println("Total notes: "+totalNotes);
+    }
+}
+  `,
+  output: `Enter amount: 2896
+Total notes: 9`
+},
+
+118: {
+  title: "118. Fibonacci series of n terms manually",
+  code: `
+import java.io.*;
+public class Program118 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter n: ");
+        int n = Integer.parseInt(br.readLine());
+        int a=0,b=1;
+        System.out.print("Fibonacci series: ");
+        for(int i=1;i<=n;i++){
+            System.out.print(a+" ");
+            int next = a+b;
+            a=b;
+            b=next;
+        }
+    }
+}
+  `,
+  output: `Enter n: 6
+Fibonacci series: 0 1 1 2 3 5`
+},
+
+119: {
+  title: "119. Calculate sum of series manually",
+  code: `
+import java.io.*;
+public class Program119 {
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter n: ");
+        int n = Integer.parseInt(br.readLine());
+        double sum=0;
+        for(int i=1;i<=n;i++){
+            sum += 1.0/i;
+        }
+        System.out.println("Sum of series: "+sum);
+    }
+}
+  `,
+  output: `Enter n: 5
+Sum of series: 2.283333333333333`
+},
+
+120: {
+  title: "120. Compute average of three numbers using method manually",
+  code: `
+import java.io.*;
+public class Program120 {
+    public static double average(int a,int b,int c){
+        return (a+b+c)/3.0;
+    }
+    public static void main(String[] args) throws IOException {
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter three numbers: ");
+        int x = Integer.parseInt(br.readLine());
+        int y = Integer.parseInt(br.readLine());
+        int z = Integer.parseInt(br.readLine());
+        System.out.println("Average: "+average(x,y,z));
+    }
+}
+  `,
+  output: `Enter three numbers: 10
+20
+15
+Average: 15.0`
+},
+
+
+
+
+121: {
+  title: "121. Find smallest number among three numbers using method",
+  code: `
+import java.io.*;
+public class Program121 {
+    public static int smallest(int a,int b,int c){
+        int min=a;
+        if(b<min) min=b;
+        if(c<min) min=c;
+        return min;
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter three numbers: ");
+        int x = Integer.parseInt(br.readLine());
+        int y = Integer.parseInt(br.readLine());
+        int z = Integer.parseInt(br.readLine());
+        System.out.println("Smallest: "+smallest(x,y,z));
+    }
+}
+  `,
+  output: `Enter three numbers: 15 8 23
+Smallest: 8`
+},
+
+122: {
+  title: "122. Count all words in a string using method",
+  code: `
+import java.io.*;
+public class Program122 {
+    public static int wordCount(String str){
+        int count=0;
+        boolean word=false;
+        for(int i=0;i<str.length();i++){
+            if(str.charAt(i)!=' ' && !word){
+                word=true;
+                count++;
+            }else if(str.charAt(i)==' '){
+                word=false;
+            }
+        }
+        return count;
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        System.out.println("Total words: "+wordCount(s));
+    }
+}
+  `,
+  output: `Enter a string: Hello world from Java
+Total words: 4`
+},
+
+123: {
+  title: "123. Count all vowels in a string using method",
+  code: `
+import java.io.*;
+public class Program123 {
+    public static int countVowels(String str){
+        int count=0;
+        str = str.toLowerCase();
+        for(int i=0;i<str.length();i++){
+            char c = str.charAt(i);
+            if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u') count++;
+        }
+        return count;
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter a string: ");
+        String s = br.readLine();
+        System.out.println("Vowel count: "+countVowels(s));
+    }
+}
+  `,
+  output: `Enter a string: Java Programming
+Vowel count: 5`
+},
+
+124: {
+  title: "124. Compute sum of digits in an integer using method",
+  code: `
+import java.io.*;
+public class Program124 {
+    public static int sumDigits(int n){
+        int sum=0;
+        while(n!=0){
+            sum += n%10;
+            n /= 10;
+        }
+        return sum;
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter number: ");
+        int n = Integer.parseInt(br.readLine());
+        System.out.println("Sum of digits: "+sumDigits(n));
+    }
+}
+  `,
+  output: `Enter number: 1234
+Sum of digits: 10`
+},
+
+125: {
+  title: "125. Check leap year using method",
+  code: `
+import java.io.*;
+public class Program125 {
+    public static boolean isLeapYear(int year){
+        return (year%4==0 && year%100!=0) || (year%400==0);
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter year: ");
+        int y = Integer.parseInt(br.readLine());
+        if(isLeapYear(y)) System.out.println(y+" is leap year");
+        else System.out.println(y+" is not leap year");
+    }
+}
+  `,
+  output: `Enter year: 2024
+2024 is leap year`
+},
+
+126: {
+  title: "126. Calculate area of triangle using method",
+  code: `
+import java.io.*;
+public class Program126 {
+    public static double areaTriangle(double base,double height){
+        return 0.5*base*height;
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter base and height: ");
+        double b = Double.parseDouble(br.readLine());
+        double h = Double.parseDouble(br.readLine());
+        System.out.println("Area of triangle: "+areaTriangle(b,h));
+    }
+}
+  `,
+  output: `Enter base and height: 5 4
+Area of triangle: 10.0`
+},
+
+127: {
+  title: "127. Find area of pentagon using method",
+  code: `
+import java.io.*;
+public class Program127 {
+    public static double areaPentagon(double side){
+        return (5*side*side)/(4*Math.tan(Math.PI/5));
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter side length: ");
+        double s = Double.parseDouble(br.readLine());
+        System.out.println("Area of pentagon: "+areaPentagon(s));
+    }
+}
+  `,
+  output: `Enter side length: 6
+Area of pentagon: 61.93718642120281`
+},
+
+128: {
+  title: "128. Check if number is even using method",
+  code: `
+import java.io.*;
+public class Program128 {
+    public static boolean isEven(int n){
+        return n%2==0;
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter number: ");
+        int n = Integer.parseInt(br.readLine());
+        if(isEven(n)) System.out.println(n+" is even");
+        else System.out.println(n+" is odd");
+    }
+}
+  `,
+  output: `Enter number: 9
+9 is odd`
+},
+
+129: {
+  title: "129. Check palindrome number using method",
+  code: `
+import java.io.*;
+public class Program129 {
+    public static boolean isPalindrome(int n){
+        int rev=0, num=n;
+        while(num!=0){
+            rev = rev*10 + num%10;
+            num/=10;
+        }
+        return n==rev;
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter number: ");
+        int n = Integer.parseInt(br.readLine());
+        if(isPalindrome(n)) System.out.println(n+" is palindrome");
+        else System.out.println(n+" is not palindrome");
+    }
+}
+  `,
+  output: `Enter number: 121
+121 is palindrome`
+},
+
+130: {
+  title: "130. Display prime numbers 1 to 20 using method",
+  code: `
+public class Program130 {
+    public static boolean isPrime(int n){
+        if(n<=1) return false;
+        for(int i=2;i<=n/2;i++){
+            if(n%i==0) return false;
+        }
+        return true;
+    }
+    public static void main(String[] args){
+        System.out.print("Prime numbers 1-20: ");
+        for(int i=1;i<=20;i++){
+            if(isPrime(i)) System.out.print(i+" ");
+        }
+    }
+}
+  `,
+  output: `Prime numbers 1-20: 2 3 5 7 11 13 17 19`
+},
+
+ 
+
+131: {
+  title: "131. Find GCD and LCM of two numbers manually",
+  code: `
+import java.io.*;
+public class Program131 {
+    public static int gcd(int a,int b){
+        int hcf=1;
+        for(int i=1;i<=a && i<=b;i++){
+            if(a%i==0 && b%i==0) hcf=i;
+        }
+        return hcf;
+    }
+    public static int lcm(int a,int b){
+        return (a*b)/gcd(a,b);
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter first number: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter second number: ");
+        int b = Integer.parseInt(br.readLine());
+        System.out.println("GCD: "+gcd(a,b)+", LCM: "+lcm(a,b));
+    }
+}
+  `,
+  output: `Enter first number: 12
+Enter second number: 18
+GCD: 6, LCM: 36`
+},
+
+132: {
+  title: "132. Factorial using recursion manually",
+  code: `
+import java.io.*;
+public class Program132 {
+    public static int factorial(int n){
+        if(n==0 || n==1) return 1;
+        return n*factorial(n-1);
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter number: ");
+        int n = Integer.parseInt(br.readLine());
+        System.out.println("Factorial: "+factorial(n));
+    }
+}
+  `,
+  output: `Enter number: 5
+Factorial: 120`
+},
+
+133: {
+  title: "133. Reverse an integer manually",
+  code: `
+import java.io.*;
+public class Program133 {
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter integer: ");
+        int n = Integer.parseInt(br.readLine());
+        int rev=0;
+        while(n!=0){
+            rev = rev*10 + n%10;
+            n /= 10;
+        }
+        System.out.println("Reversed: "+rev);
+    }
+}
+  `,
+  output: `Enter integer: 1234
+Reversed: 4321`
+},
+
+134: {
+  title: "134. Round a float number to specified decimals manually",
+  code: `
+import java.io.*;
+public class Program134 {
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter float number: ");
+        float num = Float.parseFloat(br.readLine());
+        System.out.print("Enter number of decimals: ");
+        int decimals = Integer.parseInt(br.readLine());
+        float factor = (float)Math.pow(10, decimals);
+        float rounded = Math.round(num*factor)/factor;
+        System.out.println("Rounded: "+rounded);
+    }
+}
+  `,
+  output: `Enter float number: 3.14159
+Enter number of decimals: 2
+Rounded: 3.14`
+},
+
+135: {
+  title: "135. Test if a double number is integer manually",
+  code: `
+import java.io.*;
+public class Program135 {
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter double number: ");
+        double num = Double.parseDouble(br.readLine());
+        if(num == (int)num) System.out.println("It is an integer");
+        else System.out.println("It is not an integer");
+    }
+}
+  `,
+  output: `Enter double number: 5.0
+It is an integer`
+},
+
+136: {
+  title: "136. Round up result of integer division manually",
+  code: `
+import java.io.*;
+public class Program136 {
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter dividend: ");
+        int a = Integer.parseInt(br.readLine());
+        System.out.print("Enter divisor: ");
+        int b = Integer.parseInt(br.readLine());
+        int result = a/b;
+        if(a%b != 0) result++;
+        System.out.println("Rounded up division: "+result);
+    }
+}
+  `,
+  output: `Enter dividend: 7
+Enter divisor: 3
+Rounded up division: 3`
+},
+
+137: {
+  title: "137. Convert Roman number to integer manually",
+  code: `
+import java.io.*;
+public class Program137 {
+    public static int romanToInt(String s){
+        int total=0;
+        for(int i=0;i<s.length();i++){
+            int val = 0;
+            switch(s.charAt(i)){
+                case 'I': val=1; break;
+                case 'V': val=5; break;
+                case 'X': val=10; break;
+                case 'L': val=50; break;
+                case 'C': val=100; break;
+                case 'D': val=500; break;
+                case 'M': val=1000; break;
+            }
+            if(i<s.length()-1){
+                int nextVal=0;
+                switch(s.charAt(i+1)){
+                    case 'I': nextVal=1; break;
+                    case 'V': nextVal=5; break;
+                    case 'X': nextVal=10; break;
+                    case 'L': nextVal=50; break;
+                    case 'C': nextVal=100; break;
+                    case 'D': nextVal=500; break;
+                    case 'M': nextVal=1000; break;
+                }
+                if(val<nextVal) val = -val;
+            }
+            total += val;
+        }
+        return total;
+    }
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter Roman numeral: ");
+        String roman = br.readLine();
+        System.out.println("Integer: "+romanToInt(roman));
+    }
+}
+  `,
+  output: `Enter Roman numeral: XIV
+Integer: 14`
+},
+
+138: {
+  title: "138. Convert float value to absolute value manually",
+  code: `
+import java.io.*;
+public class Program138 {
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter float number: ");
+        float num = Float.parseFloat(br.readLine());
+        if(num<0) num = -num;
+        System.out.println("Absolute value: "+num);
+    }
+}
+  `,
+  output: `Enter float number: -5.67
+Absolute value: 5.67`
+},
+
+139: {
+  title: "139. Accept a float value and return rounded value manually",
+  code: `
+import java.io.*;
+public class Program139 {
+    public static void main(String[] args) throws IOException{
+        InputStreamReader isr = new InputStreamReader(System.in);
+        BufferedReader br = new BufferedReader(isr);
+        System.out.print("Enter float number: ");
+        float num = Float.parseFloat(br.readLine());
+        int rounded = (int)(num+0.5f);
+        System.out.println("Rounded value: "+rounded);
+    }
+}
+  `,
+  output: `Enter float number: 3.6
+Rounded value: 4`
+}
+
+};
+      
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>

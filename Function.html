@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+      white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">FUNCTIONS - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(0)">Q1. Write a Java method to find the smallest number among three numbers.</div>
+<div class="question" onclick="showProgram(1)">Q2. Write a Java method to compute the average of three numbers.</div>
+<div class="question" onclick="showProgram(2)">Q3. Write a Java method to display the middle character of a string. Note: a) If the length of the string is odd there will be two middle characters. b) If the length of the string is even there will be one middle character.</div>
+<div class="question" onclick="showProgram(3)">Q4. Write a Java method to count all the words in a string.</div>
+<div class="question" onclick="showProgram(4)">Q5. Write a Java method to compute the future investment value at a given interest rate for a specified number of years.</div>
+<div class="question" onclick="showProgram(5)">Q6. 6. Write a Java method to print characters between two characters (i.e. A to P).</div>
+<div class="question" onclick="showProgram(6)">Q7. Write a Java method to find all twin prime numbers less than 100.</div>
+<div class="question" onclick="showProgram(7)">Q8. Write a Java method to count the number of digits in an integer with the value 2. The integer may be assumed to be non-negative.</div>
+<div class="question" onclick="showProgram(8)">Q9. Write a Java method that accepts three integers and checks whether they are consecutive or not. Returns true or false.</div>
+<div class="question" onclick="showProgram(9)">Q10.Write a Java method that accepts three integers and returns true if one is the middle point between the other two integers, otherwise false.</div>
+<div class="question" onclick="showProgram(10)">Q11. Write a Java method that checks whether all the characters in a given string are vowels (a, e,i,o,u) or not. Return true if each character in the string is a vowel, otherwise return false.</div>
+
+
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = [
+      {
+        title: "1. Write a Java method to find the smallest number among three numbers.",
+        code: `public class SmallestNumber {
+
+    // Method to find the smallest of three numbers
+    public static int findSmallest(int a, int b, int c) {
+        int smallest = a; // assume a is smallest
+
+        if (b < smallest) {
+            smallest = b;
+        }
+
+        if (c < smallest) {
+            smallest = c;
+        }
+
+        return smallest;
+    }
+
+    public static void main(String[] args) {
+        int num1 = 15;
+        int num2 = 8;
+        int num3 = 12;
+
+        int smallest = findSmallest(num1, num2, num3);
+
+        System.out.println("The smallest number among " + num1 + ", " + num2 + ", " + num3 + " is: " + smallest);
+    }
+}
+}`,
+        output:`1. Write a Java method to find the smallest number among three numbers.`
+      },
+      {
+        title: "2. Write a Java method to compute the average of three numbers.",
+        code: `public class AverageCalculator {
+
+    // Method to compute the average of three numbers
+    public static double computeAverage(double a, double b, double c) {
+        return (a + b + c) / 3.0;
+    }
+
+    public static void main(String[] args) {
+        double num1 = 10;
+        double num2 = 20;
+        double num3 = 30;
+
+        double average = computeAverage(num1, num2, num3);
+
+        System.out.println("The average of " + num1 + ", " + num2 + ", " + num3 + " is: " + average);
+    }
+}
+ }`,
+        output: `The average of 10.0, 20.0, 30.0 is: 20.0
+
+`
+      },
+{
+title:"3. Write a Java method to display the middle character of a string. Note: a) If the length of the string is odd there will be two middle characters. b) If the length of the string is even there will be one middle character.",
+code:`public class MiddleCharacter {
+
+    // Method to display middle character(s)
+    public static String getMiddleCharacter(String str) {
+        int length = str.length();
+
+        if (length == 0) {
+            return ""; // empty string
+        }
+
+        if (length % 2 == 0) {
+            // Even length → return 1 middle character
+            int midIndex = length / 2;
+            return str.substring(midIndex, midIndex + 1);
+        } else {
+            // Odd length → return 2 middle characters
+            int midIndex = length / 2;
+            return str.substring(midIndex, midIndex + 2);
+        }
+    }
+
+    public static void main(String[] args) {
+        String str1 = "hello";   // odd length → 5
+        String str2 = "worlds";  // even length → 6
+
+        System.out.println("Middle character(s) of \"" + str1 + "\": " + getMiddleCharacter(str1));
+        System.out.println("Middle character(s) of \"" + str2 + "\": " + getMiddleCharacter(str2));
+    }
+}
+}`,
+output:`Middle character(s) of "hello": ll
+Middle character(s) of "worlds": l
+`
+},
+
+{
+title:"4. Write a Java method to count all the words in a string.",
+code:`public class WordCounter {
+
+    // Method to count words in a string
+    public static int countWords(String str) {
+        if (str == null || str.trim().isEmpty()) {
+            return 0; // empty or null string has 0 words
+        }
+
+        // Split the string by spaces (one or more spaces)
+        String[] words = str.trim().split("\\s+");
+        return words.length;
+    }
+
+    public static void main(String[] args) {
+        String text1 = "Hello world! Welcome to Java programming.";
+        String text2 = "   "; // empty string
+        String text3 = "This   string   has multiple   spaces";
+
+        System.out.println("Number of words in text1: " + countWords(text1));
+        System.out.println("Number of words in text2: " + countWords(text2));
+        System.out.println("Number of words in text3: " + countWords(text3));
+    }
+}
+}`,
+output:`Number of words in text1: 6
+Number of words in text2: 0
+Number of words in text3: 5 
+`
+},
+
+{
+title:"5. Write a Java method to compute the future investment value at a given interest rate for a specified number of years.",
+code:`public class InvestmentCalculator {
+
+    // Method to compute future investment value
+    public static double futureInvestmentValue(double principal, double annualRate, int years) {
+        return principal * Math.pow(1 + annualRate, years);
+    }
+
+    public static void main(String[] args) {
+        double principal = 1000.0;      // Initial investment
+        double annualRate = 0.05;       // 5% interest rate
+        int years = 10;                  // Number of years
+
+        double futureValue = futureInvestmentValue(principal, annualRate, years);
+
+        System.out.printf("Future value of the investment: %.2f\n", futureValue);
+    }
+}
+}`,
+output:`Future value of the investment: 1628.89
+`
+},
+
+{
+title:"6. Write a Java method to print characters between two characters (i.e. A to P).",
+code:`public class PrintCharacters {
+
+    // Method to print characters between two characters
+    public static void printCharacters(char start, char end) {
+        if (start > end) {
+            // Swap if start is after end
+            char temp = start;
+            start = end;
+            end = temp;
+        }
+
+        System.out.print("Characters from " + start + " to " + end + ": ");
+        for (char c = start; c <= end; c++) {
+            System.out.print(c + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        char startChar = 'A';
+        char endChar = 'P';
+
+        printCharacters(startChar, endChar);
+    }
+}
+}`,
+output:`Characters from A to P: A B C D E F G H I J K L M N O P 
+`
+},
+
+
+
+
+{
+title:"7. Write a Java method to find all twin prime numbers less than 100.",
+code:`public class TwinPrimes {
+
+    // Method to check if a number is prime
+    public static boolean isPrime(int n) {
+        if (n <= 1) return false;
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+
+    // Method to find all twin primes less than 100
+    public static void findTwinPrimes() {
+        System.out.println("Twin primes less than 100:");
+        for (int i = 2; i < 100 - 2; i++) { // up to 97
+            if (isPrime(i) && isPrime(i + 2)) {
+                System.out.println("(" + i + ", " + (i + 2) + ")");
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        findTwinPrimes();
+    }
+}
+}`,
+output:`Twin primes less than 100:
+(3, 5)
+(5, 7)
+(11, 13)
+(17, 19)
+(29, 31)
+(41, 43)
+(59, 61)
+(71, 73)
+`
+},
+
+{
+title:"8. Write a Java method to count the number of digits in an integer with the value 2. The integer may be assumed to be non-negative.",
+code:`public class CountDigitTwo {
+
+    // Method to count the number of digits equal to 2
+    public static int countTwos(int number) {
+        int count = 0;
+
+        // Handle 0 explicitly
+        if (number == 0) {
+            return 0;
+        }
+
+        while (number > 0) {
+            int digit = number % 10; // get the last digit
+            if (digit == 2) {
+                count++;
+            }
+            number /= 10; // remove last digit
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args) {
+        int num1 = 2223452;
+        int num2 = 1234567;
+        int num3 = 0;
+
+        System.out.println("Number of 2's in " + num1 + " : " + countTwos(num1));
+        System.out.println("Number of 2's in " + num2 + " : " + countTwos(num2));
+        System.out.println("Number of 2's in " + num3 + " : " + countTwos(num3));
+    }
+}  
+}`,
+output:`Number of 2's in 2223452 : 4
+Number of 2's in 1234567 : 1
+Number of 2's in 0 : 0
+`
+},
+
+{
+title:"9. Write a Java method that accepts three integers and checks whether they are consecutive or not. Returns true or false.",
+code:`import java.util.Arrays;
+
+public class ConsecutiveNumbers {
+
+    // Method to check if three numbers are consecutive
+    public static boolean areConsecutive(int a, int b, int c) {
+        int[] nums = {a, b, c};
+        Arrays.sort(nums); // sort the numbers in ascending order
+
+        // Check if they are consecutive
+        return (nums[1] == nums[0] + 1) && (nums[2] == nums[1] + 1);
+    }
+
+    public static void main(String[] args) {
+        int num1 = 5, num2 = 6, num3 = 7;
+        int num4 = 10, num5 = 12, num6 = 11;
+        int num7 = 3, num8 = 5, num9 = 4;
+
+        System.out.println(num1 + ", " + num2 + ", " + num3 + " are consecutive? " + areConsecutive(num1, num2, num3));
+        System.out.println(num4 + ", " + num5 + ", " + num6 + " are consecutive? " + areConsecutive(num4, num5, num6));
+        System.out.println(num7 + ", " + num8 + ", " + num9 + " are consecutive? " + areConsecutive(num7, num8, num9));
+    }
+}
+}`,
+output:`5, 6, 7 are consecutive? true
+10, 12, 11 are consecutive? true
+3, 5, 4 are consecutive? true
+`
+},
+
+{
+title:"10. 12. Write a Java method that accepts three integers and returns true if one is the middle point between the other two integers, otherwise false",
+code:`public class MiddlePointCheck {
+
+    // Method to check if any number is the middle point
+    public static boolean isMiddlePoint(int a, int b, int c) {
+        // Check if a is middle
+        if (a * 2 == b + c) return true;
+        // Check if b is middle
+        if (b * 2 == a + c) return true;
+        // Check if c is middle
+        if (c * 2 == a + b) return true;
+
+        return false;
+    }
+
+    public static void main(String[] args) {
+        int num1 = 2, num2 = 5, num3 = 8; // 5 is middle
+        int num4 = 10, num5 = 20, num6 = 15; // 15 is middle
+        int num7 = 3, num8 = 7, num9 = 12; // no middle
+
+        System.out.println(isMiddlePoint(num1, num2, num3)); // true
+        System.out.println(isMiddlePoint(num4, num5, num6)); // true
+        System.out.println(isMiddlePoint(num7, num8, num9)); // false
+    }
+}
+}`,
+output:`true
+true
+false
+`
+},
+
+{
+title:"11. Write a Java method that checks whether all the characters in a given string are vowels (a, e,i,o,u) or not. Return true if each character in the string is a vowel, otherwise return false.",
+code:`public class AllVowelsCheck {
+
+    // Method to check if all characters are vowels
+    public static boolean allVowels(String str) {
+        if (str == null || str.isEmpty()) {
+            return false; // empty or null string is not considered all vowels
+        }
+
+        str = str.toLowerCase(); // convert to lowercase for simplicity
+
+        for (char ch : str.toCharArray()) {
+            if ("aeiou".indexOf(ch) == -1) { // if character is not a vowel
+                return false;
+            }
+        }
+
+        return true; // all characters are vowels
+    }
+
+    public static void main(String[] args) {
+        String str1 = "aeiou";
+        String str2 = "aeioub";
+        String str3 = "AEIOU";
+
+        System.out.println(str1 + " -> " + allVowels(str1)); // true
+        System.out.println(str2 + " -> " + allVowels(str2)); // false
+        System.out.println(str3 + " -> " + allVowels(str3)); // true
+    }
+}
+}`,
+output:`aeiou -> true
+aeioub -> false
+AEIOU -> true
+`
+},
+
+
+
+   
+
+    ];
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>

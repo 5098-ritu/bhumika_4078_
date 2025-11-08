@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Java Topics</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Java Explorer</h1>
+    <p>Explore Java Programming Topics Easily</p>
+  </header>
+
+  <div class="tab-nav">
+    <button class="tablink" onclick="openTab(event, 'home')" id="defaultOpen">Home</button>
+    <button class="tablink" onclick="openTab(event, 'about')">About</button>
+    <button class="tablink" onclick="openTab(event, 'topics')">Topics</button>
+    <button class="tablink" onclick="openTab(event, 'contact')">Contact</button>
+  </div>
+
+  <div id="home" class="tabcontent">
+    <h2>Welcome to Java Explorer</h2>
+    <p>This site helps you learn Java concepts easily for your college projects and exams.</p>
+  </div>
+
+  <div id="about" class="tabcontent">
+    <h2>About Java</h2>
+    <p>Java is a platform-independent, object-oriented language used in a variety of applications, from desktop to mobile to enterprise systems.</p>
+    <p><strong>Created by:</strong> NAME: Bhumika | BCA | [PGGC 11] | Rollno :4078/23</p>
+  </div>
+
+  <div id="topics" class="tabcontent">
+    <h2>Java Topics</h2>
+<div class="topic-grid">
+      <a href="2D.html" class="topic-card">2D Array</a>
+      <a href="applet.html" class="topic-card">Applets</a>
+      <a href="basic.html" class="topic-card">Basic Program Construct</a>
+      <a href="DataConversion.html" class="topic-card">Data Conversion</a>
+      <a href="deligation.html" class="topic-card">Delegation Event Model</a>
+      <a href="Exception.html" class="topic-card">Exception Handling</a>
+      <a href="Function.html" class="topic-card">Functions</a>
+      <a href="graph.html" class="topic-card">AWT (GUI)</a>
+      
+      <a href="inheritance.html" class="topic-card">Inheritance</a>
+      <a href="Input.html" class="topic-card">I/O</a>
+      <a href="interface.html" class="topic-card">Interfaces</a>
+      <a href="JDBC.html" class="topic-card">JDBC</a>
+      <a href="multithreading.html" class="topic-card">Multithreading</a>
+      <a href="oop.html" class="topic-card">OOPs</a>
+      <a href="package.html" class="topic-card">Packages</a>
+      <a href="1D.html" class="topic-card">1D Array</a>
+      <a href="string.html" class="topic-card">Strings</a>
+  </div>
+
+  <div id="contact" class="tabcontent">
+    <h2>Contact</h2>
+    <p>Email: your.email@college.edu</p>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Java Explorer | Created for College Project</p>
+  </footer>
+
+  <script>
+    function openTab(evt, tabName) {
+      const tabcontent = document.getElementsByClassName("tabcontent");
+      for (let i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+      }
+
+      const tablinks = document.getElementsByClassName("tablink");
+      for (let i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+
+      document.getElementById(tabName).style.display = "block";
+      evt.currentTarget.className += " active";
+    }
+
+    document.getElementById("defaultOpen").click(); // open Home tab by default
+  </script>
+
+</body>
+</html>

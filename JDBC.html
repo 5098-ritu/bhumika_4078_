@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">JDBC - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(0)">Q1. Create the connection with MySQL Database and manage the driver.</div>
+      <div class="question" onclick="showProgram(1)">Q2. Create the table in the database from Java API.</div>
+<div class="question" onclick="showProgram(2)">Q3.Insert the row in the table in the database from Java API .</div>
+<div class="question"
+onclick="showProgram(3)">Q4. Update the row in the table in the database from Java API.</div>
+<div class="question"
+onclick="showProgram(4)">Q5. Delete the row in the table in the database from Java API.</div>
+<div class="question"
+onclick="showProgram(5)">Q6.Select multiple rows from the database table in Java API and show the result on the screen.</div>
+<div class="question"
+onclick="showProgram(6)">Q7. Create a Scrollable Readonly Resultset and ask the row number from the user and display that row on the screen.</div>
+<div class="question"
+onclick="showProgram(7)">Q8. Create a Scrollable Updateable Resultset and insert a new row, update an existing row and delete the row from Resultset and also the changes should be made to the database also. The values should be inserted, updated and deleted by the user only.</div>
+<div class="question"
+onclick="showProgram(8)">Q9. Create a Java Program to show, insert, update, delete of the table in Java API through PreparedStatement. </div>
+
+
+    </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = [
+      {
+        title: "1. Create the connection with MySQL Database and manage the driver.",
+        code: `import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class MySQLConnectionExample {
+    static final String JDBC_URL = "jdbc:mysql://localhost:3306/testdb"; 
+    static final String USER = "root";
+    static final String PASSWORD = "password"; // Your MySQL password
+
+    public static void main(String[] args) {
+        Connection conn = null;
+
+        try {
+          
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            System.out.println("MySQL JDBC Driver Registered!");
+
+  
+            conn = DriverManager.getConnection(JDBC_URL, USER, PASSWORD);
+            System.out.println("Connected to the MySQL database successfully.");
+
+        } catch (ClassNotFoundException e) {
+            System.out.println("MySQL JDBC Driver not found.");
+            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Failed to connect to the database.");
+            e.printStackTrace();
+        } finally {
+          
+            try {
+                if (conn != null && !conn.isClosed()) {
+                    conn.close();
+                    System.out.println("Connection closed.");
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+  
+}`,
+
+      output: `MySQL JDBC Driver Registered!
+Connected to the MySQL database successfully.
+Connection closed.
+`
+      },
+      {
+        title: "2. Create the table in the database from Java API.",
+        code: ` import java.sql.*;
+
+public class CreateTableExample {
+    static final String JDBC_URL = "jdbc:mysql://localhost:3306/testdb";
+    static final String USER = "root";
+    static final String PASSWORD = "password";
+
+    public static void main(String[] args) {
+        try (
+     
+            Connection conn = DriverManager.getConnection(JDBC_URL, USER, PASSWORD);
+            Statement stmt = conn.createStatement();
+        ) {
+            System.out.println("Connected to the database.");
+
+            String sql = "CREATE TABLE IF NOT EXISTS employees (" +
+                         "id INT PRIMARY KEY, " +
+                         "name VARCHAR(100), " +
+                         "age INT)";
+
+            stmt.executeUpdate(sql);
+            System.out.println("Table 'employees' created successfully (if it didn't exist).");
+
+        } catch (SQLException e) {
+            System.out.println("Error creating table: " + e.getMessage());
+        }
+    }
+}
+  }`,
+        output: `Connected to the database.
+Table 'employees' created successfully (if it didn't exist).
+`
+      },
+{
+title:"3. Insert the row in the table in the database from Java API.",
+code:`import java.sql.*;
+import java.util.Scanner;
+
+public class InsertRowExample {
+
+    static final String JDBC_URL = "jdbc:mysql://localhost:3306/testdb";
+    static final String USER = "root";
+    static final String PASSWORD = "password";
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try (
+         
+            Connection conn = DriverManager.getConnection(JDBC_URL, USER, PASSWORD)
+        ) {
+            System.out.println("Connected to the database.");
+
+    
+            System.out.print("Enter Employee ID: ");
+            int id = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+
+            System.out.print("Enter Employee Name: ");
+            String name = scanner.nextLine();
+
+            System.out.print("Enter Employee Age: ");
+            int age = scanner.nextInt();
+
+        
+            String sql = "INSERT INTO employees (id, name, age) VALUES (?, ?, ?)";
+            try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                pstmt.setInt(1, id);
+                pstmt.setString(2, name);
+                pstmt.setInt(3, age);
+
+                int rowsInserted = pstmt.executeUpdate();
+                if (rowsInserted > 0) {
+                    System.out.println("Employee inserted successfully.");
+                }
+            }
+
+        } catch (SQLIntegrityConstraintViolationException e) {
+            System.out.println("Error: An employee with this ID already exists.");
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
+        }
+
+        scanner.close();
+    }
+}
+
+}`,
+output:`Connected to the database.
+Enter Employee ID: 3
+Enter Employee Name: Alice Brown
+Enter Employee Age: 25
+Employee inserted successfully.
+`
+},
+{
+title:"4. Update the row in the table in the database from Java API.",
+code:` import java.sql.*;
+import java.util.Scanner;
+
+public class UpdateRowExample {
+    static final String JDBC_URL = "jdbc:mysql://localhost:3306/testdb";
+    static final String USER = "root";
+    static final String PASSWORD = "password";
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try (
+            
+            Connection conn = DriverManager.getConnection(JDBC_URL, USER, PASSWORD)
+        ) {
+            System.out.println("Connected to the database.");
+
+            System.out.print("Enter the ID of the employee to update: ");
+            int idToUpdate = scanner.nextInt();
+            scanner.nextLine(); 
+
+            System.out.print("Enter new name: ");
+            String newName = scanner.nextLine();
+
+            System.out.print("Enter new age: ");
+            int newAge = scanner.nextInt();
+
+            
+            String sql = "UPDATE employees SET name = ?, age = ? WHERE id = ?";
+            try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                pstmt.setString(1, newName);
+                pstmt.setInt(2, newAge);
+                pstmt.setInt(3, idToUpdate);
+
+                int affectedRows = pstmt.executeUpdate();
+
+                if (affectedRows > 0) {
+                    System.out.println("Employee with ID " + idToUpdate + " updated successfully.");
+                } else {
+                    System.out.println("No employee found with ID " + idToUpdate);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
+        }
+
+        scanner.close();
+    }
+}
+
+}`,
+output:`Connected to the database.
+Enter the ID of the employee to update: 1
+Enter new name: Jonathan Doe
+Enter new age: 30
+Employee with ID 1 updated successfully.
+`
+},
+{
+title:"5. Delete the row in the table in the database from Java API.",
+code:`  import java.sql.*;
+import java.util.Scanner;
+
+public class DeleteRowExample {
+
+    static final String JDBC_URL = "jdbc:mysql://localhost:3306/testdb";
+    static final String USER = "root";
+    static final String PASSWORD = "password";
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try (
+        
+            Connection conn = DriverManager.getConnection(JDBC_URL, USER, PASSWORD);
+        ) {
+            System.out.println("Connected to database.");
+
+            System.out.print("Enter the ID of the employee to delete: ");
+            int idToDelete = scanner.nextInt();
+
+    
+            String sql = "DELETE FROM employees WHERE id = ?";
+            try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                pstmt.setInt(1, idToDelete);
+
+                int affectedRows = pstmt.executeUpdate();
+
+                if (affectedRows > 0) {
+                    System.out.println("Employee with ID " + idToDelete + " was deleted.");
+                } else {
+                    System.out.println("No employee found with ID " + idToDelete);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
+        }
+
+        scanner.close();
+    }
+}
+
+}`,
+output:`Connected to database.
+Enter the ID of the employee to delete: 3
+Employee with ID 3 was deleted.
+`
+},
+{
+title:"6. Select multiple rows from the database table in Java API and show the result on the screen.",
+code:`import java.sql.*;
+
+public class SelectMultipleRowsExample {
+    static final String JDBC_URL = "jdbc:mysql://localhost:3306/testdb";
+    static final String USER = "root";
+    static final String PASSWORD = "password";
+
+    public static void main(String[] args) {
+        try (
+   
+            Connection conn = DriverManager.getConnection(JDBC_URL, USER, PASSWORD);
+            Statement stmt = conn.createStatement();
+        ) {
+            System.out.println("Connected to database.");
+
+            String sql = "SELECT * FROM employees";
+
+            ResultSet rs = stmt.executeQuery(sql);
+
+            
+            System.out.println("\n--- Employee Records ---");
+            while (rs.next()) {
+                int id = rs.getInt("id");
+                String name = rs.getString("name");
+                int age = rs.getInt("age");
+
+                System.out.printf("ID: %d | Name: %s | Age: %d%n", id, name, age);
+            }
+
+            rs.close();
+
+        } catch (SQLException e) {
+            System.out.println("Database e
+
+}`,
+output:`Connected to database.
+
+--- Employee Records ---
+ID: 1 | Name: John Doe | Age: 28
+ID: 2 | Name: Jane Smith | Age: 32
+ID: 3 | Name: Alice Brown | Age: 25
+`
+},
+{
+title:"7. Create a Scrollable Readonly Resultset and ask the row number from the user and display that row on the screen.",
+code:`import java.sql.*;
+import java.util.Scanner;
+
+public class ScrollableReadOnlyResultSet {
+
+    static final String JDBC_URL = "jdbc:mysql://localhost:3306/testdb";
+    static final String USER = "root";
+    static final String PASSWORD = "password";
+
+    public static void main(String[] args) {
+        try (
+            Connection conn = DriverManager.getConnection(JDBC_URL, USER, PASSWORD);
+            Scanner scanner = new Scanner(System.in);
+            Statement stmt = conn.createStatement(
+                ResultSet.TYPE_SCROLL_INSENSITIVE,
+                ResultSet.CONCUR_READ_ONLY)          
+        ) {
+            System.out.println("Connected to database.");
+
+            ResultSet rs = stmt.executeQuery("SELECT * FROM employees");
+
+            rs.last();
+            int totalRows = rs.getRow();
+            System.out.println("Total rows in table: " + totalRows);
+
+            System.out.print("Enter the row number to display (1 to " + totalRows + "): ");
+            int rowNumber = scanner.nextInt();
+
+            if (rowNumber < 1 || rowNumber > totalRows) {
+                System.out.println("Invalid row number.");
+            } else {
+                rs.absolute(rowNumber);
+
+                System.out.println("Row " + rowNumber + " details:");
+                System.out.println("ID: " + rs.getInt("id"));
+                System.out.println("Name: " + rs.getString("name"));
+                System.out.println("Age: " + rs.getInt("age"));
+            }
+
+            rs.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+}`,
+output:`Connected to database.
+Total rows in table: 3
+Enter the row number to display (1 to 3): 2
+Row 2 details:
+ID: 2
+Name: Jane Smith
+Age: 32
+`
+},
+{
+title:"8. Create a Scrollable Updateable Resultset and insert a new row, update an existing row and delete the row from Resultset and also the changes should be made to the database also. The values should be inserted, updated and deleted by the user only.",
+code:`import java.sql.*;
+import java.util.Scanner;
+
+public class ScrollableUpdatableResultSetExample {
+
+ 
+    static final String JDBC_URL = "jdbc:mysql://localhost:3306/testdb";
+    static final String USER = "root";
+    static final String PASSWORD = "password";
+
+    public static void main(String[] args) {
+        try (
+            Connection conn = DriverManager.getConnection(JDBC_URL, USER, PASSWORD);
+            Scanner scanner = new Scanner(System.in)
+        ) {
+            System.out.println("Connected to database.");
+
+            Statement stmt = conn.createStatement(
+                ResultSet.TYPE_SCROLL_SENSITIVE,
+                ResultSet.CONCUR_UPDATABLE);
+
+            ResultSet rs = stmt.executeQuery("SELECT * FROM employees");
+
+    
+            System.out.println("Current table data:");
+            displayRows(rs);
+
+     
+            System.out.println("\n--- Insert New Row ---");
+            System.out.print("Enter id: ");
+            int newId = scanner.nextInt();
+            scanner.nextLine(); 
+
+            System.out.print("Enter name: ");
+            String newName = scanner.nextLine();
+
+            System.out.print("Enter age: ");
+            int newAge = scanner.nextInt();
+
+            rs.moveToInsertRow();
+            rs.updateInt("id", newId);
+            rs.updateString("name", newName);
+            rs.updateInt("age", newAge);
+            rs.insertRow();
+            rs.moveToCurrentRow();
+
+            System.out.println("Row inserted successfully.");
+
+
+            rs.beforeFirst();
+            System.out.println("\nTable after insertion:");
+            displayRows(rs);
+
+            System.out.println("\n--- Update Existing Row ---");
+            System.out.print("Enter the id of the employee to update: ");
+            int updateId = scanner.nextInt();
+            scanner.nextLine(); // consume newline
+
+            boolean found = false;
+            rs.beforeFirst();  // Move cursor before first row
+
+            while (rs.next()) {
+                if (rs.getInt("id") == updateId) {
+                    found = true;
+                    System.out.print("Enter new name: ");
+                    String updatedName = scanner.nextLine();
+
+                    System.out.print("Enter new age: ");
+                    int updatedAge = scanner.nextInt();
+
+                    rs.updateString("name", updatedName);
+                    rs.updateInt("age", updatedAge);
+                    rs.updateRow();
+                    System.out.println("Row updated successfully.");
+                    break;
+                }
+            }
+            if (!found) {
+                System.out.println("Employee with id " + updateId + " not found.");
+            }
+
+
+            rs.beforeFirst();
+            System.out.println("\nTable after update:");
+            displayRows(rs);
+
+        
+            System.out.println("\n--- Delete Row ---");
+            System.out.print("Enter the id of the employee to delete: ");
+            int deleteId = scanner.nextInt();
+
+            found = false;
+            rs.beforeFirst();
+            while (rs.next()) {
+                if (rs.getInt("id") == deleteId) {
+                    found = true;
+                    rs.deleteRow();
+                    System.out.println("Row deleted successfully.");
+                    break;
+                }
+            }
+            if (!found) {
+                System.out.println("Employee with id " + deleteId + " not found.");
+            }
+            rs.beforeFirst();
+            System.out.println("\nTable after deletion:");
+            displayRows(rs);
+
+            rs.close();
+            stmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    public static void displayRows(ResultSet rs) throws SQLException {
+        while (rs.next()) {
+            System.out.printf("ID: %d, Name: %s, Age: %d%n",
+                rs.getInt("id"), rs.getString("name"), rs.getInt("age"));
+        }
+    }
+}
+
+}`,
+output:`CREATE TABLE employees (
+  id INT PRIMARY KEY,
+  name VARCHAR(100),
+  age INT
+);
+`
+},
+{
+title:"9. Create a Java Program to show, insert, update, delete of the table in Java API through PreparedStatement",
+code:`import java.sql.*;
+
+public class JDBCPreparedStatementCRUD {
+
+    static final String JDBC_URL = "jdbc:mysql://localhost:3306/testdb";  
+    static final String USER = "root";
+    static final String PASSWORD = "password";  // DB password
+
+    public static void main(String[] args) {
+        try (Connection conn = DriverManager.getConnection(JDBC_URL, USER, PASSWORD)) {
+            System.out.println("Connected to the database.");
+
+            createTable(conn);
+
+     
+            insertData(conn, 1, "John Doe", 28);
+            insertData(conn, 2, "Jane Smith", 32);
+
+  
+            System.out.println("Initial table data:");
+            showData(conn);
+
+     
+
+            System.out.println("After update:");
+            showData(conn);
+
+
+            System.out.println("After deletion:");
+            showData(conn);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+ 
+    public static void createTable(Connection conn) throws SQLException {
+        String sql = "CREATE TABLE IF NOT EXISTS employees (" +
+                     "id INT PRIMARY KEY, " +
+                     "name VARCHAR(100), " +
+                     "age INT)";
+        try (Statement stmt = conn.createStatement()) {
+            stmt.execute(sql);
+        }
+    }
+
+  
+    public static void insertData(Connection conn, int id, String name, int age) throws SQLException {
+        String sql = "INSERT INTO employees (id, name, age) VALUES (?, ?, ?)";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.setString(2, name);
+            pstmt.setInt(3, age);
+            pstmt.executeUpdate();
+        }
+    }
+
+   
+    public static void showData(Connection conn) throws SQLException {
+        String sql = "SELECT * FROM employees";
+        try (Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+
+            while (rs.next()) {
+                System.out.printf("ID: %d, Name: %s, Age: %d%n",
+                                  rs.getInt("id"), rs.getString("name"), rs.getInt("age"));
+            }
+        }
+    }
+    public static void updateData(Connection conn, int id, int newAge) throws SQLException {
+        String sql = "UPDATE employees SET age = ? WHERE id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, newAge);
+            pstmt.setInt(2, id);
+            pstmt.executeUpdate();
+        }
+    }
+
+    public static void deleteData(Connection conn, int id) throws SQLException {
+        String sql = "DELETE FROM employees WHERE id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+        }
+    }
+}
+
+}`,
+output:`Connected to the database.
+Initial table data:
+ID: 1, Name: John Doe, Age: 28
+ID: 2, Name: Jane Smith, Age: 32
+After update:
+ID: 1, Name: John Doe, Age: 30
+ID: 2, Name: Jane Smith, Age: 32
+After deletion:
+ID: 1, Name: John Doe, Age: 30
+`
+},
+];
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>

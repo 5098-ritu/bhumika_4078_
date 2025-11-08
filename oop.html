@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2D Array - Java Explorer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .container {
+      display: flex;
+      margin: 30px;
+    }
+
+    .question-list {
+      width: 30%;
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-right: 2px solid #ccc;
+    }
+
+    .question-list h3 {
+      margin-bottom: 10px;
+    }
+
+    .question {
+      cursor: pointer;
+      margin: 10px 0;
+      padding: 10px;
+      background-color: #e4e4e4;
+      border-radius: 4px;
+    }
+
+    .question:hover {
+      background-color: #d0d0d0;
+    }
+
+    .display-area {
+      width: 70%;
+      padding: 20px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 5px;
+    }
+
+    .output-box {
+      margin-top: 20px;
+      background-color: #e9ffe9;
+      padding: 10px;
+      border-left: 4px solid #4CAF50;
+white-space: pre-wrap; /* Preserve line breaks */
+      font-family: monospace;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      text-decoration: none;
+      color: white;
+      background-color: #1e3a5f;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    .back-btn:hover {
+      background-color: #2f4e75;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="back-btn" href="index.html">← Back to Topics</a>
+
+  <h2 style="text-align:center;">OOPS - Java Programs</h2>
+
+  <div class="container">
+    <div class="question-list">
+      <h3>Questions</h3>
+      <div class="question" onclick="showProgram(1)">Q1. Write a Java program to create a class called "Person" with a name and age attribute. Create two instances of the "Person" class, set their attributes using the constructor, and print their name and age.</div>
+<div class="question" onclick="showProgram(2)">Q2. Write a Java program to create a class called "Dog" with a name and breed attribute. Create two instances of the "Dog" class, set their attributes using the constructor and modify the attributes using the setter methods and print the updated values.</div>
+<div class="question" onclick="showProgram(3)">Q3. Write a Java program to create a class called "Rectangle" with width and height attributes. Calculate the area and perimeter of the rectangle.</div>
+<div class="question" onclick="showProgram(4)">Q4. Write a Java program to create a class called "Circle" with a radius attribute. You can access and modify this attribute. Calculate the area and circumference of the circle.</div>
+<div class="question" onclick="showProgram(5)">Q5. Write a Java program to create a class called "Book" with attributes for title, author, and ISBN, and methods to add and remove books from a collection.</div>
+<div class="question" onclick="showProgram(6)">Q6. Write a Java program to create a class called "Employee" with a name, job title, and salary attributes, and methods to calculate and update salary.</div>
+<div class="question" onclick="showProgram(7)">Q7. Write a Java program to create a class called "Bank" with a collection of accounts and methods to add and remove accounts, and to deposit and withdraw money. Also define a class called "Account" to maintain account details of a particular customer.</div>
+<div class="question" onclick="showProgram(8)">Q8. Write a Java program to create a class called "TrafficLight" with attributes for color and duration, and methods to change the color and check for red or green.</div>
+<div class="question" onclick="showProgram(9)">Q9. Write a Java program to create a class called "Employee" with a name, salary, and hire date attributes, and a method to calculate years of service.</div>
+<div class="question" onclick="showProgram(10)">Q10. Write a Java program to create a class called "Student" with a name, grade, and courses attributes, and methods to add and remove courses.</div>
+<div class="question" onclick="showProgram(11)">Q11. Write a Java program to create a class called "Library" with a collection of books and methods to add and remove books.</div>
+<div class="question" onclick="showProgram(12)">Q12. Write a Java program to create a class called "Airplane" with a flight number, destination, and departure time attributes, and methods to check flight status and delay.</div>
+<div class="question" onclick="showProgram(13)">Q13. Write a Java program to create a class called "Inventory" with a collection of products and methods to add and remove products, and to check for low inventory.</div>
+<div class="question" onclick="showProgram(14)">Q14. Write a Java program to create a class called "School" with attributes for students, teachers, and classes, and methods to add and remove students and teachers, and to create classes.</div>
+<div class="question" onclick="showProgram(15)">Q15. Write a Java program to create a class called "MusicLibrary" with a collection of songs and methods to add and remove songs, and to play a random song.</div>
+<div class="question" onclick="showProgram(16)">Q16. Write a Java program to create a class called "Shape" with abstract methods for calculating area and perimeter, and subclasses for "Rectangle", "Circle", and "Triangle".</div>
+<div class="question" onclick="showProgram(17)">Q17. Write a Java program to create a class called "Movie" with attributes for title, director, actors, and reviews, and methods for adding and retrieving reviews.</div>
+<div class="question" onclick="showProgram(18)">Q18. Write a Java program to create a class called "Restaurant" with attributes for menu items, prices, and ratings, and methods to add and remove items, and to calculate average rating.</div>
+<div class="question" onclick="showProgram(19)">Q19. Write a Java program to create a class with methods to search for flights and hotels, and to book and cancel reservations.</div>
+<div class="question" onclick="showProgram(20)">Q20. Create a class showing an example of default constructor.</div>
+<div class="question" onclick="showProgram(21)">Q21. Create a class showing an example of parameterized constructor.</div>
+<div class="question" onclick="showProgram(22)">Q22. Create a class showing an example of copy constructor.</div>
+<div class="question" onclick="showProgram(23)">Q23. Create a class entering the rollno, name and class of the student from user but rollno should be automatically generated as we enter the information of 10 students.</div>
+<div class="question" onclick="showProgram(24)">Q24. Create a class showing the area of circle and rectangle by method overloading.</div>
+<div class="question" onclick="showProgram(25)">Q25. Create a class, entering the command line arguments from the user and show all the arguments as output.</div>
+<div class="question" onclick="showProgram(26)">Q26. Write a Java program to create a class called "Person" with private instance variables name, age. and country. Provide public getter and setter methods to access and modify these variables.</div>
+<div class="question" onclick="showProgram(27)">Q27. Write a Java program to create a class called "BankAccount" with private instance variables accountNumber and balance. Provide public getter and setter methods to access and modify these variables.</div>
+<div class="question" onclick="showProgram(28)">Q28. Write a Java program to create a class called "Rectangle" with private instance variables length and width. Provide public getter and setter methods to access and modify these variables.</div>
+<div class="question" onclick="showProgram(29)">Q29. Write a Java program to create a class called "Employee" with private instance variables employee_id, employee_name, and employee_salary. Provide public getter and setter methods to access and modify the id and name variables, but provide a getter method for the salary variable that returns a formatted string.</div>
+<div class="question" onclick="showProgram(30)">Q30. Write a Java program to create a class called "Circle" with a private instance variable radius. Provide public getter and setter methods to access and modify the radius variable. However, provide two methods called calculateArea() and calculatePerimeter() that return the calculated area and perimeter based on the current radius value.</div>
+<div class="question" onclick="showProgram(31)">Q31. Write a Java program to create a class called "Car" with private instance variables company_name, model_name, year, and mileage. Provide public getter and setter methods to access and modify the company_name, model_name, and year variables. However, only provide a getter method for the mileage variable.</div>
+<div class="question" onclick="showProgram(32)">Q32. Write a Java program to create a class called "Student" with private instance variables student_id, student_name, and grades. Provide public getter and setter methods to access and modify the student_id and student_name variables. However, provide a method called addGrade() that allows adding a grade to the grades variable while performing additional validation.</div>
+ </div>
+
+    <div class="display-area">
+      <h3 id="question-title">Select a question to view the program</h3>
+      <div id="code-block"></div>
+      <div class="output-box" id="output-block"></div>
+    </div>
+  </div>
+
+  <script>
+    const programs = {
+1: {
+  title: "Q1. Person class - constructor and print attributes",
+  code: `
+class Person {
+    String name;
+    int age;
+
+    // Constructor to set name and age
+    Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    void printInfo() {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+
+    public static void main(String[] args) {
+        // Creating two persons
+        Person p1 = new Person("Alice", 25);
+        Person p2 = new Person("Bob", 30);
+
+        // Printing their info
+        p1.printInfo();
+        p2.printInfo();
+    }
+}`,
+  output: "Name: Alice, Age: 25\nName: Bob, Age: 30"
+},
+
+2: {
+  title: "Q2. Dog class - constructor, setters, getters",
+  code: `
+class Dog {
+    String name;
+    String breed;
+
+    Dog(String name, String breed) {
+        this.name = name;
+        this.breed = breed;
+    }
+
+    void setName(String name) {
+        this.name = name;
+    }
+
+    void setBreed(String breed) {
+        this.breed = breed;
+    }
+
+    void printInfo() {
+        System.out.println("Name: " + name + ", Breed: " + breed);
+    }
+
+    public static void main(String[] args) {
+        Dog dog1 = new Dog("Rex", "Labrador");
+        Dog dog2 = new Dog("Max", "Beagle");
+
+        dog1.setName("Rocky");   // change name
+        dog2.setBreed("Bulldog"); // change breed
+
+        dog1.printInfo();
+        dog2.printInfo();
+    }
+}`,
+  output: "Name: Rocky, Breed: Labrador\nName: Max, Breed: Bulldog"
+},
+
+3: {
+  title: "Q3. Rectangle class - area and perimeter",
+  code: `
+class Rectangle {
+    double width;
+    double height;
+
+    Rectangle(double w, double h) {
+        width = w;
+        height = h;
+    }
+
+    double calculateArea() {
+        return width * height;
+    }
+
+    double calculatePerimeter() {
+        return 2 * (width + height);
+    }
+
+    public static void main(String[] args) {
+        Rectangle rect = new Rectangle(5, 10);
+        System.out.println("Area: " + rect.calculateArea());
+        System.out.println("Perimeter: " + rect.calculatePerimeter());
+    }
+}`,
+  output: "Area: 50.0\nPerimeter: 30.0"
+},
+
+4: {
+  title: "Q4. Circle class - area and circumference",
+  code: `
+class Circle {
+    double radius;
+
+    Circle(double r) {
+        radius = r;
+    }
+
+    double calculateArea() {
+        return 3.14 * radius * radius;
+    }
+
+    double calculateCircumference() {
+        return 2 * 3.14 * radius;
+    }
+
+    public static void main(String[] args) {
+        Circle c = new Circle(7);
+        System.out.println("Area: " + c.calculateArea());
+        System.out.println("Circumference: " + c.calculateCircumference());
+    }
+}`,
+  output: "Area: 153.86\nCircumference: 43.96"
+},
+
+5: {
+  title: "Q5. Book class - manage books using array",
+  code: `
+class Book {
+    String title;
+    String author;
+    String ISBN;
+
+    Book(String t, String a, String i) {
+        title = t;
+        author = a;
+        ISBN = i;
+    }
+
+    void printBook() {
+        System.out.println(title + " by " + author + " (ISBN: " + ISBN + ")");
+    }
+}
+
+class Library {
+    Book[] books = new Book[10]; // array to hold books
+    int count = 0; // number of books
+
+    void addBook(Book b) {
+        if(count < books.length) {
+            books[count] = b;
+            count++;
+            System.out.print("Added: ");
+            b.printBook();
+        }
+    }
+
+    void removeBook(int index) {
+        if(index >= 0 && index < count) {
+            System.out.print("Removed: ");
+            books[index].printBook();
+            for(int i=index; i<count-1; i++) {
+                books[i] = books[i+1]; // shift remaining books
+            }
+            count--;
+        }
+    }
+
+    void printAllBooks() {
+        for(int i=0; i<count; i++) {
+            books[i].printBook();
+        }
+    }
+
+    public static void main(String[] args) {
+        Library lib = new Library();
+        Book b1 = new Book("Java Basics", "Alice", "1234");
+        Book b2 = new Book("Advanced Java", "Bob", "5678");
+
+        lib.addBook(b1);
+        lib.addBook(b2);
+
+        lib.removeBook(0); // remove first book
+        lib.printAllBooks(); // print remaining books
+    }
+}`,
+  output: "Added: Java Basics by Alice (ISBN: 1234)\nAdded: Advanced Java by Bob (ISBN: 5678)\nRemoved: Java Basics by Alice (ISBN: 1234)\nAdvanced Java by Bob (ISBN: 5678)"
+},
+6: {
+  title: "Q6. Employee class – calculate and update salary",
+  code: `
+class Employee {
+    String name;
+    String jobTitle;
+    double salary;
+
+    // Constructor
+    Employee(String n, String j, double s) {
+        name = n;
+        jobTitle = j;
+        salary = s;
+    }
+
+    // Display salary
+    void showSalary() {
+        System.out.println(name + "'s Salary: " + salary);
+    }
+
+    // Update salary by increment
+    void updateSalary(double increment) {
+        salary += increment;
+        System.out.println("Updated Salary: " + salary);
+    }
+
+    public static void main(String[] args) {
+        Employee emp = new Employee("Alice", "Developer", 50000);
+        emp.showSalary();
+        emp.updateSalary(5000); // increase salary
+    }
+}
+`,
+  output: `Alice's Salary: 50000.0
+Updated Salary: 55000.0`
+},
+
+7: {
+  title: "Q7. Bank and Account classes – manage accounts with arrays",
+  code: `
+class Account {
+    String customerName;
+    double balance;
+
+    Account(String name, double bal) {
+        customerName = name;
+        balance = bal;
+    }
+
+    void deposit(double amount) {
+        balance += amount;
+        System.out.println(amount + " deposited. Balance: " + balance);
+    }
+
+    void withdraw(double amount) {
+        if (balance >= amount) {
+            balance -= amount;
+            System.out.println(amount + " withdrawn. Balance: " + balance);
+        } else {
+            System.out.println("Insufficient balance!");
+        }
+    }
+}
+
+class Bank {
+    Account[] accounts = new Account[10]; // max 10 accounts
+    int count = 0;
+
+    void addAccount(Account acc) {
+        if (count < accounts.length) {
+            accounts[count] = acc;
+            count++;
+            System.out.println("Account added for: " + acc.customerName);
+        }
+    }
+
+    void removeAccount(String name) {
+        for (int i = 0; i < count; i++) {
+            if (accounts[i].customerName.equals(name)) {
+                for (int j = i; j < count - 1; j++) {
+                    accounts[j] = accounts[j + 1];
+                }
+                accounts[count - 1] = null;
+                count--;
+                System.out.println("Account removed for: " + name);
+                break;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Bank bank = new Bank();
+        Account acc1 = new Account("Alice", 1000);
+        Account acc2 = new Account("Bob", 2000);
+
+        bank.addAccount(acc1);
+        bank.addAccount(acc2);
+
+        acc1.deposit(500);
+        acc2.withdraw(300);
+
+        bank.removeAccount("Alice");
+    }
+}
+`,
+  output: `Account added for: Alice
+Account added for: Bob
+500.0 deposited. Balance: 1500.0
+300.0 withdrawn. Balance: 1700.0
+Account removed for: Alice`
+},
+
+8: {
+  title: "Q8. TrafficLight class – change color and check",
+  code: `
+class TrafficLight {
+    String color;
+    int duration; // in seconds
+
+    TrafficLight(String c, int d) {
+        color = c;
+        duration = d;
+    }
+
+    void changeColor(String newColor) {
+        color = newColor;
+        System.out.println("Traffic light changed to: " + color);
+    }
+
+    boolean isRed() {
+        return color.equals("red");
+    }
+
+    boolean isGreen() {
+        return color.equals("green");
+    }
+
+    public static void main(String[] args) {
+        TrafficLight light = new TrafficLight("red", 30);
+        System.out.println("Is red? " + light.isRed());
+        light.changeColor("green");
+        System.out.println("Is green? " + light.isGreen());
+    }
+}
+`,
+  output: `Is red? true
+Traffic light changed to: green
+Is green? true`
+},
+
+9: {
+  title: "Q9. Employee class – calculate years of service",
+  code: `
+class Employee {
+    String name;
+    int hireYear;
+
+    Employee(String n, int year) {
+        name = n;
+        hireYear = year;
+    }
+
+    int yearsOfService(int currentYear) {
+        return currentYear - hireYear;
+    }
+
+    public static void main(String[] args) {
+        Employee emp = new Employee("Alice", 2015);
+        System.out.println(emp.name + " has " + emp.yearsOfService(2023) + " years of service.");
+    }
+}
+`,
+  output: `Alice has 8 years of service.`
+},
+
+10: {
+  title: "Q10. Student class – add and remove courses with arrays",
+  code: `
+class Student {
+    String name;
+    String grade;
+    String[] courses = new String[10]; // max 10 courses
+    int courseCount = 0;
+
+    Student(String n, String g) {
+        name = n;
+        grade = g;
+    }
+
+    void addCourse(String course) {
+        if (courseCount < courses.length) {
+            courses[courseCount] = course;
+            courseCount++;
+            System.out.println(course + " added.");
+        }
+    }
+
+    void removeCourse(String course) {
+        for (int i = 0; i < courseCount; i++) {
+            if (courses[i].equals(course)) {
+                for (int j = i; j < courseCount - 1; j++) {
+                    courses[j] = courses[j + 1];
+                }
+                courses[courseCount - 1] = null;
+                courseCount--;
+                System.out.println(course + " removed.");
+                break;
+            }
+        }
+    }
+
+    void showCourses() {
+        System.out.print("Courses for " + name + ": ");
+        for (int i = 0; i < courseCount; i++) {
+            System.out.print(courses[i] + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        Student stu = new Student("Bob", "A");
+        stu.addCourse("Math");
+        stu.addCourse("Science");
+        stu.showCourses();
+        stu.removeCourse("Math");
+        stu.showCourses();
+    }
+}
+`,
+  output: `Math added.
+Science added.
+Courses for Bob: Math Science 
+Math removed.
+Courses for Bob: Science`
+},
+11: {
+  title: "Q11. Library class – manage books using arrays",
+  code: `
+class Library {
+    String[] books = new String[20]; // max 20 books
+    int count = 0;
+
+    void addBook(String book) {
+        if (count < books.length) {
+            books[count] = book;
+            count++;
+            System.out.println(book + " added to library.");
+        }
+    }
+
+    void removeBook(String book) {
+        for (int i = 0; i < count; i++) {
+            if (books[i].equals(book)) {
+                for (int j = i; j < count - 1; j++) {
+                    books[j] = books[j + 1];
+                }
+                books[count - 1] = null;
+                count--;
+                System.out.println(book + " removed from library.");
+                break;
+            }
+        }
+    }
+
+    void showBooks() {
+        System.out.print("Books in library: ");
+        for (int i = 0; i < count; i++) {
+            System.out.print(books[i] + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        Library lib = new Library();
+        lib.addBook("Java Basics");
+        lib.addBook("Data Structures");
+        lib.showBooks();
+        lib.removeBook("Java Basics");
+        lib.showBooks();
+    }
+}
+`,
+  output: `Java Basics added to library.
+Data Structures added to library.
+Books in library: Java Basics Data Structures 
+Java Basics removed from library.
+Books in library: Data Structures`
+},
+
+12: {
+  title: "Q12. Airplane class – check flight status and delay",
+  code: `
+class Airplane {
+    String flightNumber;
+    String destination;
+    String departureTime;
+    boolean delayed;
+
+    Airplane(String fn, String dest, String dt) {
+        flightNumber = fn;
+        destination = dest;
+        departureTime = dt;
+        delayed = false;
+    }
+
+    void checkStatus() {
+        if (delayed) {
+            System.out.println("Flight " + flightNumber + " is delayed.");
+        } else {
+            System.out.println("Flight " + flightNumber + " is on time.");
+        }
+    }
+
+    void setDelay(boolean status) {
+        delayed = status;
+        System.out.println("Delay status updated for flight " + flightNumber);
+    }
+
+    public static void main(String[] args) {
+        Airplane flight = new Airplane("AI101", "New York", "10:00 AM");
+        flight.checkStatus();
+        flight.setDelay(true);
+        flight.checkStatus();
+    }
+}
+`,
+  output: `Flight AI101 is on time.
+Delay status updated for flight AI101
+Flight AI101 is delayed.`
+},
+
+13: {
+  title: "Q13. Inventory class – manage products using arrays",
+  code: `
+class Inventory {
+    String[] products = new String[20];
+    int[] quantities = new int[20];
+    int count = 0;
+
+    void addProduct(String product, int qty) {
+        if (count < products.length) {
+            products[count] = product;
+            quantities[count] = qty;
+            count++;
+            System.out.println(product + " added with quantity " + qty);
+        }
+    }
+
+    void removeProduct(String product) {
+        for (int i = 0; i < count; i++) {
+            if (products[i].equals(product)) {
+                for (int j = i; j < count - 1; j++) {
+                    products[j] = products[j + 1];
+                    quantities[j] = quantities[j + 1];
+                }
+                products[count - 1] = null;
+                quantities[count - 1] = 0;
+                count--;
+                System.out.println(product + " removed from inventory.");
+                break;
+            }
+        }
+    }
+
+    void checkLowInventory(int threshold) {
+        System.out.print("Low inventory products: ");
+        for (int i = 0; i < count; i++) {
+            if (quantities[i] <= threshold) {
+                System.out.print(products[i] + " ");
+            }
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        Inventory inv = new Inventory();
+        inv.addProduct("Laptop", 5);
+        inv.addProduct("Mouse", 2);
+        inv.checkLowInventory(3);
+        inv.removeProduct("Mouse");
+        inv.checkLowInventory(3);
+    }
+}
+`,
+  output: `Laptop added with quantity 5
+Mouse added with quantity 2
+Low inventory products: Mouse 
+Mouse removed from inventory.
+Low inventory products: `
+},
+
+14: {
+  title: "Q14. School class – manage students and teachers",
+  code: `
+class School {
+    String[] students = new String[20];
+    String[] teachers = new String[10];
+    int studentCount = 0;
+    int teacherCount = 0;
+
+    void addStudent(String name) {
+        if (studentCount < students.length) {
+            students[studentCount] = name;
+            studentCount++;
+            System.out.println(name + " added as student.");
+        }
+    }
+
+    void removeStudent(String name) {
+        for (int i = 0; i < studentCount; i++) {
+            if (students[i].equals(name)) {
+                for (int j = i; j < studentCount - 1; j++) {
+                    students[j] = students[j + 1];
+                }
+                students[studentCount - 1] = null;
+                studentCount--;
+                System.out.println(name + " removed from students.");
+                break;
+            }
+        }
+    }
+
+    void addTeacher(String name) {
+        if (teacherCount < teachers.length) {
+            teachers[teacherCount] = name;
+            teacherCount++;
+            System.out.println(name + " added as teacher.");
+        }
+    }
+
+    void removeTeacher(String name) {
+        for (int i = 0; i < teacherCount; i++) {
+            if (teachers[i].equals(name)) {
+                for (int j = i; j < teacherCount - 1; j++) {
+                    teachers[j] = teachers[j + 1];
+                }
+                teachers[teacherCount - 1] = null;
+                teacherCount--;
+                System.out.println(name + " removed from teachers.");
+                break;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        School school = new School();
+        school.addStudent("Alice");
+        school.addStudent("Bob");
+        school.addTeacher("Mr. Smith");
+        school.addTeacher("Ms. Johnson");
+        school.removeStudent("Bob");
+        school.removeTeacher("Mr. Smith");
+    }
+}
+`,
+  output: `Alice added as student.
+Bob added as student.
+Mr. Smith added as teacher.
+Ms. Johnson added as teacher.
+Bob removed from students.
+Mr. Smith removed from teachers.`
+},
+
+15: {
+  title: "Q15. MusicLibrary class – manage songs using arrays",
+  code: `
+class MusicLibrary {
+    String[] songs = new String[20];
+    int count = 0;
+
+    void addSong(String song) {
+        if (count < songs.length) {
+            songs[count] = song;
+            count++;
+            System.out.println(song + " added to library.");
+        }
+    }
+
+    void removeSong(String song) {
+        for (int i = 0; i < count; i++) {
+            if (songs[i].equals(song)) {
+                for (int j = i; j < count - 1; j++) {
+                    songs[j] = songs[j + 1];
+                }
+                songs[count - 1] = null;
+                count--;
+                System.out.println(song + " removed from library.");
+                break;
+            }
+        }
+    }
+
+    void playRandomSong() {
+        if (count > 0) {
+            int index = (int)(Math.random() * count);
+            System.out.println("Playing: " + songs[index]);
+        } else {
+            System.out.println("No songs to play.");
+        }
+    }
+
+    public static void main(String[] args) {
+        MusicLibrary ml = new MusicLibrary();
+        ml.addSong("Song A");
+        ml.addSong("Song B");
+        ml.playRandomSong();
+        ml.removeSong("Song A");
+    }
+}
+`,
+  output: `Song A added to library.
+Song B added to library.
+Playing: Song A
+Song A removed from library.`
+},
+16: {
+  title: "Q16. Shape class – abstract methods for area and perimeter",
+  code: `
+abstract class Shape {
+    abstract double calculateArea();
+    abstract double calculatePerimeter();
+}
+
+class Rectangle extends Shape {
+    double width, height;
+    Rectangle(double w, double h) {
+        width = w;
+        height = h;
+    }
+
+    @Override
+    double calculateArea() {
+        return width * height;
+    }
+
+    @Override
+    double calculatePerimeter() {
+        return 2 * (width + height);
+    }
+}
+
+class Circle extends Shape {
+    double radius;
+    Circle(double r) {
+        radius = r;
+    }
+
+    @Override
+    double calculateArea() {
+        return 3.14 * radius * radius;
+    }
+
+    @Override
+    double calculatePerimeter() {
+        return 2 * 3.14 * radius;
+    }
+}
+
+class Triangle extends Shape {
+    double a, b, c;
+    Triangle(double a, double b, double c) {
+        this.a = a; this.b = b; this.c = c;
+    }
+
+    @Override
+    double calculateArea() {
+        double s = (a + b + c)/2;
+        return Math.sqrt(s*(s-a)*(s-b)*(s-c));
+    }
+
+    @Override
+    double calculatePerimeter() {
+        return a + b + c;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Rectangle rect = new Rectangle(5, 10);
+        Circle circle = new Circle(7);
+        Triangle tri = new Triangle(3, 4, 5);
+
+        System.out.println("Rectangle Area: " + rect.calculateArea());
+        System.out.println("Circle Perimeter: " + circle.calculatePerimeter());
+        System.out.println("Triangle Area: " + tri.calculateArea());
+    }
+}
+`,
+  output: `Rectangle Area: 50.0
+Circle Perimeter: 43.96
+Triangle Area: 6.0`
+},
+
+17: {
+  title: "Q17. Movie class – manage reviews",
+  code: `
+class Movie {
+    String title;
+    String director;
+    String[] actors = new String[10];
+    String[] reviews = new String[10];
+    int actorCount = 0;
+    int reviewCount = 0;
+
+    Movie(String t, String d) {
+        title = t;
+        director = d;
+    }
+
+    void addActor(String actor) {
+        if (actorCount < actors.length) {
+            actors[actorCount++] = actor;
+        }
+    }
+
+    void addReview(String review) {
+        if (reviewCount < reviews.length) {
+            reviews[reviewCount++] = review;
+        }
+    }
+
+    void showReviews() {
+        System.out.println("Reviews for " + title + ":");
+        for (int i = 0; i < reviewCount; i++) {
+            System.out.println(reviews[i]);
+        }
+    }
+
+    public static void main(String[] args) {
+        Movie m = new Movie("Inception", "Christopher Nolan");
+        m.addActor("Leonardo DiCaprio");
+        m.addActor("Joseph Gordon-Levitt");
+        m.addReview("Amazing!");
+        m.addReview("Mind-blowing!");
+        m.showReviews();
+    }
+}
+`,
+  output: `Reviews for Inception:
+Amazing!
+Mind-blowing!`
+},
+
+18: {
+  title: "Q18. Restaurant class – manage menu and ratings",
+  code: `
+class Restaurant {
+    String[] menuItems = new String[20];
+    double[] prices = new double[20];
+    double[] ratings = new double[20];
+    int count = 0;
+
+    void addItem(String name, double price, double rating) {
+        if (count < menuItems.length) {
+            menuItems[count] = name;
+            prices[count] = price;
+            ratings[count] = rating;
+            count++;
+        }
+    }
+
+    void removeItem(String name) {
+        for (int i = 0; i < count; i++) {
+            if (menuItems[i].equals(name)) {
+                for (int j = i; j < count - 1; j++) {
+                    menuItems[j] = menuItems[j + 1];
+                    prices[j] = prices[j + 1];
+                    ratings[j] = ratings[j + 1];
+                }
+                count--;
+                break;
+            }
+        }
+    }
+
+    void averageRating() {
+        double total = 0;
+        for (int i = 0; i < count; i++) total += ratings[i];
+        System.out.println("Average Rating: " + (total / count));
+    }
+
+    public static void main(String[] args) {
+        Restaurant r = new Restaurant();
+        r.addItem("Pizza", 8.5, 4.5);
+        r.addItem("Burger", 5.0, 4.0);
+        r.averageRating();
+        r.removeItem("Burger");
+        r.averageRating();
+    }
+}
+`,
+  output: `Average Rating: 4.25
+Average Rating: 4.5`
+},
+
+19: {
+  title: "Q19. TravelBooking class – search and book flights and hotels",
+  code: `
+class TravelBooking {
+    void searchFlights(String from, String to) {
+        System.out.println("Searching flights from " + from + " to " + to);
+    }
+
+    void searchHotels(String city) {
+        System.out.println("Searching hotels in " + city);
+    }
+
+    void bookFlight(String flight) {
+        System.out.println("Flight " + flight + " booked successfully.");
+    }
+
+    void bookHotel(String hotel) {
+        System.out.println("Hotel " + hotel + " booked successfully.");
+    }
+
+    void cancelBooking(String type, String name) {
+        System.out.println(type + " booking for " + name + " canceled.");
+    }
+
+    public static void main(String[] args) {
+        TravelBooking tb = new TravelBooking();
+        tb.searchFlights("NYC", "LA");
+        tb.searchHotels("LA");
+        tb.bookFlight("AI101");
+        tb.bookHotel("Hilton");
+        tb.cancelBooking("Flight", "AI101");
+    }
+}
+`,
+  output: `Searching flights from NYC to LA
+Searching hotels in LA
+Flight AI101 booked successfully.
+Hotel Hilton booked successfully.
+Flight booking for AI101 canceled.`
+},
+
+20: {
+  title: "Q20. Example of default constructor",
+  code: `
+class Example {
+    String message;
+
+    Example() {
+        message = "Hello from default constructor";
+    }
+
+    void showMessage() {
+        System.out.println(message);
+    }
+
+    public static void main(String[] args) {
+        Example ex = new Example();
+        ex.showMessage();
+    }
+}
+`,
+  output: `Hello from default constructor`
+},
+21: {
+  title: "Q21. Example of parameterized constructor",
+  code: `
+class Person {
+    String name;
+    int age;
+
+    // Parameterized constructor
+    Person(String n, int a) {
+        name = n;
+        age = a;
+    }
+
+    void display() {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+
+    public static void main(String[] args) {
+        Person p1 = new Person("Alice", 25);
+        Person p2 = new Person("Bob", 30);
+        p1.display();
+        p2.display();
+    }
+}
+`,
+  output: `Name: Alice, Age: 25
+Name: Bob, Age: 30`
+},
+
+22: {
+  title: "Q22. Example of copy constructor",
+  code: `
+class Person {
+    String name;
+    int age;
+
+    Person(String n, int a) {
+        name = n;
+        age = a;
+    }
+
+    // Copy constructor
+    Person(Person p) {
+        name = p.name;
+        age = p.age;
+    }
+
+    void display() {
+        System.out.println("Name: " + name + ", Age: " + age);
+    }
+
+    public static void main(String[] args) {
+        Person original = new Person("Charlie", 28);
+        Person copy = new Person(original);
+        original.display();
+        copy.display();
+    }
+}
+`,
+  output: `Name: Charlie, Age: 28
+Name: Charlie, Age: 28`
+},
+
+23: {
+  title: "Q23. Automatically generate rollno for 10 students",
+  code: `
+import java.util.Scanner;
+
+class Student {
+    static int rollCounter = 1; // auto-increment roll number
+    int rollNo;
+    String name;
+    String cls;
+
+    Student(String n, String c) {
+        rollNo = rollCounter++;
+        name = n;
+        cls = c;
+    }
+
+    void display() {
+        System.out.println("RollNo: " + rollNo + ", Name: " + name + ", Class: " + cls);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Student[] students = new Student[10];
+
+        for(int i = 0; i < 10; i++) {
+            System.out.println("Enter name of student " + (i+1) + ": ");
+            String name = sc.nextLine();
+            System.out.println("Enter class of student " + (i+1) + ": ");
+            String cls = sc.nextLine();
+            students[i] = new Student(name, cls);
+        }
+
+        System.out.println("\nStudent Details:");
+        for(int i = 0; i < 10; i++) {
+            students[i].display();
+        }
+        sc.close();
+    }
+}
+`,
+  output: `RollNo: 1, Name: Alice, Class: 10A
+RollNo: 2, Name: Bob, Class: 10B
+... up to RollNo: 10`
+},
+
+24: {
+  title: "Q24. Area of circle and rectangle by method overloading",
+  code: `
+class Shape {
+    // Calculate area of rectangle
+    double area(double width, double height) {
+        return width * height;
+    }
+
+    // Calculate area of circle
+    double area(double radius) {
+        return 3.14 * radius * radius;
+    }
+
+    public static void main(String[] args) {
+        Shape s = new Shape();
+        System.out.println("Rectangle area: " + s.area(5, 10));
+        System.out.println("Circle area: " + s.area(7));
+    }
+}
+`,
+  output: `Rectangle area: 50.0
+Circle area: 153.86`
+},
+
+25: {
+  title: "Q25. Show command line arguments",
+  code: `
+class CommandLineArgs {
+    public static void main(String[] args) {
+        System.out.println("Command line arguments are:");
+        for(int i = 0; i < args.length; i++) {
+            System.out.println("Arg " + (i+1) + ": " + args[i]);
+        }
+    }
+}
+`,
+  output: `Arg 1: hello
+Arg 2: world
+... (depends on what user inputs)`
+},
+26: {
+  title: "Q26. Person class with private variables and getters/setters",
+  code: `
+class Person {
+    
+    private String name;
+    private int age;
+    private String country;
+
+    // Getter and Setter for name
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String n) {
+        name = n;
+    }
+
+    // Getter and Setter for age
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int a) {
+        age = a;
+    }
+
+    // Getter and Setter for country
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String c) {
+        country = c;
+    }
+
+    public static void main(String[] args) {
+        Person p = new Person();
+
+        p.setName("Alice");
+        p.setAge(25);
+        p.setCountry("USA");
+
+        System.out.println("Name: " + p.getName());
+        System.out.println("Age: " + p.getAge());
+        System.out.println("Country: " + p.getCountry());
+    }
+}
+`,
+  output: `Name: Alice
+Age: 25
+Country: USA`
+},
+
+
+27: {
+  title: "Q27. BankAccount class with private variables and getters/setters",
+  code: `
+class BankAccount {
+
+    private int accountNumber;
+    private double balance;
+
+    // Getter and Setter for accountNumber
+    public int getAccountNumber() {
+        return accountNumber;
+    }
+
+    public void setAccountNumber(int acc) {
+        accountNumber = acc;
+    }
+
+    // Getter and Setter for balance
+    public double getBalance() {
+        return balance;
+    }
+
+    public void setBalance(double bal) {
+        balance = bal;
+    }
+
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount();
+
+        acc.setAccountNumber(101);
+        acc.setBalance(5000);
+
+        System.out.println("Account Number: " + acc.getAccountNumber());
+        System.out.println("Balance: " + acc.getBalance());
+    }
+}
+`,
+  output: `Account Number: 101
+Balance: 5000.0`
+},
+
+
+28: {
+  title: "Q28. Rectangle class with private variables and getters/setters",
+  code: `
+class Rectangle {
+
+    private double length;
+    private double width;
+
+    // Getter and Setter for length
+    public double getLength() {
+        return length;
+    }
+
+    public void setLength(double l) {
+        length = l;
+    }
+
+    // Getter and Setter for width
+    public double getWidth() {
+        return width;
+    }
+
+    public void setWidth(double w) {
+        width = w;
+    }
+
+    // Calculate area
+    public double getArea() {
+        return length * width;
+    }
+
+    public static void main(String[] args) {
+        Rectangle r = new Rectangle();
+
+        r.setLength(5);
+        r.setWidth(10);
+
+        System.out.println("Length: " + r.getLength());
+        System.out.println("Width: " + r.getWidth());
+        System.out.println("Area: " + r.getArea());
+    }
+}
+`,
+  output: `Length: 5.0
+Width: 10.0
+Area: 50.0`
+},
+
+
+29: {
+  title: "Q29. Employee class with formatted salary",
+  code: `
+class Employee {
+
+    private int employee_id;
+    private String employee_name;
+    private double employee_salary;
+
+    // Getter and Setter for id
+    public int getEmployeeId() {
+        return employee_id;
+    }
+
+    public void setEmployeeId(int id) {
+        employee_id = id;
+    }
+
+    // Getter and Setter for name
+    public String getEmployeeName() {
+        return employee_name;
+    }
+
+    public void setEmployeeName(String name) {
+        employee_name = name;
+    }
+
+    // Getter for salary (formatted)
+    public String getEmployeeSalary() {
+        return "$" + employee_salary;
+    }
+
+    public void setEmployeeSalary(double sal) {
+        employee_salary = sal;
+    }
+
+    public static void main(String[] args) {
+        Employee e = new Employee();
+
+        e.setEmployeeId(101);
+        e.setEmployeeName("Bob");
+        e.setEmployeeSalary(5000);
+
+        System.out.println("ID: " + e.getEmployeeId());
+        System.out.println("Name: " + e.getEmployeeName());
+        System.out.println("Salary: " + e.getEmployeeSalary());
+    }
+}
+`,
+  output: `ID: 101
+Name: Bob
+Salary: $5000.0`
+},
+
+
+30: {
+  title: "Q30. Circle class with radius and area/perimeter methods",
+  code: `
+class Circle {
+
+    private double radius;
+
+    // Getter and Setter for radius
+    public double getRadius() {
+        return radius;
+    }
+
+    public void setRadius(double r) {
+        radius = r;
+    }
+
+    // Calculate area
+    public double calculateArea() {
+        return 3.14 * radius * radius;
+    }
+
+    // Calculate perimeter
+    public double calculatePerimeter() {
+        return 2 * 3.14 * radius;
+    }
+
+    public static void main(String[] args) {
+        Circle c = new Circle();
+
+        c.setRadius(5);
+
+        System.out.println("Radius: " + c.getRadius());
+        System.out.println("Area: " + c.calculateArea());
+        System.out.println("Perimeter: " + c.calculatePerimeter());
+    }
+}
+`,
+  output: `Radius: 5.0
+Area: 78.5
+Perimeter: 31.400000000000002`
+},
+
+
+31: {
+  title: "Q31. Car class with getters/setters (mileage read-only)",
+  code: `
+class Car {
+
+    private String company_name;
+    private String model_name;
+    private int year;
+    private double mileage;
+
+    // Getter and Setter for company_name
+    public String getCompanyName() {
+        return company_name;
+    }
+
+    public void setCompanyName(String c) {
+        company_name = c;
+    }
+
+    // Getter and Setter for model_name
+    public String getModelName() {
+        return model_name;
+    }
+
+    public void setModelName(String m) {
+        model_name = m;
+    }
+
+    // Getter and Setter for year
+    public int getYear() {
+        return year;
+    }
+
+    public void setYear(int y) {
+        year = y;
+    }
+
+    // Getter for mileage only
+    public double getMileage() {
+        return mileage;
+    }
+
+    // Constructor
+    public Car(String c, String m, int y, double mil) {
+        company_name = c;
+        model_name = m;
+        year = y;
+        mileage = mil;
+    }
+
+    public static void main(String[] args) {
+        Car car = new Car("Toyota", "Corolla", 2020, 15000);
+
+        System.out.println("Company: " + car.getCompanyName());
+        System.out.println("Model: " + car.getModelName());
+        System.out.println("Year: " + car.getYear());
+        System.out.println("Mileage: " + car.getMileage());
+    }
+}
+`,
+  output: `Company: Toyota
+Model: Corolla
+Year: 2020
+Mileage: 15000.0`
+},
+
+
+32: {
+  title: "Q32. Student class with grades validation",
+  code: `
+class Student {
+
+    private int student_id;
+    private String student_name;
+    private int grades;
+
+    // Getter and Setter for student_id
+    public int getStudentId() {
+        return student_id;
+    }
+
+    public void setStudentId(int id) {
+        student_id = id;
+    }
+
+    // Getter and Setter for student_name
+    public String getStudentName() {
+        return student_name;
+    }
+
+    public void setStudentName(String name) {
+        student_name = name;
+    }
+
+    // Add grade with validation
+    public void addGrade(int grade) {
+        if (grade >= 0 && grade <= 100) {
+            grades = grade;
+            System.out.println("Grade added: " + grade);
+        } else {
+            System.out.println("Invalid grade. Must be 0-100.");
+        }
+    }
+
+    public int getGrades() {
+        return grades;
+    }
+
+    public static void main(String[] args) {
+        Student s = new Student();
+
+        s.setStudentId(1);
+        s.setStudentName("Alice");
+
+        s.addGrade(95);   // valid
+        s.addGrade(120);  // invalid
+
+        System.out.println("Student: " + s.getStudentName() +
+                           ", ID: " + s.getStudentId() +
+                           ", Grade: " + s.getGrades());
+    }
+}
+`,
+  output: `Grade added: 95
+Invalid grade. Must be 0-100.
+Student: Alice, ID: 1, Grade: 95`
+},
+
+    };
+
+
+    function showProgram(index) {
+      document.getElementById("question-title").textContent = programs[index].title;
+      document.getElementById("code-block").innerHTML = "<pre>" + programs[index].code + "</pre>";
+      document.getElementById("output-block").textContent = "Output:\n" + programs[index].output;
+    }
+  </script>
+
+</body>
+</html>
